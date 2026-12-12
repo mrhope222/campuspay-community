@@ -6,92 +6,61 @@
   <title>CampusPay &amp; Community | Voice-First Open Payments</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2310b981'/><text x='8' y='23' font-size='18' font-family='sans-serif' font-weight='bold' fill='%23052e16'>C</text></svg>" />
   <style>
-    :root {
-      --bg: #0b1220; --surface: #121c2e; --surface-2: #18253d; --border: #263759;
-      --text: #f1f5f9; --muted: #94a3b8; --emerald: #10b981;
-      --emerald-dim: rgba(16, 185, 129, 0.14); --amber: #f59e0b;
-      --amber-dim: rgba(245, 158, 11, 0.15); --red: #ef4444;
-      --red-dim: rgba(239, 68, 68, 0.15); --blue: #38bdf8;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; padding-bottom: 3rem; }
-    .topbar { position: sticky; top: 0; z-index: 20; background: rgba(11,18,32,0.96); border-bottom: 1px solid var(--border); padding: 0.75rem 1.25rem; display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; justify-content: space-between; }
-    .brand { display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem; font-weight: 700; font-size: 1.05rem; }
-    .badge { font-size: 0.75rem; padding: 0.2rem 0.55rem; border-radius: 999px; background: var(--emerald-dim); color: var(--emerald); border: 1px solid rgba(16,185,129,0.35); }
-    .controls { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
-    button, select, input { font: inherit; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); padding: 0.5rem 0.8rem; }
-    button { cursor: pointer; font-weight: 600; }
-    button:hover { border-color: var(--emerald); }
-    button.active { background: var(--emerald); color: #052e16; border-color: var(--emerald); }
-    button.warn { background: var(--amber-dim); border-color: var(--amber); color: #fde68a; }
-    button.danger { background: var(--red-dim); border-color: var(--red); color: #fecaca; }
-    button.voice-hero-btn { font-size: 1.02rem; padding: 0.75rem 1.15rem; background: linear-gradient(135deg, #10b981, #059669); color: #042f1e; border: none; }
-    .container { max-width: 1120px; margin: 0 auto; padding: 1.25rem; display: grid; gap: 1.25rem; }
-    .hero { background: linear-gradient(135deg, #121c2e 0%, #0f293a 100%); border: 1px solid var(--border); border-radius: 14px; padding: 1.5rem; }
-    .hero h1 { font-size: 1.65rem; margin-bottom: 0.4rem; }
-    .hero p { color: var(--muted); max-width: 76ch; }
-    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 0.75rem; margin-top: 1.1rem; }
-    .stat { background: rgba(11,18,32,0.65); border: 1px solid var(--border); border-radius: 10px; padding: 0.75rem; }
-    .stat strong { display: block; font-size: 1.18rem; color: var(--emerald); }
-    .stat span { font-size: 0.82rem; color: var(--muted); }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 1.25rem; }
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 1.25rem; display: flex; flex-direction: column; gap: 0.85rem; }
-    .card h2 { font-size: 1.12rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; }
-    .sub { color: var(--muted); font-size: 0.9rem; }
-    .field { display: flex; flex-direction: column; gap: 0.3rem; }
-    .field label { font-size: 0.82rem; color: var(--muted); }
-    .row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }.box { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 0.85rem; font-size: 0.88rem; }
-    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.45rem; }
-    .step { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 0.55rem; font-size: 0.78rem; text-align: center; }
-    .step.done { border-color: var(--emerald); background: var(--emerald-dim); }
-    /* Wide QR + Verified Holder Name Card */
-    .qr-panel {
-      display: grid; grid-template-columns: 184px 1fr; gap: 1.2rem; align-items: center;
-      background: linear-gradient(135deg, #0b1220 0%, #102438 100%);
-      border: 2px solid var(--emerald); border-radius: 12px; padding: 1rem;
-    }
-    .qr-frame {
-      width: 184px; height: 184px; background: #ffffff; padding: 10px;
-      border-radius: 12px; display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.45); position: relative; overflow: hidden;
-    }
-    .qr-frame svg { width: 100%; height: 100%; }
-    .scan-line {
-      position: absolute; left: 0; right: 0; height: 3px; background: #10b981;
-      box-shadow: 0 0 8px #10b981; top: 10%; animation: scanAnim 2.2s infinite alternate ease-in-out;
-    }
-    @keyframes scanAnim { from { top: 10%; } to { top: 88%; } }
-    .holder-card {
-      background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.35);
-      border-radius: 10px; padding: 0.85rem; display: flex; flex-direction: column; gap: 0.4rem;
-    }
-    .holder-card.danger-card {
-      background: var(--red-dim); border-color: var(--red);
-    }
-    .holder-name { font-size: 1.2rem; font-weight: 800; color: #ffffff; }
-    .holder-role { font-size: 0.85rem; color: var(--emerald); font-weight: 600; }
-    .holder-card.danger-card .holder-role { color: #fca5a5; }
-    /* Voice Console Box */
-    .voice-box {
-      background: linear-gradient(135deg, #0e1f33 0%, #0b1626 100%);
-      border: 1px solid var(--blue); border-radius: 12px; padding: 1rem;
-      display: flex; flex-direction: column; gap: 0.7rem;
-    }
-    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
-    th, td { text-align: left; padding: 0.6rem; border-bottom: 1px solid var(--border); }
-    th { color: var(--muted); font-weight: 600; }
-    .pill-low { color: var(--emerald); font-weight: 700; }
-    .pill-med { color: var(--amber); font-weight: 700; }
-    .pill-high { color: var(--red); font-weight: 700; }
-    .roles { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.65rem; }
-    .role { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 0.75rem; font-size: 0.85rem; }
-    .role b { color: var(--blue); display: block; margin-bottom: 0.2rem; }
-    .tx-list { display: grid; gap: 0.45rem; max-height: 185px; overflow-y: auto; }
-    .tx-item { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 0.55rem 0.75rem; font-size: 0.82rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; }
-    @media (max-width: 640px) {
-      .steps { grid-template-columns: repeat(2, 1fr); }
-      .qr-panel { grid-template-columns: 1fr; justify-items: center; text-align: center; }
-    }
+    :root { --bg:#0b1220; --surface:#121c2e; --surface-2:#18253d; --border:#263759; --text:#f1f5f9; --muted:#94a3b8; --emerald:#10b981; --emerald-dim:rgba(16,185,129,0.14); --amber:#f59e0b; --amber-dim:rgba(245,158,11,0.15); --red:#ef4444; --red-dim:rgba(239,68,68,0.15); --blue:#38bdf8; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); line-height:1.55; padding-bottom:3rem; }
+    .topbar { position:sticky; top:0; z-index:20; background:rgba(11,18,32,0.96); border-bottom:1px solid var(--border); padding:0.75rem 1.25rem; display:flex; flex-wrap:wrap; gap:0.75rem; align-items:center; justify-content:space-between; }
+    .brand { display:flex; flex-wrap:wrap; align-items:center; gap:0.55rem; font-weight:700; font-size:1.05rem; }
+    .badge { font-size:0.75rem; padding:0.2rem 0.55rem; border-radius:999px; background:var(--emerald-dim); color:var(--emerald); border:1px solid rgba(16,185,129,0.35); }
+    .controls { display:flex; flex-wrap:wrap; gap:0.45rem; align-items:center; }
+    button, select, input { font:inherit; border-radius:8px; border:1px solid var(--border); background:var(--surface-2); color:var(--text); padding:0.5rem 0.8rem; }
+    button { cursor:pointer; font-weight:600; }
+    button:hover { border-color:var(--emerald); }
+    button.active { background:var(--emerald); color:#052e16; border-color:var(--emerald); }
+    button.warn { background:var(--amber-dim); border-color:var(--amber); color:#fde68a; }
+    button.danger { background:var(--red-dim); border-color:var(--red); color:#fecaca; }
+    button.voice-hero-btn { font-size:1.02rem; padding:0.75rem 1.15rem; background:linear-gradient(135deg,#10b981,#059669); color:#042f1e; border:none; }
+    .container { max-width:1120px; margin:0 auto; padding:1.25rem; display:grid; gap:1.25rem; }
+    .hero { background:linear-gradient(135deg,#121c2e 0%,#0f293a 100%); border:1px solid var(--border); border-radius:14px; padding:1.5rem; }
+    .hero h1 { font-size:1.65rem; margin-bottom:0.4rem; }
+    .hero p { color:var(--muted); max-width:76ch; }
+    .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(175px,1fr)); gap:0.75rem; margin-top:1.1rem; }
+    .stat { background:rgba(11,18,32,0.65); border:1px solid var(--border); border-radius:10px; padding:0.75rem; }
+    .stat strong { display:block; font-size:1.18rem; color:var(--emerald); }
+    .stat span { font-size:0.82rem; color:var(--muted); }
+    .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(330px,1fr)); gap:1.25rem; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:1.25rem; display:flex; flex-direction:column; gap:0.85rem; }
+    .card h2 { font-size:1.12rem; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.5rem; }
+    .sub { color:var(--muted); font-size:0.9rem; }
+    .field { display:flex; flex-direction:column; gap:0.3rem; }
+    .field label { font-size:0.82rem; color:var(--muted); }
+    .row { display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center; }
+    .box { background:var(--bg); border:1px solid var(--border); border-radius:10px; padding:0.85rem; font-size:0.88rem; }
+    .steps { display:grid; grid-template-columns:repeat(4,1fr); gap:0.45rem; }.step { background:var(--bg); border:1px solid var(--border); border-radius:8px; padding:0.55rem; font-size:0.78rem; text-align:center; }
+    .step.done { border-color:var(--emerald); background:var(--emerald-dim); }
+    .qr-panel { display:grid; grid-template-columns:184px 1fr; gap:1.2rem; align-items:center; background:linear-gradient(135deg,#0b1220 0%,#102438 100%); border:2px solid var(--emerald); border-radius:12px; padding:1rem; }
+    .qr-frame { width:184px; height:184px; background:#fff; padding:10px; border-radius:12px; display:flex; align-items:center; justify-content:center; box-shadow:0 6px 20px rgba(0,0,0,0.45); position:relative; overflow:hidden; }
+    .qr-frame svg { width:100%; height:100%; }
+    .scan-line { position:absolute; left:0; right:0; height:3px; background:#10b981; box-shadow:0 0 8px #10b981; top:10%; animation:scanAnim 2.2s infinite alternate ease-in-out; }
+    @keyframes scanAnim { from { top:10%; } to { top:88%; } }
+    .holder-card { background:rgba(16,185,129,0.08); border:1px solid rgba(16,185,129,0.35); border-radius:10px; padding:0.85rem; display:flex; flex-direction:column; gap:0.4rem; }
+    .holder-card.danger-card { background:var(--red-dim); border-color:var(--red); }
+    .holder-name { font-size:1.2rem; font-weight:800; color:#fff; }
+    .holder-role { font-size:0.85rem; color:var(--emerald); font-weight:600; }
+    .holder-card.danger-card .holder-role { color:#fca5a5; }
+    .voice-box { background:linear-gradient(135deg,#0e1f33 0%,#0b1626 100%); border:1px solid var(--blue); border-radius:12px; padding:1rem; display:flex; flex-direction:column; gap:0.7rem; }
+    table { width:100%; border-collapse:collapse; font-size:0.86rem; }
+    th, td { text-align:left; padding:0.6rem; border-bottom:1px solid var(--border); }
+    th { color:var(--muted); font-weight:600; }
+    .pill-low { color:var(--emerald); font-weight:700; }
+    .pill-med { color:var(--amber); font-weight:700; }
+    .pill-high { color:var(--red); font-weight:700; }
+    .roles { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:0.65rem; }
+    .role { background:var(--bg); border:1px solid var(--border); border-radius:10px; padding:0.75rem; font-size:0.85rem; }
+    .role b { color:var(--blue); display:block; margin-bottom:0.2rem; }
+    .tx-list { display:grid; gap:0.45rem; max-height:185px; overflow-y:auto; }
+    .tx-item { background:var(--bg); border:1px solid var(--border); border-radius:8px; padding:0.55rem 0.75rem; font-size:0.82rem; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem; }
+    @media (max-width:640px) { .steps { grid-template-columns:repeat(2,1fr); } .qr-panel { grid-template-columns:1fr; justify-items:center; text-align:center; } }
   </style>
 </head>
 <body>
@@ -108,11 +77,12 @@
       <button id="offlineBtn" class="warn" onclick="toggleOffline()" data-i18n="btnOffline">2G / Offline Mode</button>
       <button onclick="speakSummary()" data-i18n="btnVoice">Read Aloud</button>
     </div>
-  </header><main class="container">
+  </header>
+
+  <main class="container">
     <section class="hero">
       <h1 data-i18n="heroTitle">Voice-First Campus, Farmer &amp; Supermarket Payments</h1>
-      <p data-i18n="heroSub">Built for students, rural farmers, and merchants—including non-literate users—who can speak or record their voice to pay, verify QR holder names aloud, and settle across Telebirr, CBE Birr, CoopBank, and CampusPay.</p>
-      <div class="stats">
+      <p data-i18n="heroSub">Built for students, rural farmers, and merchants—including non-literate users—who can speak or record their voice to pay, verify QR holder names aloud, and settle across Telebirr, CBE Birr, CoopBank, and CampusPay.</p><div class="stats">
         <div class="stat"><strong>Voice-to-Pay</strong><span data-i18n="stat1">Speak or record voice to pay without typing</span></div>
         <div class="stat"><strong>QR Holder ID</strong><span data-i18n="stat2">Shows &amp; speaks verified supermarket owner name</span></div>
         <div class="stat"><strong>2-of-3 GNAP</strong><span data-i18n="stat3">Equb quorum + 15m Clinic Fast-Track</span></div>
@@ -120,14 +90,12 @@
       </div>
     </section>
 
-    <!-- NON-LITERATE VOICE-FIRST PAYMENT & AUDIO RECORDING ASSISTANT -->
     <section class="card">
       <h2>
         <span data-i18n="voiceSecTitle">Voice-First Payment Assistant (For Non-Literate &amp; Hands-Free Users)</span>
         <span class="badge" data-i18n="voiceSecBadge">Speak or Record Voice</span>
       </h2>
-      <p class="sub" data-i18n="voiceSecSub">Cannot read or type? Tap Speak to Pay, say the amount and shop (e.g., "Pay 250 Birr to Jimma Supermarket"), or record a 3-second voice authorization note. The system reads back the verified QR holder's name before sending.</p>
-
+      <p class="sub" data-i18n="voiceSecSub">Cannot read or type? Tap Speak to Pay, say the amount and shop (e.g., 'Pay 250 Birr to Jimma Supermarket'), or record a 3-second voice authorization note. The system reads back the verified QR holder's name before sending.</p>
       <div class="voice-box">
         <div class="row">
           <button class="voice-hero-btn" onclick="startVoicePay()" data-i18n="btnSpeakPay">Tap &amp; Speak to Pay (English / Oromo / Amharic)</button>
@@ -135,7 +103,7 @@
           <button onclick="speakConfirmation()" data-i18n="btnHearHolder">Hear QR Holder &amp; Amount</button>
         </div>
         <div class="box" id="voiceTranscript" data-i18n="voiceIdle">
-          Voice Assistant Ready: Tap "Tap &amp; Speak to Pay" and say e.g. "Pay 250 to Jimma Supermarket" or "Pay 650 to Farmer Coop".
+          Voice Assistant Ready: Tap 'Tap &amp; Speak to Pay' and say e.g. 'Pay 250 to Jimma Supermarket' or 'Pay 650 to Farmer Coop'.
         </div>
         <div id="audioPlaybackWrap" style="display:none;" class="row">
           <span class="badge">Recorded Voice Authorization Attached:</span>
@@ -144,7 +112,6 @@
       </div>
     </section>
 
-    <!-- WIDE STATIC QR SCANNER WITH VERIFIED HOLDER NAME -->
     <section class="card">
       <h2>
         <span data-i18n="opTitle">1. Wide QR Scanner (Shows Verified Holder Name) &amp; Open Payments</span>
@@ -155,24 +122,22 @@
       <div class="qr-panel">
         <div class="qr-frame">
           <div class="scan-line"></div>
-          <svg viewBox="0 0 36 36" aria-label="Wide Supermarket & Merchant QR">
+          <svg viewBox="0 0 36 36" aria-label="Wide Supermarket QR">
             <rect width="36" height="36" fill="#fff"/>
             <path fill="#0b1220" d="M2 2h10v10H2zm2 2v6h6V4zm2 2h2v2H6zm18-4h10v10H24zm2 2v6h6V4zm2 2h2v2h-2zM2 24h10v10H2zm2 2v6h6v-6zm2 2h2v2H6zm10-24h4v4h-4zm0 8h4v4h-4zm-4 4h4v4h-4zm8 0h4v4h-4zm4 4h4v4h-4zm-8 4h4v4h-4zm8 4h6v6h-6zM14 26h4v8h-4zm10-14h4v4h-4z"/>
           </svg>
         </div>
-
         <div class="holder-card" id="holderCard">
           <span class="holder-role" id="holderBadgeText">VERIFIED QR HOLDER IDENTITY (NBE SANDBOX KYC TIER 2)</span>
-          <div class="holder-name" id="holderFullName">Selamawit Bekele — Jimma Central Supermarket</div><div class="sub" id="qrPointerLine">Pointer: <b>$ilp.campuspay.et/supermarket-01</b> | Till ID: <b>JM-SUP-01</b></div>
+          <div class="holder-name" id="holderFullName">Selamawit Bekele - Jimma Central Supermarket</div>
+          <div class="sub" id="qrPointerLine">Pointer: <b>$ilp.campuspay.et/supermarket-01</b> | Till ID: <b>JM-SUP-01</b></div>
           <div class="sub" id="qrHint" data-i18n="qrHint">Displayed &amp; spoken aloud so customers confirm the exact supermarket holder before paying.</div>
           <div class="row" style="margin-top:0.35rem;">
             <button class="active" onclick="simulateQrScan()" data-i18n="btnScanQr">Scan Next QR (Supermarket / Farmer / Cafe)</button>
             <button onclick="speakConfirmation()" data-i18n="btnSpeakName">Speak Holder Name</button>
           </div>
         </div>
-      </div>
-
-      <div class="grid-2" style="gap:0.75rem;">
+      </div><div class="grid-2" style="gap:0.75rem;">
         <div class="field">
           <label data-i18n="lblSender">Your Source Wallet (Payer)</label>
           <select id="senderWallet">
@@ -217,7 +182,6 @@
       <div class="box" id="txOutput" data-i18n="txReady">Ready. Scan QR or speak your payment, verify the QR holder's name, and tap Confirm &amp; Pay.</div>
     </section>
 
-    <!-- UNIQUE COMMUNITY FEATURES: DIGITAL MICRO-CHANGE & FARMER HARVEST ESCROW -->
     <section class="grid-2">
       <article class="card">
         <h2>
@@ -230,15 +194,16 @@
           <button class="active" onclick="sendMicroChange(35)">Return 35 ETB Change</button>
         </div>
         <div class="box" id="changeBox">Digital Sharafa Ready: Zero physical coin/note friction at Jimma supermarkets &amp; cafes.</div>
-      </article><article class="card">
+      </article>
+
+      <article class="card">
         <h2>
           <span data-i18n="escrowTitle">Unique Innovation 2: Farmer Harvest Escrow</span>
           <span class="badge" data-i18n="escrowBadge">Rural Producer Protection</span>
         </h2>
         <p class="sub" data-i18n="escrowSub">Protects rural farmers selling teff, maize, or coffee: buyer funds lock in an Open Payments quote until sack weight is verified at pickup—with voice confirmation in Afaan Oromo.</p>
         <div class="row">
-          <button class="warn" onclick="lockHarvestEscrow()">1. Lock 650 ETB Produce Escrow</button>
-          <button class="active" onclick="releaseHarvestEscrow()">2. Confirm Sack Weight &amp; Release</button>
+          <button class="warn" onclick="lockHarvestEscrow()">1. Lock 650 ETB Produce Escrow</button><button class="active" onclick="releaseHarvestEscrow()">2. Confirm Sack Weight &amp; Release</button>
         </div>
         <div class="box" id="escrowBox">Escrow Idle: Farmer Obbo Tadesse Gemechu ($ilp.campuspay.et/farmer-coop).</div>
       </article>
@@ -291,7 +256,8 @@
         <h2 style="margin-top:0.5rem;"><span data-i18n="compTitle">4. CampusPay vs. Telebirr &amp; CBE Birr</span></h2>
         <table>
           <thead>
-            <tr><th data-i18n="thCap">Feature</th>
+            <tr>
+              <th data-i18n="thCap">Feature</th>
               <th data-i18n="thOld">Telebirr / CBE Birr</th>
               <th data-i18n="thNew">CampusPay &amp; Community</th>
             </tr>
@@ -304,8 +270,7 @@
             </tr>
             <tr>
               <td data-i18n="c2a">QR Holder Safety</td>
-              <td data-i18n="c2b">Number/code only</td>
-              <td data-i18n="c2c">Shows &amp; Speaks Verified Holder Full Name</td>
+              <td data-i18n="c2b">Number/code only</td><td data-i18n="c2c">Shows &amp; Speaks Verified Holder Full Name</td>
             </tr>
             <tr>
               <td data-i18n="c3a">Community &amp; Farmers</td>
@@ -338,47 +303,27 @@
 
   <script>
     var registry = {
-      "$ilp.campuspay.et/supermarket-01": {
-        holder: "Selamawit Bekele — Jimma Central Supermarket",
-        till: "JM-SUP-01",
-        defaultAmt: 250,
-        preset: "supermarket"
-      },
-      "$ilp.campuspay.et/farmer-coop": {
-        holder: "Obbo Tadesse Gemechu — Oromia Farmer Teff Coop",
-        till: "JM-FRM-04",
-        defaultAmt: 650,
-        preset: "farmer"
-      },
-      "$ilp.campuspay.et/cafe-01": {
-        holder: "Tigist Alemu — Campus Student Cafe",
-        till: "JM-CAF-01",
-        defaultAmt: 85,
-        preset: "cafe"
-      },
-      "$ilp.campuspay.et/clinic-01": {
-        holder: "Dr. Dawit Mekonnen — Jimma Medical Clinic",
-        till: "JM-CLN-01",
-        defaultAmt: 1800,
-        preset: "clinic"
-      }
+      "$ilp.campuspay.et/supermarket-01": { holder: "Selamawit Bekele - Jimma Central Supermarket", till: "JM-SUP-01", defaultAmt: 250, preset: "supermarket" },
+      "$ilp.campuspay.et/farmer-coop": { holder: "Obbo Tadesse Gemechu - Oromia Farmer Teff Coop", till: "JM-FRM-04", defaultAmt: 650, preset: "farmer" },
+      "$ilp.campuspay.et/cafe-01": { holder: "Tigist Alemu - Campus Student Cafe", till: "JM-CAF-01", defaultAmt: 85, preset: "cafe" },
+      "$ilp.campuspay.et/clinic-01": { holder: "Dr. Dawit Mekonnen - Jimma Medical Clinic", till: "JM-CLN-01", defaultAmt: 1800, preset: "clinic" }
     };
 
     var dict = {
       en: {
         netOnline: "Online: Open Payments",
         netOffline: "2G Offline Queue Active",
-        btnOffline: "2G / Offline Mode",btnVoice: "Read Aloud",
+        btnOffline: "2G / Offline Mode",
+        btnVoice: "Read Aloud",
         heroTitle: "Voice-First Campus, Farmer & Supermarket Payments",
-        heroSub: "Built for students, rural farmers, and merchants—including non-literate users—who can speak or record their voice to pay, verify QR holder names aloud, and settle across Telebirr, CBE Birr, CoopBank, and CampusPay.",
+        heroSub: "Built for students, rural farmers, and merchants - including non-literate users - who can speak or record their voice to pay, verify QR holder names aloud, and settle across Telebirr, CBE Birr, CoopBank, and CampusPay.",
         stat1: "Speak or record voice to pay without typing",
         stat2: "Shows & speaks verified supermarket owner name",
         stat3: "Equb quorum + 15m Clinic Fast-Track",
         stat4: "Digital micro-change & farmer escrow",
         voiceSecTitle: "Voice-First Payment Assistant (For Non-Literate & Hands-Free Users)",
         voiceSecBadge: "Speak or Record Voice",
-        voiceSecSub: "Cannot read or type? Tap Speak to Pay, say the amount and shop (e.g., 'Pay 250 Birr to Jimma Supermarket'), or record a 3-second voice authorization note. The system reads back the verified QR holder's name before sending.",
-        btnSpeakPay: "Tap & Speak to Pay (English / Oromo / Amharic)",
+        voiceSecSub: "Cannot read or type? Tap Speak to Pay, say the amount and shop (e.g., Pay 250 Birr to Jimma Supermarket), or record a 3-second voice authorization note. The system reads back the verified QR holder name before sending.",btnSpeakPay: "Tap & Speak to Pay (English / Oromo / Amharic)",
         btnRecNote: "Record 3s Voice Proof",
         btnHearHolder: "Hear QR Holder & Amount",
         voiceIdle: "Voice Assistant Ready: Tap 'Tap & Speak to Pay' and say e.g. 'Pay 250 to Jimma Supermarket' or 'Pay 650 to Farmer Coop'.",
@@ -404,7 +349,7 @@
         uniqSub: "When a student pays 300 ETB cash for a 265 ETB supermarket bill and the cashier has no 35 ETB paper notes, the cashier sends instant digital micro-change to the student's $ilp pointer.",
         escrowTitle: "Unique Innovation 2: Farmer Harvest Escrow",
         escrowBadge: "Rural Producer Protection",
-        escrowSub: "Protects rural farmers selling teff, maize, or coffee: buyer funds lock in an Open Payments quote until sack weight is verified at pickup—with voice confirmation in Afaan Oromo.",
+        escrowSub: "Protects rural farmers selling teff, maize, or coffee: buyer funds lock in an Open Payments quote until sack weight is verified at pickup - with voice confirmation in Afaan Oromo.",
         shieldTitle: "2. Safe-Pay Shield & Live Receipt Ledger",
         shieldBadge: "Anti-Phishing Engine",
         shieldSub: "Deterministic scoring before GNAP authorization - speaking warnings in Oromo, Amharic, or English.",
@@ -417,7 +362,8 @@
         btnSpoof: "Test Fake QR Sticker",
         ledgerTitle: "Recent Receipts (With Holder Name & Voice Proof):",
         equbTitle: "3. Equb Governance & Emergency Fast-Track",
-        equbSub: "Routine Equb payouts require 2-of-3 committee GNAP approvals. Medical emergencies unlock an immediate fast-track.",btnRoutine: "Routine Payout (12,000 ETB)",
+        equbSub: "Routine Equb payouts require 2-of-3 committee GNAP approvals. Medical emergencies unlock an immediate fast-track.",
+        btnRoutine: "Routine Payout (12,000 ETB)",
         btnEmergency: "Medical Emergency (<= 3,000 ETB)",
         btnSign: "Add Officer GNAP Signature",
         btnEscalate: "15-Min Auto-Escalation",
@@ -428,8 +374,7 @@
         c3a: "Community & Farmers", c3b: "Basic P2P transfer", c3c: "Equb 2-of-3 GNAP + Harvest Escrow + Sharafa",
         c4a: "Interoperability", c4b: "Closed wallet loop", c4c: "Open Payments ($ilp) + <60 KB 2G Offline",
         teamTitle: "5. Jimma Field Evidence & 6-Discipline Team Mapping",
-        fieldSummary: "Field interviews around Jimma University & local markets confirmed daily cash-change friction, fear of fake QR stickers at busy shops, and strong demand for Afaan Oromo & Amharic voice payments for non-literate farmers and merchants.",
-        r1t: "Information Science", r1d: "Open Payments architecture, GNAP flows, Voice-to-Pay parser, Safe-Pay engine, <60 KB web app.",
+        fieldSummary: "Field interviews around Jimma University & local markets confirmed daily cash-change friction, fear of fake QR stickers at busy shops, and strong demand for Afaan Oromo & Amharic voice payments for non-literate farmers and merchants.",r1t: "Information Science", r1d: "Open Payments architecture, GNAP flows, Voice-to-Pay parser, Safe-Pay engine, <60 KB web app.",
         r2t: "Economics", r2d: "Equb liquidity rotation rules, farmer harvest escrow pricing, zero-change Sharafa model.",
         r3t: "Public Health", r3d: "Non-literate accessibility standards, voice UX testing with community elders, rural inclusion.",
         r4t: "Medicine", r4d: "Emergency triage rules, whitelisted clinic pointers, <=3,000 ETB medical fast-track cap.",
@@ -442,7 +387,7 @@
         btnOffline: "Haala 2G / Offline",
         btnVoice: "Sagaleen Dhaggeeffadhu",
         heroTitle: "Kaffaltii Sagalee Barattoota, Qonnaan Bultootaa fi Suupermaarketii",
-        heroSub: "Namoota dubbisuu fi barreessuu hin dandeenye dabalatee—sagalee isaanii dubbachuun ykn waraabuun kaffaluu, maqaa abbaa QR sagaleen dhagahuu fi Telebirr, CBE Birr, CoopBank waliin kaffaluuf kan qophaa'e.",
+        heroSub: "Namoota dubbisuu fi barreessuu hin dandeenye dabalatee - sagalee isaanii dubbachuun ykn waraabuun kaffaluu, maqaa abbaa QR sagaleen dhagahuu fi Telebirr, CBE Birr, CoopBank waliin kaffaluuf kan qophaa'e.",
         stat1: "Barreessuu malee sagaleen kaffalaa",
         stat2: "Maqaa abbaa suupermaarketii ni agarsiisa",
         stat3: "Hayyama Equb 2-keessaa-3 + Yaala Ariifachiisaa",
@@ -460,7 +405,8 @@
         qrHint: "Maamiltoonni kaffaluun dura maqaa abbaa suupermaarketii akka mirkaneessaniif sagaleen ni dubbifama.",
         btnScanQr: "QR Itti Aanu Iskaan Godhi (Suupermaarketii / Qonnaan Bulaa)",
         btnSpeakName: "Maqaa Abbaa QR Dubbisi",
-        lblSender: "Waletii Keessan (Ergaa)",lblPreset: "Abbaa QR Iskaan Ta'e Filadhaa",
+        lblSender: "Waletii Keessan (Ergaa)",
+        lblPreset: "Abbaa QR Iskaan Ta'e Filadhaa",
         lblPointer: "Teessoo Kaffaltii ($ilp)",
         lblAmount: "Hanga Maallaqaa (ETB)",
         st1: "1. Incoming Payment",
@@ -478,8 +424,7 @@
         escrowSub: "Maallaqni bitataa hanga madaalliin xaafii/boqqolloo mirkanaa'utti ni eegama; Afaan Oromootiin ni mirkanaa'a.",
         shieldTitle: "2. Eegumsa Safe-Pay Shield fi Galmee Nagahee",
         shieldBadge: "Farra Gowwoomsaa",
-        shieldSub: "Hayyama GNAP dura qabxii balaa shallagee Afaan Oromootiin akeekkachiisa dubbata.",
-        rulesHeader: "Seera Sakatta'iinsaa (0-100):",
+        shieldSub: "Hayyama GNAP dura qabxii balaa shallagee Afaan Oromootiin akeekkachiisa dubbata.",rulesHeader: "Seera Sakatta'iinsaa (0-100):",
         rule1: "+45 qabxii: Istikarii QR fakkeessaa (Levenshtein <= 2)",
         rule2: "+25 qabxii: Abbaa QR hin galmoofne",
         rule3: "+20 qabxii: Maallaqa dachaa 3 ol ta'e",
@@ -512,13 +457,13 @@
         netOnline: "\u1218\u1235\u1218\u122d \u120b\u12ed: Open Payments",
         netOffline: "\u12e82G \u12a6\u134d\u120b\u12ed\u1295 \u12c8\u1228\u134b \u1295\u1241 \u1290\u12cd",
         btnOffline: "2G / \u12a6\u134d\u120b\u12ed\u1295 \u1201\u1294\u1273",
-        btnVoice: "\u1260\u12f5\u121d\u133d \u12a0\u1295\u1265\u1265",heroTitle: "\u1260\u12f5\u121d\u133d \u12e8\u121a\u1230\u122b \u12e8\u12ab\u121d\u1353\u1235\u1363 \u12e8\u1308\u1260\u122c\u12ce\u127d \u12a5\u1293 \u12e8\u1231\u1350\u122d\u121b\u122d\u12ac\u1275 \u12ad\u134d\u12eb",
+        btnVoice: "\u1260\u12f5\u121d\u133d \u12a0\u1295\u1265\u1265",
+        heroTitle: "\u1260\u12f5\u121d\u133d \u12e8\u121a\u1230\u122b \u12e8\u12ab\u121d\u1353\u1235\u1363 \u12e8\u1308\u1260\u122c\u12ce\u127d \u12a5\u1293 \u12e8\u1231\u1350\u122d\u121b\u122d\u12ac\u1275 \u12ad\u134d\u12eb",
         heroSub: "\u121b\u1295\u1260\u1265 \u12a5\u1293 \u1218\u133b\u134d \u1208\u121b\u12ed\u127d\u1209 \u1270\u121b\u122a\u12ce\u127d\u1363 \u1308\u1260\u122c\u12ce\u127d \u12a5\u1293 \u1290\u130b\u12f4\u12ce\u127d \u1260\u12f5\u121d\u133d \u1260\u1218\u1293\u1308\u122d \u12c8\u12ed\u121d \u1260\u1218\u1245\u1228\u133d \u12a5\u1295\u12f2\u12a8\u134d\u1209 \u12a5\u1293 \u12e8QR \u1263\u1208\u1264\u1271\u1295 \u1235\u121d \u1260\u12f5\u121d\u133d \u12a5\u1295\u12f2\u1230\u1219 \u12e8\u1270\u1308\u1290\u1263\u1362",
         stat1: "\u1233\u12ed\u133d\u1349 \u1260\u12f5\u121d\u133d \u12ed\u12ad\u1348\u1209",
         stat2: "\u12e8\u1231\u1350\u122d\u121b\u122d\u12ac\u1271\u1295 \u1263\u1208\u1264\u1275 \u1235\u121d \u12eb\u1233\u12eb\u120d",
         stat3: "\u12e8\u12d5\u1241\u1265 2-\u12a8-3 GNAP + \u12e815 \u12f0\u1242\u1243 \u1205\u12ad\u121d\u1293",
-        stat4: "\u12f2\u1302\u1273\u120d \u12dd\u122d\u12dd\u122d \u12a5\u1293 \u12e8\u1308\u1260\u122c \u12cb\u1235\u1275\u1293",
-        voiceSecTitle: "\u12e8\u12f5\u121d\u133d \u12ad\u134d\u12eb \u1228\u12f3\u1275 (\u121b\u1295\u1260\u1265 \u1208\u121b\u12ed\u127d\u1209 \u1270\u1320\u1243\u121a\u12ce\u127d)",
+        stat4: "\u12f2\u1302\u1273\u120d \u12dd\u122d\u12dd\u122d \u12a5\u1293 \u12e8\u1308\u1260\u122c \u12cb\u1235\u1275\u1293",voiceSecTitle: "\u12e8\u12f5\u121d\u133d \u12ad\u134d\u12eb \u1228\u12f3\u1275 (\u121b\u1295\u1260\u1265 \u1208\u121b\u12ed\u127d\u1209 \u1270\u1320\u1243\u121a\u12ce\u127d)",
         voiceSecBadge: "\u12ed\u1293\u1308\u1229 \u12c8\u12ed\u121d \u12f5\u121d\u133d \u12ed\u1245\u1228\u1339",
         voiceSecSub: "\u121b\u1295\u1260\u1265 \u12c8\u12ed\u121d \u1218\u133b\u134d \u12a0\u12ed\u127d\u1209\u121d? '\u1260\u12f5\u121d\u133d \u12ed\u12ad\u1348\u1209'\u1295 \u1270\u132b\u1290\u12cd \u1218\u1320\u1291\u1295 \u12a5\u1293 \u1231\u1241\u1295 \u12ed\u1293\u1308\u1229 \u12c8\u12ed\u121d \u12e83 \u1230\u12ae\u1295\u12f5 \u12f5\u121d\u133d \u12ed\u1245\u1228\u1339\u1362",
         btnSpeakPay: "\u12ed\u132b\u1291 \u12a5\u1293 \u1260\u12f5\u121d\u133d \u12ed\u12ad\u1348\u1209",
@@ -533,7 +478,8 @@
         btnSpeakName: "\u12e8\u1263\u1208\u1264\u1271\u1295 \u1235\u121d \u1260\u12f5\u121d\u133d \u1235\u121b",
         lblSender: "\u12e8\u12a5\u122d\u1235\u12ce \u12cb\u120c\u1275 (\u12a8\u134b\u12ed)",
         lblPreset: "\u12e8\u1270\u1243\u1298 QR \u1263\u1208\u1264\u1275",
-        lblPointer: "\u12e8\u1270\u1240\u1263\u12ed \u12ad\u134d\u12eb \u12a0\u12f5\u122b\u123b ($ilp)",lblAmount: "\u12e8\u1265\u122d \u1218\u1320\u1295 (ETB)",
+        lblPointer: "\u12e8\u1270\u1240\u1263\u12ed \u12ad\u134d\u12eb \u12a0\u12f5\u122b\u123b ($ilp)",
+        lblAmount: "\u12e8\u1265\u122d \u1218\u1320\u1295 (ETB)",
         st1: "1. Incoming Payment",
         st2: "2. \u12cb\u130b (ETB)",
         st3: "3. GNAP \u1348\u1243\u12f5",
@@ -543,8 +489,7 @@
         txReady: "\u12dd\u130d\u1301 \u1290\u12cd\u1362 QR \u12ed\u1243\u1299 \u12c8\u12ed\u121d \u1260\u12f5\u121d\u133d \u12ed\u1293\u1308\u1229\u1363 \u12e8\u1263\u1208\u1264\u1271\u1295 \u1235\u121d \u12eb\u1228\u130b\u130d\u1321\u1362",
         uniqTitle: "\u120d\u12e9 \u1348\u1320\u122b 1: \u12f2\u1302\u1273\u120d \u12dd\u122d\u12dd\u122d (Zero-Change Sharafa)",
         uniqBadge: "\u12e8\u12dd\u122d\u12dd\u122d \u12a5\u1325\u1228\u1275 \u12ed\u1348\u1273\u120d",
-        uniqSub: "\u1260\u1305\u121b \u1231\u1350\u122d\u121b\u122d\u12ac\u1275 \u12e815 \u12c8\u12ed\u121d 35 \u1265\u122d \u12dd\u122d\u12dd\u122d \u1232\u1323\u134b \u1308\u1295\u12d8\u1265 \u1260\u1240\u1325\u1273 \u12c8\u12f0 \u1270\u121b\u122a\u12cd \u12cb\u120c\u1275 \u12ed\u1218\u1208\u1233\u120d\u1362",
-        escrowTitle: "\u120d\u12e9 \u1348\u1320\u122b 2: \u12e8\u1308\u1260\u122c \u121d\u122d\u1275 \u12cb\u1235\u1275\u1293 (Harvest Escrow)",
+        uniqSub: "\u1260\u1305\u121b \u1231\u1350\u122d\u121b\u122d\u12ac\u1275 \u12e815 \u12c8\u12ed\u121d 35 \u1265\u122d \u12dd\u122d\u12dd\u122d \u1232\u1323\u134b \u1308\u1295\u12d8\u1265 \u1260\u1240\u1325\u1273 \u12c8\u12f0 \u1270\u121b\u122a\u12cd \u12cb\u120c\u1275 \u12ed\u1218\u1208\u1233\u120d\u1362",escrowTitle: "\u120d\u12e9 \u1348\u1320\u122b 2: \u12e8\u1308\u1260\u122c \u121d\u122d\u1275 \u12cb\u1235\u1275\u1293 (Harvest Escrow)",
         escrowBadge: "\u12e8\u1308\u1260\u122c\u12ce\u127d \u1325\u1260\u1243",
         escrowSub: "\u12e8\u1324\u134d \u12c8\u12ed\u121d \u1266\u1246\u120e \u12ad\u1265\u12f0\u1275 \u12a5\u1235\u12aa\u1228\u130b\u1308\u1325 \u12f5\u1228\u1235 \u12e8\u1308\u12e3\u12cd \u1265\u122d \u1260\u12cb\u1235\u1275\u1293 \u12ed\u1246\u12eb\u120d\u1362",
         shieldTitle: "2. \u12e8Safe-Pay Shield \u1325\u1260\u1243 \u12a5\u1293 \u12f0\u1228\u1230\u129d",
@@ -565,12 +510,13 @@
         btnSign: "\u12e8\u12ae\u121a\u1274 GNAP \u134a\u122d\u121b \u1328\u121d\u122d",
         btnEscalate: "\u126015 \u12f0\u1242\u1243 \u12a0\u1235\u1270\u120b\u120d\u134d",
         compTitle: "4. CampusPay \u12a8Telebirr \u12a5\u1293 CBE Birr \u130b\u122d",
-        thCap: "\u12a0\u1308\u120d\u130d\u120e\u1275", thOld: "Telebirr / CBE Birr", thNew: "CampusPay & Community",c1a: "\u121b\u1295\u1260\u1265 \u1208\u121b\u12ed\u127d\u1209", c1b: "\u133d\u1211\u134d \u1265\u127b", c1c: "\u1260\u12f5\u121d\u133d \u1218\u12ad\u1348\u120d + \u12e8\u12f5\u121d\u133d \u121b\u1228\u130b\u1308\u132b",
+        thCap: "\u12a0\u1308\u120d\u130d\u120e\u1275", thOld: "Telebirr / CBE Birr", thNew: "CampusPay & Community",
+        c1a: "\u121b\u1295\u1260\u1265 \u1208\u121b\u12ed\u127d\u1209", c1b: "\u133d\u1211\u134d \u1265\u127b", c1c: "\u1260\u12f5\u121d\u133d \u1218\u12ad\u1348\u120d + \u12e8\u12f5\u121d\u133d \u121b\u1228\u130b\u1308\u132b",
         c2a: "\u12e8QR \u1263\u1208\u1264\u1275 \u12f0\u1205\u1295\u1290\u1275", c2b: "\u1241\u1325\u122d \u1265\u127b", c2c: "\u12e8\u1263\u1208\u1264\u1271\u1295 \u1219\u1209 \u1235\u121d \u12eb\u1233\u12eb\u120d \u12a5\u1293 \u12ed\u1293\u1308\u122b\u120d",
         c3a: "\u121b\u1205\u1260\u1228\u1230\u1265 & \u1308\u1260\u122c", c3b: "\u1270\u122b \u12dd\u12cd\u12cd\u122d", c3c: "Equb GNAP + \u12e8\u1308\u1260\u122c \u12cb\u1235\u1275\u1293 + \u12dd\u122d\u12dd\u122d",
         c4a: "\u1270\u1293\u1263\u1262\u1290\u1275", c4b: "\u12a0\u1295\u12f5 \u12a0\u1355 \u1265\u127b", c4c: "Open Payments ($ilp) + <60 KB 2G",
         teamTitle: "5. \u12e8\u1305\u121b \u12e8\u1218\u1235\u12ad \u121b\u1235\u1228\u1303 \u12a5\u1293 \u12e86 \u12d8\u122d\u134e\u127d \u1261\u12f5\u1295 \u12f5\u122d\u123b",
-        fieldSummary: "\u1260\u1305\u121b \u12e9\u1292\u1268\u122d\u1232\u1272 \u12a5\u1293 \u1308\u1260\u12eb\u12ce\u127d \u12e8\u1270\u12f0\u1228\u1308 \u1243\u1208-\u1218\u1320\u12ed\u1245 \u121b\u1295\u1260\u1265 \u1208\u121b\u12ed\u127d\u1209 \u1308\u1260\u122c\u12ce\u127d \u12a5\u1293 \u1290\u130b\u12f4\u12ce\u127d \u1260\u12f5\u121d\u133d \u12e8\u1218\u12ad\u1348\u120d \u12a0\u1235\u1348\u120b\u130a\u1290\u1275\u1295 \u12a0\u1228\u130b\u130d\u1327\u120d\u1362",
+        fieldSummary: "\u1260\u1305\u121b \u12e9\u1292\u1268\u122d\u1232\u1272 \u12a5\u1293 \u1308\u1260\u12eb\u12ce\u127d \u12e8\u1270\u12f0\u1228\u1308 \u1243\u1208-\u1218\u1320\u12ed\u1245 \u121b\u1295\u1260\u1265 \u1208\u121b\u12ed\u127d\u1209 \u1308\u1260\u122c\u12ce\u127d \u12a5\u1293 \u1290\u130b\u12f4\u12ce\u127d \u1260\u12f5\u121d\u133d\u12e8\u1218\u12ad\u1348\u120d \u12a0\u1235\u1348\u120b\u130a\u1290\u1275\u1295 \u12a0\u1228\u130b\u130d\u1327\u120d\u1362",
         r1t: "Information Science", r1d: "Open Payments, GNAP, Voice-to-Pay, Safe-Pay engine, <60 KB web app.",
         r2t: "Economics", r2d: "\u12e8\u12d5\u1241\u1265 \u1205\u130d\u1363 \u12e8\u1308\u1260\u122c \u121d\u122d\u1275 \u12cb\u130b \u12a5\u1293 \u12f2\u1302\u1273\u120d \u12dd\u122d\u12dd\u122d \u121e\u12f4\u120d\u1362",
         r3t: "Public Health", r3d: "\u121b\u1295\u1260\u1265 \u1208\u121b\u12ed\u127d\u1209 \u1270\u12f0\u122b\u123d\u1290\u1275 \u12a5\u1293 \u12e8\u12f5\u121d\u133d \u134d\u1270\u123b\u1362",
@@ -594,35 +540,33 @@
       currentLang = lang;
       ["en", "om", "am"].forEach(function(code) {
         var btn = document.getElementById("btn-" + code);
-        if (btn) btn.className = (code === lang) ? "active" : "";
+        if (btn) { btn.className = (code === lang) ? "active" : ""; }
       });
       var t = dict[lang];
       var nodes = document.querySelectorAll("[data-i18n]");
       for (var i = 0; i < nodes.length; i++) {
         var key = nodes[i].getAttribute("data-i18n");
-        if (t[key]) nodes[i].textContent = t[key];
+        if (t[key]) { nodes[i].textContent = t[key]; }
       }
       document.getElementById("netBadge").textContent = offlineMode ? t.netOffline : t.netOnline;
     }
 
     function speakText(text) {
-      if (!("speechSynthesis" in window)) return;
+      if (!("speechSynthesis" in window)) { return; }
       var u = new SpeechSynthesisUtterance(text);
       speechSynthesis.cancel();
       speechSynthesis.speak(u);
     }
 
-    function speakSummary() {
-      speakConfirmation();
-    }function speakConfirmation() {
+    function speakSummary() { speakConfirmation(); }
+
+    function speakConfirmation() {
       var holder = document.getElementById("holderFullName").textContent;
       var amt = document.getElementById("amountInput").value;
       if (currentLang === "om") {
-        speakText("Abbaan QR " + holder + " dha. Hangi kaffaltii qarshii " + amt + " dha. Mirkaneessuuf Amma Kaffali tuqaa.");
-      } else if (currentLang === "am") {
-        speakText("The QR holder is " + holder + ". Amount is " + amt + " Birr.");
+        speakText("Abbaan QR " + holder + " dha. Hangi kaffaltii qarshii " + amt + " dha.");
       } else {
-        speakText("Verified QR Holder is " + holder + ". Amount to pay is " + amt + " Birr. Tap Confirm and Pay to complete.");
+        speakText("Verified QR Holder is " + holder + ". Amount to pay is " + amt + " Birr.");
       }
     }
 
@@ -630,47 +574,40 @@
       var SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
       var tBox = document.getElementById("voiceTranscript");
       if (!SpeechRec) {
-        var sample = prompt("Speak simulation (e.g., 'Pay 250 to Jimma Supermarket' or 'Pay 650 to Farmer'):", "Pay 250 to Jimma Supermarket");
-        if (sample) processVoiceCommand(sample);
+        var sample = prompt("Speak simulation (e.g., Pay 250 to Jimma Supermarket):", "Pay 250 to Jimma Supermarket");
+        if (sample) { processVoiceCommand(sample); }
         return;
       }
       var rec = new SpeechRec();
-      rec.lang = currentLang === "am" ? "am-ET" : "en-US";
-      tBox.innerHTML = "<b>Listening...</b> Speak amount and receiver (e.g. 'Pay 250 to Jimma Supermarket' or 'Pay 650 to Farmer Coop').";
+      rec.lang = "en-US";
+      tBox.innerHTML = "<b>Listening...</b> Say amount and receiver (e.g. Pay 250 to Jimma Supermarket).";
       rec.onresult = function(e) {
         var spoken = e.results[0][0].transcript;
         processVoiceCommand(spoken);
       };
       rec.onerror = function() {
-        tBox.innerHTML = "Mic unavailable in browser. Try recording a 3s voice note or click Speak Confirmation.";
+        var fallback = prompt("Mic blocked in browser. Type what you spoke (e.g. Pay 650 to Farmer):", "Pay 650 to Farmer");
+        if (fallback) { processVoiceCommand(fallback); }
       };
       rec.start();
-    }
-
-    function processVoiceCommand(spoken) {
-      var lower = spoken.toLowerCase();
-      var numMatch = lower.match(/\d+/);
-      if (lower.indexOf("farmer") !== -1  lower.indexOf("teff") !== -1  lower.indexOf("qonnaan") !== -1) {
+    }function processVoiceCommand(spoken) {
+      var text = String(spoken).toLowerCase();
+      var numMatch = text.match(/\d+/);
+      if (text.indexOf("farmer") !== -1  text.indexOf("teff") !== -1  text.indexOf("qonnaan") !== -1) {
         document.getElementById("presetScenario").value = "farmer";
-        applyPreset();
-      } else if (lower.indexOf("cafe") !== -1 || lower.indexOf("lunch") !== -1) {
+      } else if (text.indexOf("cafe") !== -1 || text.indexOf("lunch") !== -1) {
         document.getElementById("presetScenario").value = "cafe";
-        applyPreset();
-      } else if (lower.indexOf("clinic") !== -1 || lower.indexOf("hospital") !== -1) {
+      } else if (text.indexOf("clinic") !== -1 || text.indexOf("hospital") !== -1) {
         document.getElementById("presetScenario").value = "clinic";
-        applyPreset();
       } else {
         document.getElementById("presetScenario").value = "supermarket";
-        applyPreset();
       }
-      if (numMatch) {
-        document.getElementById("amountInput").value = Number(numMatch[0]);
-      }
+      applyPreset();
+      if (numMatch) { document.getElementById("amountInput").value = Number(numMatch[0]); }
       evaluateShield();
       var holder = document.getElementById("holderFullName").textContent;
       var amt = document.getElementById("amountInput").value;
-      document.getElementById("voiceTranscript").innerHTML =
-        "<b>Heard:</b> \"" + spoken + "\"<br/><b>Matched QR Holder:</b> " + holder + " | <b>Amount:</b> " + amt + " ETB (Speaking confirmation aloud...)";
+      document.getElementById("voiceTranscript").innerHTML = "<b>Heard:</b> " + spoken + "<br/><b>Matched QR Holder:</b> " + holder + " | <b>Amount:</b> " + amt + " ETB";
       speakConfirmation();
     }
 
@@ -683,17 +620,16 @@
       }
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
         hasVoiceProof = true;
-        document.getElementById("voiceTranscript").innerHTML = "<b>Voice Authorization Tag Attached:</b> Audio signature #VP-" + Math.floor(100 + Math.random()*900) + " ready for receipt.";
+        document.getElementById("voiceTranscript").innerHTML = "<b>Voice Authorization Tag Attached:</b> Audio signature #VP-" + Math.floor(100 + Math.random() * 900) + " ready.";
         return;
       }
       navigator.mediaDevices.getUserMedia({ audio: true }).then(function(stream) {
         recordedChunks = [];
         mediaRecorder = new MediaRecorder(stream);
-        mediaRecorder.ondataavailable = function(e) { if (e.data.size > 0) recordedChunks.push(e.data); };
+        mediaRecorder.ondataavailable = function(e) { if (e.data.size > 0) { recordedChunks.push(e.data); } };
         mediaRecorder.onstop = function() {
-          var blob = new Blob(recordedChunks, { type: "audio/webm" });var url = URL.createObjectURL(blob);
-          var audioEl = document.getElementById("recordedAudio");
-          audioEl.src = url;
+          var blob = new Blob(recordedChunks, { type: "audio/webm" });
+          document.getElementById("recordedAudio").src = URL.createObjectURL(blob);
           document.getElementById("audioPlaybackWrap").style.display = "flex";
           hasVoiceProof = true;
           stream.getTracks().forEach(function(tr) { tr.stop(); });
@@ -731,15 +667,12 @@
       if (val === "clinic") { p.value = "$ilp.campuspay.et/clinic-01"; a.value = 1800; }
       if (val === "spoof") { p.value = "$ilp.campusp4y.et/supermarket-01"; a.value = 4500; }
       syncManualPointer();
-    }
-
-    function syncManualPointer() {
+    }function syncManualPointer() {
       var ptr = document.getElementById("pointerInput").value.trim().toLowerCase();
       var card = document.getElementById("holderCard");
       var badge = document.getElementById("holderBadgeText");
       var nameEl = document.getElementById("holderFullName");
       var lineEl = document.getElementById("qrPointerLine");
-
       if (registry[ptr]) {
         card.classList.remove("danger-card");
         badge.textContent = "VERIFIED QR HOLDER IDENTITY (NBE SANDBOX KYC TIER 2)";
@@ -756,8 +689,8 @@
 
     function levenshtein(a, b) {
       var m = [];
-      for (var i = 0; i <= a.length; i++) m[i] = [i];
-      for (var j = 1; j <= b.length; j++) m[0][j] = j;
+      for (var i = 0; i <= a.length; i++) { m[i] = [i]; }
+      for (var j = 1; j <= b.length; j++) { m[0][j] = j; }
       for (var i = 1; i <= a.length; i++) {
         for (var j = 1; j <= b.length; j++) {
           m[i][j] = a[i - 1] === b[j - 1] ? m[i - 1][j - 1] : 1 + Math.min(m[i - 1][j], m[i][j - 1], m[i - 1][j - 1]);
@@ -772,35 +705,25 @@
       var known = Object.keys(registry);
       var score = 0;
       var reasons = [];
-
       if (known.indexOf(ptr) === -1) {
-        var minDist = Math.min.apply(null, known.map(function(k) { return levenshtein(ptr, k); }));if (minDist > 0 && minDist <= 2) {
-          score += 45;
-          reasons.push("Lookalike QR sticker spoofing (+45, edit distance " + minDist + ")");
-        } else {
-          score += 25;
-          reasons.push("Unverified QR holder (+25)");
-        }
+        var minDist = Math.min.apply(null, known.map(function(k) { return levenshtein(ptr, k); }));
+        if (minDist > 0 && minDist <= 2) { score += 45; reasons.push("Lookalike QR sticker spoofing (+45, edit distance " + minDist + ")"); }
+        else { score += 25; reasons.push("Unverified QR holder (+25)"); }
       }
       if (amt > 2000) { score += 20; reasons.push("Amount > 3x median spend (+20)"); }
       if (amt >= 4000) { score += 15; reasons.push("High-value burst anomaly (+15)"); }
-
       var box = document.getElementById("shieldVerdict");
       var holderName = registry[ptr] ? registry[ptr].holder : "Unverified Holder";
-      if (score >= 70) {
-        box.innerHTML = "<span class='pill-high'>Risk Score: " + score + " / 100 - HIGH RISK (BLOCKED)</span><br/>" + reasons.join(" | ");
-      } else if (score >= 30) {
-        box.innerHTML = "<span class='pill-med'>Risk Score: " + score + " / 100 - MEDIUM RISK (STEP-UP CONFIRM)</span><br/>" + reasons.join(" | ");
-      } else {
-        box.innerHTML = "<span class='pill-low'>Risk Score: " + score + " / 100 - LOW RISK (Verified Holder: " + holderName + ")</span>";
-      }
+      if (score >= 70) { box.innerHTML = "<span class='pill-high'>Risk Score: " + score + " / 100 - HIGH RISK (BLOCKED)</span><br/>" + reasons.join(" | "); }
+      else if (score >= 30) { box.innerHTML = "<span class='pill-med'>Risk Score: " + score + " / 100 - MEDIUM RISK (STEP-UP CONFIRM)</span><br/>" + reasons.join(" | "); }
+      else { box.innerHTML = "<span class='pill-low'>Risk Score: " + score + " / 100 - LOW RISK (Verified Holder: " + holderName + ")</span>"; }
       return score;
     }
 
     function testSpoof() {
       document.getElementById("presetScenario").value = "spoof";
       applyPreset();
-      speakText("Warning! Unverified QR sticker detected. The holder name does not match Jimma Central Supermarket. Payment blocked.");
+      speakText("Warning! Unverified QR sticker detected. Payment blocked.");
     }
 
     function resetFlow() {
@@ -815,30 +738,24 @@
       var amt = document.getElementById("amountInput").value;
       var holderName = registry[ptr] ? registry[ptr].holder : ptr;
       var receiptId = "CP-" + Math.floor(1000 + Math.random() * 9000);
-
       if (score >= 70) {
-        document.getElementById("txOutput").innerHTML = "<span class='pill-high'>Blocked by Safe-Pay Shield!</span> Unverified QR holder rejected.";
-        speakText("Warning! High fraud risk detected. Payment blocked.");
+        document.getElementById("txOutput").innerHTML = "<span class='pill-high'>Blocked by Safe-Pay Shield!</span> Unverified QR holder rejected.";speakText("Warning! High fraud risk detected. Payment blocked.");
         return;
       }
-
       var ledger = document.getElementById("txLedger");
       var item = document.createElement("div");
       item.className = "tx-item";
       var voiceTag = hasVoiceProof ? " [Voice Proof]" : "";
-
       if (offlineMode) {
         document.getElementById("txOutput").innerHTML = "<b>2G Offline Voucher Queued (#" + receiptId + "):</b> " + amt + " ETB to <b>" + holderName + "</b>" + voiceTag + ".";
         item.innerHTML = "<span>#" + receiptId + " - " + wallet + " to <b>" + holderName + "</b> (2G Queued)" + voiceTag + "</span><b>" + amt + " ETB</b>";
         ledger.prepend(item);
         return;
       }
-
       ["st1", "st2", "st3", "st4"].forEach(function(id, idx) {
         setTimeout(function() { document.getElementById(id).classList.add("done"); }, idx * 150);
       });
-      document.getElementById("txOutput").innerHTML =
-        "<b>Settled (#" + receiptId + ") via Open Payments:</b><br/>Paid <b>" + amt + " ETB</b> from " + wallet + " to <b>" + holderName + "</b> (" + ptr + ")" + voiceTag;
+      document.getElementById("txOutput").innerHTML = "<b>Settled (#" + receiptId + ") via Open Payments:</b><br/>Paid <b>" + amt + " ETB</b> from " + wallet + " to <b>" + holderName + "</b> (" + ptr + ")" + voiceTag;
       item.innerHTML = "<span>#" + receiptId + " - " + wallet + " to <b>" + holderName + "</b>" + voiceTag + "</span><b>" + amt + " ETB</b>";
       ledger.prepend(item);
       speakText("Payment of " + amt + " Birr to " + holderName + " completed.");
@@ -846,21 +763,19 @@
 
     function sendMicroChange(etb) {
       var receiptId = "SH-" + Math.floor(100 + Math.random() * 900);
-      document.getElementById("changeBox").innerHTML =
-        "<span class='pill-low'>Digital Sharafa Sent (#" + receiptId + "):</span> Selamawit Bekele (Jimma Supermarket) returned <b>" + etb + " ETB</b> exact change to student pointer <code>$ilp.campuspay.et/abdi</code>.";var item = document.createElement("div");
+      document.getElementById("changeBox").innerHTML = "<span class='pill-low'>Digital Sharafa Sent (#" + receiptId + "):</span> Selamawit Bekele returned <b>" + etb + " ETB</b> exact change to student pointer <code>$ilp.campuspay.et/abdi</code>.";
+      var item = document.createElement("div");
       item.className = "tx-item";
       item.innerHTML = "<span>#" + receiptId + " - Supermarket Sharafa Change to Student</span><b>+" + etb + " ETB</b>";
       document.getElementById("txLedger").prepend(item);
     }
 
     function lockHarvestEscrow() {
-      document.getElementById("escrowBox").innerHTML =
-        "<span class='pill-med'>Escrow Locked (650 ETB):</span> Funds reserved via Open Payments Quote for <b>Obbo Tadesse Gemechu</b> until teff sack weight is confirmed.";
+      document.getElementById("escrowBox").innerHTML = "<span class='pill-med'>Escrow Locked (650 ETB):</span> Funds reserved via Open Payments Quote for <b>Obbo Tadesse Gemechu</b> until teff sack weight is confirmed.";
     }
 
     function releaseHarvestEscrow() {
-      document.getElementById("escrowBox").innerHTML =
-        "<span class='pill-low'>Harvest Escrow Released (650 ETB):</span> Weight verified! Outgoing Payment settled to <b>Obbo Tadesse Gemechu</b> ($ilp.campuspay.et/farmer-coop).";
+      document.getElementById("escrowBox").innerHTML = "<span class='pill-low'>Harvest Escrow Released (650 ETB):</span> Weight verified! Outgoing Payment settled to <b>Obbo Tadesse Gemechu</b>.";
       speakText("650 Birr harvest payment released to Obbo Tadesse Gemechu.");
     }
 
@@ -871,18 +786,16 @@
       document.getElementById("modeEmergency").classList.toggle("active", mode === "emergency");
       var box = document.getElementById("equbBox");
       if (mode === "emergency") {
-        box.innerHTML = "<b>Medical Emergency Fast-Track (&lt;= 3,000 ETB):</b> 1-of-3 pre-authorized GNAP policy unlocked for <b>Dr. Dawit Mekonnen — Jimma Medical Clinic</b>.";
+        box.innerHTML = "<b>Medical Emergency Fast-Track (&lt;= 3,000 ETB):</b> 1-of-3 pre-authorized GNAP policy unlocked for <b>Dr. Dawit Mekonnen - Jimma Medical Clinic</b>.";
       } else {
         box.innerHTML = "<b>Routine Equb Cycle (12,000 ETB):</b> Approvals: 1 / 3 (Treasurer signed). Needs 1 more officer via GNAP interactive grant.";
       }
     }
 
     function addApproval() {
-      if (equbMode === "emergency") return;
+      if (equbMode === "emergency") { return; }
       approvals = Math.min(3, approvals + 1);
-      document.getElementById("equbBox").innerHTML = approvals >= 2
-        ? "<span class='pill-low'>Quorum Reached (" + approvals + " / 3 GNAP Signatures)!</span> Outgoing Equb payout authorized."
-        : "Approvals: " + approvals + " / 3.";
+      document.getElementById("equbBox").innerHTML = approvals >= 2 ? "<span class='pill-low'>Quorum Reached (" + approvals + " / 3 GNAP Signatures)!</span> Outgoing Equb payout authorized." : "Approvals: " + approvals + " / 3.";
     }
 
     function triggerEscalation() {
