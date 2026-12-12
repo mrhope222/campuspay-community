@@ -1,4 +1,4 @@
-var CACHE_NAME = "campuspay-app-v5";
+var CACHE_NAME = "campuspay-app-v6";
 var ASSETS = [
   "/campuspay-community/",
   "/campuspay-community/index.html",
