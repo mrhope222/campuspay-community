@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CampusPay &amp; Community | Account &amp; Role Dashboard</title>
+  <style>
+    body{font-family:system-ui,sans-serif;background:#0b1220;color:#f1f5f9;margin:0;padding:24px}
+    main{max-width:920px;margin:auto;display:grid;gap:18px}
+    section{background:#121c2e;border:1px solid #263759;border-radius:14px;padding:20px}input,select,button{font:inherit;padding:10px;border-radius:8px;border:1px solid #42516d;background:#18253d;color:#fff;width:100%;box-sizing:border-box}
+    form{display:grid;gap:10px;margin:12px 0}
+    .columns{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+    button{background:#10b981;color:#052e16;font-weight:700;cursor:pointer}
+    li{padding:9px 0;border-bottom:1px solid #263759;overflow-wrap:anywhere}
+    a{color:#38bdf8;text-decoration:none;font-weight:600}
+    #authMessage[data-kind=error]{color:#fca5a5} #authMessage[data-kind=success]{color:#6ee7b7}
+    small{color:#aab7ca}
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/supabase-client.js"></script>
+  <script defer src="js/dashboard.js"></script>
+  <script defer src="js/auth.js"></script>
+</head>
+<body>
+<main>
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+    <h1>CampusPay &amp; Community</h1>
+    <a href="index.html">&larr; Back to Voice &amp; QR Open Payments</a>
+  </div>
+  <p id="authMessage" role="status" aria-live="polite"></p>
+  <div class="columns">
+    <section>
+      <h2>Create account</h2>
+      <form id="registerForm">
+        <input id="registerName" placeholder="Full name" required maxlength="100">
+        <input id="registerEmail" type="email" placeholder="Email" required>
+        <input id="registerPassword" type="password" placeholder="Password (min 8 characters)" minlength="8" required>
+        <select id="registerRole" required>
+          <option value="student">Student</option>
+          <option value="merchant">Merchant (approval required)</option>
+          <option value="farmer">Farmer (approval required)</option>
+        </select>
+        <small>Committee membership is assigned by an administrator.</small>
+        <button type="submit">Register</button>
+      </form>
+    </section>
+    <section>
+      <h2>Log in</h2>
+      <form id="loginForm">
+        <input id="loginEmail" type="email" placeholder="Email" required>
+        <input id="loginPassword" type="password" placeholder="Password" required>
+        <button type="submit">Log in</button>
+      </form>
+      <button id="logoutButton" type="button" style="background:#334155;color:#f1f5f9;">Log out</button>
+    </section>
+  </div>
+  <section>
+    <h2>My dashboard</h2>
+    <p><strong id="dashboardName">Not signed in</strong></p>
+    <p>Role: <span id="dashboardRole"></span> | Pointer: <code id="dashboardPointer"></code></p>
+    <p id="roleRequestStatus"></p>
+
+    <div id="merchantCreateBox" style="display:none;margin:14px 0;padding:14px;background:#0b1220;border:1px solid #263759;border-radius:10px;">
+      <h3>Create Payment Request (Merchant / Farmer)</h3>
+      <form id="createReqForm">
+        <input id="reqAmount" type="number" step="0.01" min="1" placeholder="Amount (ETB)" required>
+        <input id="reqDesc" placeholder="Description (e.g., 50kg Teff Sack or Supermarket Groceries)" required>
+        <input id="reqVoice" placeholder="Optional voice note reference">
+        <button type="submit">Publish Payment Request</button>
+      </form>
+    </div>
+
+    <div id="equbCommitteeBox" style="display:none;margin:14px 0;padding:14px;background:#0b1220;border:1px solid #f59e0b;border-radius:10px;">
+      <h3>Equb Committee 2-of-3 GNAP Approvals</h3>
+      <ul id="equbPayoutList"></ul>
+    </div>
+
+    <h3>My payment requests</h3>
+    <ul id="paymentRequestHistory">Sign in to view your records.</ul>
+    <h3>My transaction history</h3>
+    <ul id="transactionHistory">Sign in to view your records.</ul>
+  </section>
+</main>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    document.getElementById("createReqForm")?.addEventListener("submit", async (e) => {e.preventDefault();
+      try {
+        const res = await window.CampusPayDashboard.createPaymentRequest({
+          amount: document.getElementById("reqAmount").value,
+          description: document.getElementById("reqDesc").value,
+          voiceProof: document.getElementById("reqVoice").value
+        });
+        window.CampusPayAuth.message(res.queuedOffline ? "Offline: queued for 2G sync." : "Payment request published.");
+        e.target.reset();
+      } catch (err) { window.CampusPayAuth.message(err.message, true); }
+    });
+  });
+</script>
+</body>
+</html>
