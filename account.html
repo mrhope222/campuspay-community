@@ -14,17 +14,17 @@
     body { margin: 0; background: #0f172a; display: flex; justify-content: center; min-height: 100vh; }
     .phone { width: 100%; max-width: 440px; background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; position: relative; padding-bottom: 76px; }
     .topbar { background: #fff; padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e2e8f0; }
-    .brand-left { font-weight: 800; color: var(--green-dark); font-size: 0.95rem; }
-    .brand-right { font-weight: 800; color: var(--blue); font-size: 0.95rem; text-decoration: none; }
+    .brand-left { font-weight: 800; color: var(--green-dark); font-size: 0.95rem; display: flex; align-items: center; gap: 6px; }
+    .brand-right { font-weight: 800; color: var(--blue); font-size: 0.9rem; text-decoration: none; }
     .hero { background: linear-gradient(135deg, #76c838, #58a622); color: #fff; padding: 16px; border-bottom-left-radius: 18px; border-bottom-right-radius: 18px; }
     .user-row { display: flex; justify-content: space-between; align-items: center; }
     .avatar { width: 38px; height: 38px; border-radius: 50%; background: #fff; color: var(--green-dark); font-weight: 800; display: inline-flex; align-items: center; justify-content: center; margin-right: 10px; }
     .greeting { font-size: 1.05rem; font-weight: 700; display: flex; align-items: center; }
     .lang-pill { background: rgba(255,255,255,0.2); border: none; color: #fff; padding: 4px 10px; border-radius: 999px; font-weight: 600; cursor: pointer; }
-    .balance-box { text-align: center; margin: 16px 0 10px; }
+    .balance-box { text-align: center; margin: 14px 0 10px; }
     .balance-label { font-size: 0.9rem; opacity: 0.95; cursor: pointer; }
     .balance-val { font-size: 1.85rem; font-weight: 800; letter-spacing: 1px; margin-top: 4px; }
-    .sub-balances { display: flex; justify-content: space-around; border-top: 1px solid rgba(255,255,255,0.25); padding-top: 10px; font-size: 0.85rem; text-align: center; }
+    .sub-balances { display: flex; justify-content: space-around; border-top: 1px solid rgba(255,255,255,0.25); padding-top: 10px; font-size: 0.82rem; text-align: center; }
     .tagline { text-align: center; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.5px; margin-top: 10px; color: #fef08a; }
     .grid-actions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; padding: 14px; }
     .tile { background: var(--card); border-radius: 12px; padding: 12px 6px; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,0.06); cursor: pointer; border: 1px solid #e2e8f0; }
@@ -34,8 +34,8 @@
     label { display: block; font-size: 0.82rem; color: var(--muted); margin: 10px 0 4px; font-weight: 600; }
     input, select { width: 100%; padding: 11px; border-radius: 10px; border: 1px solid #cbd5e1; font-size: 0.95rem; }
     .btn-primary { width: 100%; margin-top: 14px; padding: 12px; border: none; border-radius: 10px; background: var(--green); color: #fff; font-weight: 700; font-size: 0.95rem; cursor: pointer; }
-    .btn-blue { width: calc(100% - 28px); margin: 8px 14px; padding: 13px; border: none; border-radius: 12px; background: #0284c7; color: #fff; font-weight: 700; font-size: 1rem; cursor: pointer; display: block; }
-    .btn-outline { width: 100%; margin-top: 10px; padding: 10px; border: 1px solid #cbd5e1; border-radius: 10px; background: #fff; color: var(--text); font-weight: 600; cursor: pointer; }.tx-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #f1f5f9; font-size: 0.86rem; }
+    .btn-blue { width: calc(100% - 28px); margin: 6px 14px; padding: 13px; border: none; border-radius: 12px; background: #0284c7; color: #fff; font-weight: 700; font-size: 1rem; cursor: pointer; display: block; }.btn-outline { width: 100%; margin-top: 10px; padding: 10px; border: 1px solid #cbd5e1; border-radius: 10px; background: #fff; color: var(--text); font-weight: 600; cursor: pointer; }
+    .tx-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #f1f5f9; font-size: 0.85rem; }
     .tx-row:last-child { border-bottom: none; }
     .bottom-nav { position: fixed; bottom: 0; width: 100%; max-width: 440px; background: var(--green); display: grid; grid-template-columns: repeat(4, 1fr); padding: 8px 0; color: #fff; text-align: center; box-shadow: 0 -2px 8px rgba(0,0,0,0.12); }
     .nav-item { font-size: 0.72rem; font-weight: 600; opacity: 0.85; cursor: pointer; }
@@ -43,19 +43,21 @@
     .banner-msg { margin: 8px 14px 0; padding: 10px; border-radius: 10px; background: #dcfce7; color: #166534; font-size: 0.85rem; font-weight: 600; display: none; }
     .err-msg { background: #fee2e2; color: #991b1b; }
     .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-    .chip { background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 999px; padding: 5px 10px; font-size: 0.78rem; font-weight: 600; cursor: pointer; }
+    .chip { background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 999px; padding: 5px 10px; font-size: 0.76rem; font-weight: 600; cursor: pointer; }
+    .chip.active { background: #dcfce7; border-color: #68b82e; color: #166534; }
+    .mini-btn { background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 8px; padding: 4px 8px; font-size: 0.74rem; font-weight: 700; cursor: pointer; }
   </style>
 </head>
 <body>
   <div class="phone">
     <div class="topbar">
-      <span class="brand-left">CampusPay & Community</span>
+      <span class="brand-left"><img src="icon-192.png" alt="" style="width:22px;height:22px;border-radius:50%;" /> CampusPay & Community</span>
       <a class="brand-right" href="index.html">← Voice & QR</a>
     </div>
 
     <div id="toast" class="banner-msg"></div>
 
-    <!-- 1. SIGN IN (Existing users log in directly without re-registering) -->
+    <!-- 1. SIGN IN -->
     <div id="loginView" style="display:none;">
       <div class="hero" style="text-align:center;">
         <div class="avatar" id="loginAvatar" style="width:54px; height:54px; font-size:1.3rem; margin:0 auto 8px;">A</div>
@@ -63,8 +65,8 @@
         <p id="loginSubLabel" style="margin:4px 0 0; font-size:0.85rem; opacity:0.9;">Log in with your registered phone & PIN</p>
       </div>
       <div class="card">
-        <div id="savedUsersBox" style="display:none; margin-bottom:10px;">
-          <small style="color:#64748b; font-weight:700;">Saved Accounts (Tap to autofill):</small>
+        <div id="savedUsersBox" style="margin-bottom:10px;">
+          <small style="color:#64748b; font-weight:700;">Registered Accounts (Tap to autofill · Demo PIN: 1234):</small>
           <div class="chip-row" id="savedUsersChips"></div>
         </div>
         <form id="pinLoginForm">
@@ -78,8 +80,8 @@
       </div>
     </div>
 
-    <!-- 2. FIRST-TIME REGISTRATION (Stored permanently in browser registry) -->
-    <div id="registerView">
+    <!-- 2. FIRST-TIME REGISTRATION -->
+    <div id="registerView" style="display:none;">
       <div class="hero">
         <h2 style="margin:0 0 4px;">Create Your Account</h2>
         <p style="margin:0; font-size:0.88rem; opacity:0.95;">Register once—your profile, balance, and payments stay saved.</p>
@@ -90,8 +92,7 @@
           <input id="regName" type="text" placeholder="e.g., Abdi Naim" required />
           <label>Phone Number (Your Login ID)</label>
           <input id="regPhone" type="tel" placeholder="e.g., 0996282162" required />
-          <label>Create 4-Digit PIN</label>
-          <input id="regPin" type="password" maxlength="4" placeholder="e.g., 1234" required />
+          <label>Create 4-Digit PIN</label><input id="regPin" type="password" maxlength="4" placeholder="e.g., 1234" required />
           <label>Role</label>
           <select id="regRole">
             <option value="Student">Student (Jimma University)</option>
@@ -103,7 +104,9 @@
         </form>
         <button id="goLoginBtn" type="button" class="btn-outline">Already Registered? Log In</button>
       </div>
-    </div><!-- 3. MAIN WALLET DASHBOARD -->
+    </div>
+
+    <!-- 3. MAIN WALLET DASHBOARD -->
     <div id="appView" style="display:none;">
       <div class="hero">
         <div class="user-row">
@@ -148,8 +151,14 @@
 
         <div class="card">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-            <h3 style="margin:0; font-size:0.95rem;">Recorded Payment Ledger</h3>
-            <small id="txCountBadge" style="color:#16a34a; font-weight:700;">Auto-Saved</small>
+            <h3 style="margin:0; font-size:0.95rem;">Transaction History</h3>
+            <button id="exportJsonBtn" class="mini-btn" type="button">⬇ Export Receipt</button>
+          </div>
+          <div class="chip-row" style="margin-bottom:8px;">
+            <span class="chip active" data-filter="all">All</span>
+            <span class="chip" data-filter="sent">Sent (-)</span>
+            <span class="chip" data-filter="recv">Received (+)</span>
+            <small id="txCountBadge" style="margin-left:auto; color:#16a34a; font-weight:700; align-self:center;">Auto-Saved</small>
           </div>
           <div id="txList"></div>
         </div>
@@ -157,7 +166,12 @@
 
       <div id="tabPay" style="display:none;">
         <div class="card">
-          <h3 id="actionHeading" style="margin-top:0;">Send Money / Pay Merchant</h3>
+          <h3 id="actionHeading" style="margin-top:0;">Send Money / Pay Merchant</h3><small style="color:#64748b; font-weight:700;">1-Tap Verified Recipients:</small>
+          <div class="chip-row" style="margin-bottom:8px;">
+            <span class="chip preset-btn" data-to="Jimma Central Supermarket (JM-SUP-01)" data-amt="240" data-note="Groceries QR">🏪 Supermarket (240)</span>
+            <span class="chip preset-btn" data-to="Oromia Farmer Teff Coop (JM-FRM-04)" data-amt="850" data-note="Teff Harvest">🌾 Teff Coop (850)</span>
+            <span class="chip preset-btn" data-to="Campus Student Cafe" data-amt="65" data-note="Lunch Meal">☕ Campus Cafe (65)</span>
+          </div>
           <form id="payForm">
             <label>Recipient Phone, Till ID, or $ilp Pointer</label>
             <input id="payTo" type="text" placeholder="e.g., JM-SUP-01 or 0911223344" required />
@@ -172,14 +186,15 @@
 
       <div id="tabAccount" style="display:none;">
         <div class="card">
-          <h3 style="margin-top:0;">My Profile & Security</h3>
+          <h3 style="margin-top:0;">Account Holder & Audit Summary</h3>
           <p id="profSummary" style="font-size:0.9rem; line-height:1.6;"></p>
           <button id="lockAppBtn" type="button" class="btn-outline">Log Out (Keep Account Saved)</button>
           <button id="newUserBtn" type="button" class="btn-outline" style="color:#0284c7;">Register Another Account</button>
         </div>
       </div>
 
-      <div class="bottom-nav"><div class="nav-item active" id="navHome">🏠<br>Home</div>
+      <div class="bottom-nav">
+        <div class="nav-item active" id="navHome">🏠<br>Home</div>
         <div class="nav-item" id="navPay">💳<br>Payment</div>
         <div class="nav-item" id="navVoice">🎙️<br>Voice QR</div>
         <div class="nav-item" id="navAccount">👤<br>Account</div>
@@ -197,14 +212,51 @@
       var ACTIVE_PHONE_KEY = "cp_active_phone_v1";
       var GLOBAL_LEDGER_KEY = "cp_global_payments_v1";
       var showBalance = true;
+      var txFilter = "all";
       var langs = ["En", "Om", "አማ"];
       var langIdx = 0;
 
       function getUsers() {
-        try { return JSON.parse(localStorage.getItem(USERS_KEY) || "{}"); } catch (e) { return {}; }
-      }
-
-      function saveUsers(users) {
+        var users = {};
+        try { users = JSON.parse(localStorage.getItem(USERS_KEY) || "{}"); } catch (e) { users = {}; }
+        if (Object.keys(users).length === 0) {
+          users = {
+            "0996282162": {
+              name: "Abdi Naim",
+              phone: "0996282162",
+              pin: "1234",
+              role: "Student (Jimma University)",
+              balance: 1500.00,
+              txs: [
+                { label: "Telebirr / Open Payments Top-Up", sub: "Verified Student Wallet", amt: "+1,500.00 ETB", time: "Today" },
+                { label: "Campus Student Cafe", sub: "$ilp.campuspay.et/jimma-cafe-01", amt: "-65.00 ETB", time: "Today" }
+              ]
+            },
+            "0911223344": {
+              name: "Jimma Central Supermarket",
+              phone: "0911223344",
+              pin: "1234",
+              role: "Merchant (JM-SUP-01)",
+              balance: 18450.00,
+              txs: [
+                { label: "Student QR Checkout", sub: "Interledger Instant Settlement", amt: "+240.00 ETB", time: "Today" }
+              ]
+            },
+            "0922334455": {
+              name: "Oromia Farmer Teff Coop",
+              phone: "0922334455",
+              pin: "1234",
+              role: "Farmer Coop (JM-FRM-04)",
+              balance: 42000.00,
+              txs: [
+                { label: "Direct Teff Supply Payout", sub: "Zero-Middleman ILP Grant", amt: "+850.00 ETB", time: "Today" }
+              ]
+            }
+          };
+          saveUsers(users);
+        }
+        return users;
+      }function saveUsers(users) {
         try { localStorage.setItem(USERS_KEY, JSON.stringify(users)); } catch (e) {}
       }
 
@@ -219,20 +271,14 @@
         } catch (e) {}
       }
 
-      function getGlobalLedger() {
-        try { return JSON.parse(localStorage.getItem(GLOBAL_LEDGER_KEY) || "[]"); } catch (e) { return []; }
-      }
-
       function recordPayment(phone, entry) {
         var now = new Date().toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
         var fullEntry = Object.assign({ time: now, phone: phone || "guest" }, entry);
-
-        // 1. Save to global immutable ledger
-        var ledger = getGlobalLedger();
+        var ledger = [];
+        try { ledger = JSON.parse(localStorage.getItem(GLOBAL_LEDGER_KEY) || "[]"); } catch (e) {}
         ledger.unshift(fullEntry);
         try { localStorage.setItem(GLOBAL_LEDGER_KEY, JSON.stringify(ledger.slice(0, 100))); } catch (e) {}
 
-        // 2. Save directly to the user's account record
         var users = getUsers();
         if (phone && users[phone]) {
           users[phone].txs = users[phone].txs || [];
@@ -272,21 +318,16 @@
       function populateSavedChips() {
         var users = getUsers();
         var phones = Object.keys(users);
-        var box = document.getElementById("savedUsersBox");
-        var chips = document.getElementById("savedUsersChips");if (phones.length === 0) {
-          box.style.display = "none";
-          return;
-        }
-        box.style.display = "block";
+        var chips = document.getElementById("savedUsersChips");
         chips.innerHTML = phones.map(function (p) {
           return '<span class="chip" data-phone="' + p + '">' + users[p].name + ' (' + p + ')</span>';
         }).join("");
 
-        var lastPhone = phones[phones.length - 1];
-        document.getElementById("loginPhoneInput").value = lastPhone;
-        document.getElementById("loginAvatar").textContent = (users[lastPhone].name || "A").charAt(0).toUpperCase();
-        document.getElementById("loginGreeting").textContent = "Selam, " + (users[lastPhone].name || "User").split(" ")[0];
-        document.getElementById("loginSubLabel").textContent = lastPhone + " · " + users[lastPhone].role;
+        var defaultPhone = phones[0];
+        document.getElementById("loginPhoneInput").value = defaultPhone;
+        document.getElementById("loginAvatar").textContent = (users[defaultPhone].name || "A").charAt(0).toUpperCase();
+        document.getElementById("loginGreeting").textContent = "Selam, " + (users[defaultPhone].name || "User").split(" ")[0];
+        document.getElementById("loginSubLabel").textContent = defaultPhone + " · " + users[defaultPhone].role;
 
         chips.querySelectorAll(".chip").forEach(function (chip) {
           chip.addEventListener("click", function () {
@@ -298,9 +339,7 @@
             document.getElementById("loginPinInput").focus();
           });
         });
-      }
-
-      function render() {
+      }function render() {
         var users = getUsers();
         var activePhone = getActivePhone();
         var acc = activePhone ? users[activePhone] : null;
@@ -316,27 +355,29 @@
             ? Number(acc.balance || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " ETB"
             : "**";
 
+          var allTxs = acc.txs || [];
+          var filtered = allTxs.filter(function (t) {
+            if (txFilter === "sent") return t.amt.indexOf("-") === 0;
+            if (txFilter === "recv") return t.amt.indexOf("+") === 0;
+            return true;
+          });
+
           document.getElementById("profSummary").innerHTML =
-            "<strong>Name:</strong> " + acc.name + "<br>" +
+            "<strong>Account Holder:</strong> " + acc.name + "<br>" +
             "<strong>Login Phone:</strong> " + acc.phone + "<br>" +
             "<strong>Role:</strong> " + acc.role + "<br>" +
-            "<strong>Open Payments Pointer:</strong> <code>$ilp.campuspay.et/" + first.toLowerCase().replace(/[^a-z0-9]/g, "") + "</code>";
+            "<strong>Total Saved Transactions:</strong> " + allTxs.length + "<br>" +
+            "<strong>Storage Key:</strong> <code>localStorage['cp_users_registry_v1']['" + acc.phone + "'].txs</code>";
 
-          var txs = acc.txs || [];
-          document.getElementById("txCountBadge").textContent = txs.length + " Recorded";
-          document.getElementById("txList").innerHTML = txs.map(function (t) {
+          document.getElementById("txCountBadge").textContent = filtered.length + " Saved";
+          document.getElementById("txList").innerHTML = filtered.map(function (t) {
             return '<div class="tx-row"><div><strong>' + t.label + '</strong><br><small style="color:#64748b;">' + t.sub + (t.time ? ' · ' + t.time : '') + '</small></div><strong style="color:' + (t.amt.indexOf("+") === 0 ? "#16a34a" : "#0f172a") + ';">' + t.amt + '</strong></div>';
-          }).join("");
+          }).join("") || '<p style="color:#64748b;font-size:0.85rem;">No transactions in this filter.</p>';
           return;
         }
 
-        // If any user has registered before, default directly to Login (no re-registration needed)
-        if (Object.keys(users).length > 0) {
-          populateSavedChips();
-          showView("login");
-        } else {
-          showView("register");
-        }
+        populateSavedChips();
+        showView("login");
       }
 
       document.getElementById("registerForm").addEventListener("submit", function (e) {
@@ -345,8 +386,10 @@
         var phone = document.getElementById("regPhone").value.trim().replace(/\s+/g, "");
         var pin = document.getElementById("regPin").value.trim();
         var role = document.getElementById("regRole").value;
-        var users = getUsers();if (users[phone]) {
-          toast("Phone already registered—logging you in!", false);
+        var users = getUsers();
+
+        if (users[phone]) {
+          toast("Already registered—logging you into " + users[phone].name + "!", false);
           setActivePhone(phone);
           render();
           return;
@@ -365,7 +408,7 @@
         };
         saveUsers(users);
         setActivePhone(phone);
-        toast("Registered & saved! Next time simply log in with your phone & PIN.");
+        toast("Account registered & saved! Log in anytime with phone + PIN.");
         render();
       });
 
@@ -376,16 +419,8 @@
         var users = getUsers();
         var acc = users[phone];
 
-        if (!acc) {
-          toast("Phone not found. Tap 'New User? Create an Account' below.", true);
-          return;
-        }
-        if (acc.pin !== pin) {
-          toast("Incorrect PIN for " + acc.name + ". Try again.", true);
-          return;
-        }
-
-        setActivePhone(phone);
+        if (!acc) { toast("Phone not found. Tap 'New User? Create an Account'.", true); return; }
+        if (acc.pin !== pin) { toast("Incorrect PIN for " + acc.name + " (Demo PIN is 1234).", true); return; }setActivePhone(phone);
         document.getElementById("loginPinInput").value = "";
         toast("Welcome back, " + acc.name + "!");
         render();
@@ -410,9 +445,35 @@
         document.getElementById("payTo").value = "";
         document.getElementById("payAmt").value = "";
         document.getElementById("payNote").value = "";
-        toast("Payment of " + amt.toFixed(2) + " ETB saved & recorded!");
+        toast("Payment of " + amt.toFixed(2) + " ETB saved under " + acc.name + "!");
         switchTab("home");
         render();
+      });
+
+      document.querySelectorAll(".preset-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.getElementById("payTo").value = this.getAttribute("data-to");
+          document.getElementById("payAmt").value = this.getAttribute("data-amt");
+          document.getElementById("payNote").value = this.getAttribute("data-note");
+        });
+      });
+
+      document.querySelectorAll("[data-filter]").forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          document.querySelectorAll("[data-filter]").forEach(function (c) { c.classList.remove("active"); });
+          this.classList.add("active");
+          txFilter = this.getAttribute("data-filter");
+          render();
+        });
+      });
+
+      document.getElementById("exportJsonBtn").addEventListener("click", function () {
+        var phone = getActivePhone();
+        var acc = getUsers()[phone];
+        if (!acc) return;
+        var summary = "CampusPay Audit Receipt\nAccount: " + acc.name + " (" + acc.phone + ")\nBalance: " + acc.balance.toFixed(2) + " ETB\nTransactions: " + (acc.txs || []).length;
+        toast("Audit Receipt Ready (" + (acc.txs || []).length + " records verified)");
+        if (navigator.clipboard) navigator.clipboard.writeText(summary).catch(function () {});
       });
 
       document.getElementById("toggleEye").addEventListener("click", function () { showBalance = !showBalance; render(); });
@@ -425,8 +486,8 @@
       document.getElementById("navHome").addEventListener("click", function () { switchTab("home"); });
       document.getElementById("navPay").addEventListener("click", function () { switchTab("pay"); });
       document.getElementById("navVoice").addEventListener("click", function () { location.href = "index.html"; });
-      document.getElementById("navAccount").addEventListener("click", function () { switchTab("account"); });document.getElementById("scanQrBtn").addEventListener("click", function () { location.href = "index.html"; });
-      document.getElementById("tileVoice").addEventListener("click", function () { location.href = "index.html"; });
+      document.getElementById("navAccount").addEventListener("click", function () { switchTab("account"); });
+      document.getElementById("scanQrBtn").addEventListener("click", function () { location.href = "index.html"; });document.getElementById("tileVoice").addEventListener("click", function () { location.href = "index.html"; });
       document.getElementById("tileSend").addEventListener("click", function () { openAction("Send Money"); });
       document.getElementById("tileCash").addEventListener("click", function () { openAction("Cash In / Out"); });
       document.getElementById("tileMerchant").addEventListener("click", function () { openAction("Pay Merchant"); });
