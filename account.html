@@ -155,7 +155,7 @@
 
         <div class="card">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-            <h3 style="margin:0; font-size:0.95rem;">Transaction History</h3>
+            <div id="voiceGuideBox" style="background:#f0fdfa;border:2px solid #0f766e;border-radius:12px;padding:12px;margin-bottom:14px;"><strong style="color:#0f766e;font-size:0.92rem;">🎙️ Farmer Voice-Guided Payment</strong><p id="vgPrompt" style="font-size:0.84rem;color:#134e4a;margin:6px 0;">Say: <em>"I have purchased an item worth 200 birr"</em></p><div id="vgTranscript" style="background:#fff;border:1px solid #99f6e4;border-radius:8px;padding:6px 8px;font-size:0.82rem;margin-bottom:8px;">Ready for voice command...</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;"><button type="button" class="btn-primary" style="margin-top:0;background:#0f766e;padding:9px;" onclick="cpStartVoiceListen()">🎤 Speak Purchase</button><button type="button" class="btn-outline" style="margin-top:0;padding:9px;" onclick="cpSimulateFarmerVoice()">▶ Demo: 200 Birr</button></div><button id="vgConfirmBtn" type="button" class="btn-primary" style="display:none;margin-top:8px;" onclick="cpConfirmVoicePayment()">✅ Transfer 200 ETB Now</button></div><h3 style="margin:0; font-size:0.95rem;">Transaction History</h3>
             <button class="mini-btn" type="button" onclick="cpExportReceipt()">⬇ Verify Audit</button></div>
           <div class="chip-row" style="margin-bottom:8px;">
             <button type="button" class="chip active" id="fltAll" onclick="cpSetFilter('all')">All</button>
