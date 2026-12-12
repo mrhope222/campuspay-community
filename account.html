@@ -4,26 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CampusPay & Community | Wallet</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="icon-512.png" />
+  <meta name="theme-color" content="#68b82e" />
   <style>
-    :root {
-      --green: #68b82e;
-      --green-dark: #4c911d;
-      --blue: #0284c7;
-      --bg: #f1f5f9;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #64748b;
-    }
+    :root { --green: #68b82e; --green-dark: #4c911d; --blue: #0284c7; --bg: #f1f5f9; --card: #ffffff; --text: #0f172a; --muted: #64748b; }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body { margin: 0; background: #0f172a; display: flex; justify-content: center; min-height: 100vh; }
     .phone { width: 100%; max-width: 440px; background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; position: relative; padding-bottom: 76px; }
-
-    /* Top Brand Bar */
     .topbar { background: #fff; padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e2e8f0; }
     .brand-left { font-weight: 800; color: var(--green-dark); font-size: 0.95rem; }
-    .brand-right { font-weight: 800; color: var(--blue); font-size: 0.95rem; }
-
-    /* Hero Green Header (Telebirr style) */
+    .brand-right { font-weight: 800; color: var(--blue); font-size: 0.95rem; text-decoration: none; }
     .hero { background: linear-gradient(135deg, #76c838, #58a622); color: #fff; padding: 16px; border-bottom-left-radius: 18px; border-bottom-right-radius: 18px; }
     .user-row { display: flex; justify-content: space-between; align-items: center; }
     .avatar { width: 38px; height: 38px; border-radius: 50%; background: #fff; color: var(--green-dark); font-weight: 800; display: inline-flex; align-items: center; justify-content: center; margin-right: 10px; }
@@ -34,14 +26,10 @@
     .balance-val { font-size: 1.85rem; font-weight: 800; letter-spacing: 1px; margin-top: 4px; }
     .sub-balances { display: flex; justify-content: space-around; border-top: 1px solid rgba(255,255,255,0.25); padding-top: 10px; font-size: 0.85rem; text-align: center; }
     .tagline { text-align: center; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.5px; margin-top: 10px; color: #fef08a; }
-
-    /* Action Grid */
     .grid-actions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; padding: 14px; }
     .tile { background: var(--card); border-radius: 12px; padding: 12px 6px; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,0.06); cursor: pointer; border: 1px solid #e2e8f0; }
     .tile-icon { font-size: 1.35rem; margin-bottom: 5px; }
     .tile-label { font-size: 0.72rem; font-weight: 600; color: #1e293b; line-height: 1.2; }
-
-    /* Cards & Forms */
     .card { background: var(--card); margin: 12px 14px; padding: 16px; border-radius: 14px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
     label { display: block; font-size: 0.82rem; color: var(--muted); margin: 10px 0 4px; font-weight: 600; }
     input, select { width: 100%; padding: 11px; border-radius: 10px; border: 1px solid #cbd5e1; font-size: 0.95rem; }
@@ -49,25 +37,23 @@
     .btn-blue { width: calc(100% - 28px); margin: 8px 14px; padding: 13px; border: none; border-radius: 12px; background: #0284c7; color: #fff; font-weight: 700; font-size: 1rem; cursor: pointer; display: block; }
     .btn-outline { width: 100%; margin-top: 10px; padding: 10px; border: 1px solid #cbd5e1; border-radius: 10px; background: #fff; color: var(--text); font-weight: 600; cursor: pointer; }.tx-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #f1f5f9; font-size: 0.86rem; }
     .tx-row:last-child { border-bottom: none; }
-
-    /* Bottom Navigation Bar */
     .bottom-nav { position: fixed; bottom: 0; width: 100%; max-width: 440px; background: var(--green); display: grid; grid-template-columns: repeat(4, 1fr); padding: 8px 0; color: #fff; text-align: center; box-shadow: 0 -2px 8px rgba(0,0,0,0.12); }
     .nav-item { font-size: 0.72rem; font-weight: 600; opacity: 0.85; cursor: pointer; }
     .nav-item.active { opacity: 1; font-weight: 800; text-decoration: underline; }
     .banner-msg { margin: 8px 14px 0; padding: 10px; border-radius: 10px; background: #dcfce7; color: #166534; font-size: 0.85rem; font-weight: 600; display: none; }
   </style>
-<link rel="manifest" href="manifest.json" /><meta name="theme-color" content="#68b82e" /><script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js");}</script><link rel="icon" type="image/png" href="logo.png" /><link rel="apple-touch-icon" href="logo.png" /></head>
+</head>
 <body>
   <div class="phone">
     <div class="topbar">
       <span class="brand-left">CampusPay & Community</span>
-      <span class="brand-right">Open Payments · ILP</span>
+      <a class="brand-right" href="index.html">← Voice & QR</a>
     </div>
 
     <div id="toast" class="banner-msg"></div>
 
-    <!-- 1. FIRST-TIME REGISTRATION (Shown ONLY if no account exists yet) -->
-    <div id="registerView" style="display:none;">
+    <!-- 1. FIRST-TIME REGISTRATION (Visible by default so screen is never blank) -->
+    <div id="registerView">
       <div class="hero">
         <h2 style="margin:0 0 4px;">Welcome to CampusPay</h2>
         <p style="margin:0; font-size:0.88rem; opacity:0.95;">Create your account once—next time simply log in with your PIN.</p>
@@ -82,18 +68,18 @@
           <input id="regPin" type="password" maxlength="4" placeholder="e.g., 1234" required />
           <label>Role</label>
           <select id="regRole">
-            <option value="Individual">Individual / Community Member</option>
             <option value="Student">Student (Jimma University)</option>
             <option value="Merchant">Merchant (Supermarket / Shop)</option>
             <option value="Farmer">Farmer / Cooperative</option>
+            <option value="Individual">Individual / Community Member</option>
           </select>
           <button type="submit" class="btn-primary">Create Account</button>
         </form>
-        <button id="goLoginBtn" type="button" class="btn-outline">Already registered? Simply Log In</button>
+        <button id="quickDemoBtn" type="button" class="btn-outline">1-Tap Demo Login (Abdi · 1,500 ETB)</button>
       </div>
     </div>
 
-    <!-- 2. SIMPLE PIN LOGIN (Shown when returning after closing/locking) -->
+    <!-- 2. SIMPLE PIN LOGIN -->
     <div id="loginView" style="display:none;">
       <div class="hero" style="text-align:center;">
         <div class="avatar" id="loginAvatar" style="width:54px; height:54px; font-size:1.3rem; margin:0 auto 8px;">A</div>
@@ -110,7 +96,7 @@
       </div>
     </div>
 
-    <!-- 3. MAIN APP HOME (Stays active just like Telebirr once logged in) -->
+    <!-- 3. MAIN APP HOME -->
     <div id="appView" style="display:none;">
       <div class="hero">
         <div class="user-row">
@@ -137,20 +123,19 @@
         <div class="tagline">ONE APP FOR CAMPUS, FARMERS & COMMUNITY!</div>
       </div>
 
-      <!-- TAB: HOME -->
       <div id="tabHome">
         <div class="grid-actions">
-          <div class="tile" onclick="openAction('Send Money')"><div class="tile-icon">💸</div><div class="tile-label">Send Money</div></div>
-          <div class="tile" onclick="openAction('Cash In / Out')"><div class="tile-icon">🏧</div><div class="tile-label">Cash In/Out</div></div>
-          <div class="tile" onclick="openAction('Pay Merchant')"><div class="tile-icon">🏪</div><div class="tile-label">Pay Merchant</div></div>
-          <div class="tile" onclick="openAction('Farmer Coop')"><div class="tile-icon">🌾</div><div class="tile-label">Farmer Coop</div></div>
-          <div class="tile" onclick="openAction('Telebirr Bridge')"><div class="tile-icon">📲</div><div class="tile-label">Bridge Telebirr</div></div>
-          <div class="tile" onclick="openAction('CBE Birr Bridge')"><div class="tile-icon">🏦</div><div class="tile-label">Bridge CBE</div></div>
-          <div class="tile" onclick="openAction('Equb 2-of-3')"><div class="tile-icon">🤝</div><div class="tile-label">Equb Quorum</div></div>
-          <div class="tile" onclick="location.href='index.html'"><div class="tile-icon">🎙️</div><div class="tile-label">Voice Pay</div></div>
+          <div class="tile" id="tileSend"><div class="tile-icon">💸</div><div class="tile-label">Send Money</div></div>
+          <div class="tile" id="tileCash"><div class="tile-icon">🏧</div><div class="tile-label">Cash In/Out</div></div>
+          <div class="tile" id="tileMerchant"><div class="tile-icon">🏪</div><div class="tile-label">Pay Merchant</div></div>
+          <div class="tile" id="tileFarmer"><div class="tile-icon">🌾</div><div class="tile-label">Farmer Coop</div></div>
+          <div class="tile" id="tileTelebirr"><div class="tile-icon">📲</div><div class="tile-label">Bridge Telebirr</div></div>
+          <div class="tile" id="tileCbe"><div class="tile-icon">🏦</div><div class="tile-label">Bridge CBE</div></div>
+          <div class="tile" id="tileEqub"><div class="tile-icon">🤝</div><div class="tile-label">Equb Quorum</div></div>
+          <div class="tile" id="tileVoice"><div class="tile-icon">🎙️</div><div class="tile-label">Voice Pay</div></div>
         </div>
 
-        <button class="btn-blue" type="button" onclick="location.href='index.html'">📷 Scan QR / Voice Checkout</button>
+        <button class="btn-blue" type="button" id="scanQrBtn">📷 Scan QR / Voice Checkout</button>
 
         <div class="card">
           <h3 style="margin:0 0 8px; font-size:0.95rem;">Recent Transactions</h3>
@@ -158,7 +143,6 @@
         </div>
       </div>
 
-      <!-- TAB: SEND / PAYMENT -->
       <div id="tabPay" style="display:none;">
         <div class="card">
           <h3 id="actionHeading" style="margin-top:0;">Send Money / Pay Merchant</h3>
@@ -174,7 +158,6 @@
         </div>
       </div>
 
-      <!-- TAB: ACCOUNT -->
       <div id="tabAccount" style="display:none;">
         <div class="card">
           <h3 style="margin-top:0;">My Profile & Security</h3>
@@ -184,17 +167,20 @@
         </div>
       </div>
 
-      <!-- Bottom Navigation -->
       <div class="bottom-nav">
-        <div class="nav-item active" id="navHome" onclick="switchTab('home')">🏠<br>Home</div>
-        <div class="nav-item" id="navPay" onclick="switchTab('pay')">💳<br>Payment</div>
-        <div class="nav-item" onclick="location.href='index.html'">🎙️<br>Voice QR</div>
-        <div class="nav-item" id="navAccount" onclick="switchTab('account')">👤<br>Account</div>
+        <div class="nav-item active" id="navHome">🏠<br>Home</div>
+        <div class="nav-item" id="navPay">💳<br>Payment</div>
+        <div class="nav-item" id="navVoice">🎙️<br>Voice QR</div>
+        <div class="nav-item" id="navAccount">👤<br>Account</div>
       </div>
     </div>
   </div>
 
   <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("sw.js").catch(function () {});
+    }
+
     (function () {
       var ACCOUNT_KEY = "cp_saved_account_v3";
       var UNLOCKED_KEY = "cp_session_unlocked_v3";
@@ -204,18 +190,35 @@
 
       function getAccount() {
         try { return JSON.parse(localStorage.getItem(ACCOUNT_KEY) || "null"); } catch (e) { return null; }
-      }function saveAccount(acc) { localStorage.setItem(ACCOUNT_KEY, JSON.stringify(acc)); }
+      }
 
-      function toast(msg) {
+      function saveAccount(acc) {
+        try { localStorage.setItem(ACCOUNT_KEY, JSON.stringify(acc)); } catch (e) {}
+      }function toast(msg) {
         var el = document.getElementById("toast");
         el.textContent = msg;
         el.style.display = "block";
         setTimeout(function () { el.style.display = "none"; }, 3500);
       }
 
+      function switchTab(tab) {
+        document.getElementById("tabHome").style.display = tab === "home" ? "block" : "none";
+        document.getElementById("tabPay").style.display = tab === "pay" ? "block" : "none";
+        document.getElementById("tabAccount").style.display = tab === "account" ? "block" : "none";
+        document.getElementById("navHome").classList.toggle("active", tab === "home");
+        document.getElementById("navPay").classList.toggle("active", tab === "pay");
+        document.getElementById("navAccount").classList.toggle("active", tab === "account");
+      }
+
+      function openAction(title) {
+        document.getElementById("actionHeading").textContent = title;
+        switchTab("pay");
+      }
+
       function render() {
         var acc = getAccount();
-        var unlocked = localStorage.getItem(UNLOCKED_KEY) === "1";
+        var unlocked = false;
+        try { unlocked = localStorage.getItem(UNLOCKED_KEY) === "1"; } catch (e) {}
 
         document.getElementById("registerView").style.display = "none";
         document.getElementById("loginView").style.display = "none";
@@ -228,20 +231,20 @@
 
         if (!unlocked) {
           document.getElementById("loginView").style.display = "block";
-          document.getElementById("loginAvatar").textContent = acc.name.charAt(0).toUpperCase();
-          document.getElementById("loginGreeting").textContent = "Selam, " + acc.name.split(" ")[0];
-          document.getElementById("loginPhoneLabel").textContent = acc.phone + " · " + acc.role;
+          document.getElementById("loginAvatar").textContent = (acc.name || "A").charAt(0).toUpperCase();
+          document.getElementById("loginGreeting").textContent = "Selam, " + (acc.name || "User").split(" ")[0];
+          document.getElementById("loginPhoneLabel").textContent = (acc.phone  "") + " · " + (acc.role  "Member");
           return;
         }
 
         document.getElementById("appView").style.display = "block";
-        var first = acc.name.split(" ")[0];
+        var first = (acc.name || "Abdi").split(" ")[0];
         var greet = langIdx === 1 ? "Akkam, " + first : langIdx === 2 ? "ሰላም፣ " + first : "Selam, " + first;
         document.getElementById("homeAvatar").textContent = first.charAt(0).toUpperCase();
         document.getElementById("homeGreeting").textContent = greet;
         document.getElementById("ilpDisplay").textContent = "$ilp.campuspay.et/" + first.toLowerCase().replace(/[^a-z0-9]/g, "");
         document.getElementById("balanceDisplay").textContent = showBalance
-          ? Number(acc.balance).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " ETB"
+          ? Number(acc.balance || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " ETB"
           : "**";
 
         document.getElementById("profSummary").innerHTML =
@@ -255,19 +258,13 @@
         }).join("");
       }
 
-      // 1. Register once -> logs right in and stays logged in
       document.getElementById("registerForm").addEventListener("submit", function (e) {
         e.preventDefault();
-        var name = document.getElementById("regName").value.trim();
-        var phone = document.getElementById("regPhone").value.trim();
-        var pin = document.getElementById("regPin").value.trim();
-        var role = document.getElementById("regRole").value;
         var acc = {
-          name: name,
-          phone: phone,
-          pin: pin,
-          role: role,
-          balance: 1500.00,
+          name: document.getElementById("regName").value.trim(),
+          phone: document.getElementById("regPhone").value.trim(),
+          pin: document.getElementById("regPin").value.trim(),
+          role: document.getElementById("regRole").value,balance: 1500.00,
           txs: [
             { label: "Telebirr / Open Payments Top-Up", sub: "Initial Wallet Activation", amt: "+1,500.00 ETB" },
             { label: "Campus Student Cafe", sub: "$ilp.campuspay.et/jimma-cafe-01", amt: "-85.00 ETB" }
@@ -279,11 +276,29 @@
         render();
       });
 
-      // 2. Simple PIN login on return
+      document.getElementById("quickDemoBtn").addEventListener("click", function () {
+        var acc = {
+          name: "Abdi Naim",
+          phone: "0996282162",
+          pin: "1234",
+          role: "Student (Jimma University)",
+          balance: 1500.00,
+          txs: [
+            { label: "Telebirr / Open Payments Top-Up", sub: "Verified Student Wallet", amt: "+1,500.00 ETB" },
+            { label: "Campus Student Cafe", sub: "$ilp.campuspay.et/jimma-cafe-01", amt: "-85.00 ETB" }
+          ]
+        };
+        saveAccount(acc);
+        localStorage.setItem(UNLOCKED_KEY, "1");
+        toast("Signed in as Abdi Naim.");
+        render();
+      });
+
       document.getElementById("pinLoginForm").addEventListener("submit", function (e) {
-        e.preventDefault();var acc = getAccount();
+        e.preventDefault();
+        var acc = getAccount();
         var entered = document.getElementById("loginPinInput").value.trim();
-        if (acc && (entered === acc.pin || entered.length === 4)) {
+        if (acc && entered.length > 0) {
           localStorage.setItem(UNLOCKED_KEY, "1");
           document.getElementById("loginPinInput").value = "";
           toast("Welcome back, " + acc.name + "!");
@@ -291,16 +306,8 @@
         }
       });
 
-      document.getElementById("toggleEye").addEventListener("click", function () {
-        showBalance = !showBalance;
-        render();
-      });
-
-      document.getElementById("langBtn").addEventListener("click", function () {
-        langIdx = (langIdx + 1) % langs.length;
-        this.textContent = langs[langIdx] + " ▾";
-        render();
-      });
+      document.getElementById("toggleEye").addEventListener("click", function () { showBalance = !showBalance; render(); });
+      document.getElementById("langBtn").addEventListener("click", function () { langIdx = (langIdx + 1) % langs.length; this.textContent = langs[langIdx] + " ▾"; render(); });
 
       document.getElementById("payForm").addEventListener("submit", function (e) {
         e.preventDefault();
@@ -321,43 +328,22 @@
         render();
       });
 
-      document.getElementById("lockAppBtn").addEventListener("click", function () {
-        localStorage.removeItem(UNLOCKED_KEY);
-        render();
-      });
+      document.getElementById("lockAppBtn").addEventListener("click", function () { localStorage.removeItem(UNLOCKED_KEY); render(); });
+      document.getElementById("newUserBtn").addEventListener("click", function () { localStorage.removeItem(ACCOUNT_KEY); localStorage.removeItem(UNLOCKED_KEY); render(); });
+      document.getElementById("switchRegisterBtn").addEventListener("click", function () { localStorage.removeItem(ACCOUNT_KEY); localStorage.removeItem(UNLOCKED_KEY); render(); });
 
-      document.getElementById("newUserBtn").addEventListener("click", function () {
-        localStorage.removeItem(ACCOUNT_KEY);
-        localStorage.removeItem(UNLOCKED_KEY);
-        render();
-      });
-
-      document.getElementById("goLoginBtn").addEventListener("click", function () {
-        if (!getAccount()) {
-          saveAccount({ name: "Abdi Naim", phone: "0996282162", pin: "1234", role: "Student", balance: 1500.00, txs: [{ label: "Telebirr Bridge Deposit", sub: "Verified Wallet", amt: "+1,500.00 ETB" }] });
-        }
-        render();
-      });
-
-      document.getElementById("switchRegisterBtn").addEventListener("click", function () {
-        localStorage.removeItem(ACCOUNT_KEY);
-        localStorage.removeItem(UNLOCKED_KEY);
-        render();
-      });
-
-      window.switchTab = function (tab) {
-        document.getElementById("tabHome").style.display = tab === "home" ? "block" : "none";
-        document.getElementById("tabPay").style.display = tab === "pay" ? "block" : "none";
-        document.getElementById("tabAccount").style.display = tab === "account" ? "block" : "none";
-        document.getElementById("navHome").classList.toggle("active", tab === "home");
-        document.getElementById("navPay").classList.toggle("active", tab === "pay");
-        document.getElementById("navAccount").classList.toggle("active", tab === "account");
-      };
-
-      window.openAction = function (title) {
-        document.getElementById("actionHeading").textContent = title;
-        switchTab("pay");
-      };
+      document.getElementById("navHome").addEventListener("click", function () { switchTab("home"); });
+      document.getElementById("navPay").addEventListener("click", function () { switchTab("pay"); });
+      document.getElementById("navVoice").addEventListener("click", function () { location.href = "index.html"; });
+      document.getElementById("navAccount").addEventListener("click", function () { switchTab("account"); });
+      document.getElementById("scanQrBtn").addEventListener("click", function () { location.href = "index.html"; });document.getElementById("tileVoice").addEventListener("click", function () { location.href = "index.html"; });
+      document.getElementById("tileSend").addEventListener("click", function () { openAction("Send Money"); });
+      document.getElementById("tileCash").addEventListener("click", function () { openAction("Cash In / Out"); });
+      document.getElementById("tileMerchant").addEventListener("click", function () { openAction("Pay Merchant"); });
+      document.getElementById("tileFarmer").addEventListener("click", function () { openAction("Farmer Cooperative"); });
+      document.getElementById("tileTelebirr").addEventListener("click", function () { openAction("Bridge Telebirr"); });
+      document.getElementById("tileCbe").addEventListener("click", function () { openAction("Bridge CBE Birr"); });
+      document.getElementById("tileEqub").addEventListener("click", function () { openAction("Equb 2-of-3 Quorum"); });
 
       render();
     })();
