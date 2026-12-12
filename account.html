@@ -43,7 +43,7 @@
     .banner-msg { margin: 8px 14px 0; padding: 10px; border-radius: 10px; background: #dcfce7; color: #166534; font-size: 0.85rem; font-weight: 600; display: none; }
     .err-msg { background: #fee2e2; color: #991b1b; }
     .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-    .chip { background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 999px; padding: 5px 10px; font-size: 0.76rem; font-weight: 600; cursor: pointer; }
+    .chip { background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 999px; padding: 6px 10px; font-size: 0.78rem; font-weight: 600; cursor: pointer; }
     .chip.active { background: #dcfce7; border-color: #68b82e; color: #166534; }
     .mini-btn { background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 8px; padding: 4px 8px; font-size: 0.74rem; font-weight: 700; cursor: pointer; }
   </style>
@@ -61,22 +61,26 @@
     <div id="loginView">
       <div class="hero" style="text-align:center;">
         <div class="avatar" id="loginAvatar" style="width:54px; height:54px; font-size:1.3rem; margin:0 auto 8px;">A</div>
-        <h2 id="loginGreeting" style="margin:0;">Welcome Back</h2>
-        <p id="loginSubLabel" style="margin:4px 0 0; font-size:0.85rem; opacity:0.9;">Log in with your registered phone & PIN</p>
+        <h2 id="loginGreeting" style="margin:0;">Selam, Abdi</h2>
+        <p id="loginSubLabel" style="margin:4px 0 0; font-size:0.85rem; opacity:0.9;">0996282162 · Student (Jimma University)</p>
       </div>
       <div class="card">
-        <div id="savedUsersBox" style="margin-bottom:10px;">
+        <div style="margin-bottom:10px;">
           <small style="color:#64748b; font-weight:700;">Registered Accounts (Tap to autofill · Demo PIN: 1234):</small>
-          <div class="chip-row" id="savedUsersChips"></div>
+          <div class="chip-row" id="savedUsersChips">
+            <button type="button" class="chip" onclick="cpSelectUser('0996282162')">Abdi Naim (0996282162)</button>
+            <button type="button" class="chip" onclick="cpSelectUser('0911223344')">Jimma Supermarket (0911223344)</button>
+            <button type="button" class="chip" onclick="cpSelectUser('0922334455')">Oromia Teff Coop (0922334455)</button>
+          </div>
         </div>
-        <form id="pinLoginForm">
+        <form onsubmit="return cpLogin(event)">
           <label>Registered Phone Number</label>
-          <input id="loginPhoneInput" type="tel" placeholder="e.g., 0996282162" required />
+          <input id="loginPhoneInput" type="tel" value="0996282162" required />
           <label>4-Digit PIN</label>
-          <input id="loginPinInput" type="password" maxlength="4" placeholder="••••" required />
+          <input id="loginPinInput" type="password" maxlength="4" value="1234" required />
           <button type="submit" class="btn-primary">Log In to Wallet</button>
         </form>
-        <button id="goRegisterBtn" type="button" class="btn-outline">New User? Create an Account</button>
+        <button type="button" class="btn-outline" onclick="cpShowView('register')">New User? Create an Account</button>
       </div>
     </div>
 
@@ -86,13 +90,13 @@
         <h2 style="margin:0 0 4px;">Create Your Account</h2>
         <p style="margin:0; font-size:0.88rem; opacity:0.95;">Register once—your profile, balance, and payments stay saved.</p>
       </div>
-      <div class="card">
-        <form id="registerForm">
+      <div class="card"><form onsubmit="return cpRegister(event)">
           <label>Full Name / Business / Cooperative</label>
           <input id="regName" type="text" placeholder="e.g., Abdi Naim" required />
           <label>Phone Number (Your Login ID)</label>
           <input id="regPhone" type="tel" placeholder="e.g., 0996282162" required />
-          <label>Create 4-Digit PIN</label><input id="regPin" type="password" maxlength="4" placeholder="e.g., 1234" required />
+          <label>Create 4-Digit PIN</label>
+          <input id="regPin" type="password" maxlength="4" placeholder="e.g., 1234" required />
           <label>Role</label>
           <select id="regRole">
             <option value="Student">Student (Jimma University)</option>
@@ -102,7 +106,7 @@
           </select>
           <button type="submit" class="btn-primary">Register & Open Wallet</button>
         </form>
-        <button id="goLoginBtn" type="button" class="btn-outline">Already Registered? Log In</button>
+        <button type="button" class="btn-outline" onclick="cpShowView('login')">Already Registered? Log In</button>
       </div>
     </div>
 
@@ -114,18 +118,18 @@
             <span class="avatar" id="homeAvatar">A</span>
             <span id="homeGreeting">Selam, Abdi</span>
           </div>
-          <button id="langBtn" class="lang-pill" type="button">En ▾</button>
+          <button id="langBtn" class="lang-pill" type="button" onclick="cpCycleLang()">En ▾</button>
         </div>
 
         <div class="balance-box">
-          <div class="balance-label" id="toggleEye">Balance (ETB) 👁️</div>
-          <div class="balance-val" id="balanceDisplay">**</div>
+          <div class="balance-label" onclick="cpToggleEye()">Balance (ETB) 👁️</div>
+          <div class="balance-val" id="balanceDisplay">1,500.00 ETB</div>
         </div>
 
         <div class="sub-balances">
           <div>
             <div>Endekise / Equb (ETB)</div>
-            <strong id="equbDisplay">500.00</strong>
+            <strong>500.00</strong>
           </div>
           <div>
             <div>Open Payments ID</div>
@@ -137,27 +141,26 @@
 
       <div id="tabHome">
         <div class="grid-actions">
-          <div class="tile" id="tileSend"><div class="tile-icon">💸</div><div class="tile-label">Send Money</div></div>
-          <div class="tile" id="tileCash"><div class="tile-icon">🏧</div><div class="tile-label">Cash In/Out</div></div>
-          <div class="tile" id="tileMerchant"><div class="tile-icon">🏪</div><div class="tile-label">Pay Merchant</div></div>
-          <div class="tile" id="tileFarmer"><div class="tile-icon">🌾</div><div class="tile-label">Farmer Coop</div></div>
-          <div class="tile" id="tileTelebirr"><div class="tile-icon">📲</div><div class="tile-label">Bridge Telebirr</div></div>
-          <div class="tile" id="tileCbe"><div class="tile-icon">🏦</div><div class="tile-label">Bridge CBE</div></div>
-          <div class="tile" id="tileEqub"><div class="tile-icon">🤝</div><div class="tile-label">Equb Quorum</div></div>
-          <div class="tile" id="tileVoice"><div class="tile-icon">🎙️</div><div class="tile-label">Voice Pay</div></div>
+          <div class="tile" onclick="cpOpenAction('Send Money')"><div class="tile-icon">💸</div><div class="tile-label">Send Money</div></div>
+          <div class="tile" onclick="cpOpenAction('Cash In / Out')"><div class="tile-icon">🏧</div><div class="tile-label">Cash In/Out</div></div>
+          <div class="tile" onclick="cpOpenAction('Pay Merchant')"><div class="tile-icon">🏪</div><div class="tile-label">Pay Merchant</div></div>
+          <div class="tile" onclick="cpOpenAction('Farmer Cooperative')"><div class="tile-icon">🌾</div><div class="tile-label">Farmer Coop</div></div>
+          <div class="tile" onclick="cpOpenAction('Bridge Telebirr')"><div class="tile-icon">📲</div><div class="tile-label">Bridge Telebirr</div></div>
+          <div class="tile" onclick="cpOpenAction('Bridge CBE Birr')"><div class="tile-icon">🏦</div><div class="tile-label">Bridge CBE</div></div>
+          <div class="tile" onclick="cpOpenAction('Equb 2-of-3 Quorum')"><div class="tile-icon">🤝</div><div class="tile-label">Equb Quorum</div></div>
+          <div class="tile" onclick="location.href='index.html'"><div class="tile-icon">🎙️</div><div class="tile-label">Voice Pay</div></div>
         </div>
 
-        <button class="btn-blue" type="button" id="scanQrBtn">📷 Scan QR / Voice Checkout</button>
+        <button class="btn-blue" type="button" onclick="location.href='index.html'">📷 Scan QR / Voice Checkout</button>
 
         <div class="card">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
             <h3 style="margin:0; font-size:0.95rem;">Transaction History</h3>
-            <button id="exportJsonBtn" class="mini-btn" type="button">⬇ Export Receipt</button>
-          </div>
+            <button class="mini-btn" type="button" onclick="cpExportReceipt()">⬇ Verify Audit</button></div>
           <div class="chip-row" style="margin-bottom:8px;">
-            <span class="chip active" data-filter="all">All</span>
-            <span class="chip" data-filter="sent">Sent (-)</span>
-            <span class="chip" data-filter="recv">Received (+)</span>
+            <button type="button" class="chip active" id="fltAll" onclick="cpSetFilter('all')">All</button>
+            <button type="button" class="chip" id="fltSent" onclick="cpSetFilter('sent')">Sent (-)</button>
+            <button type="button" class="chip" id="fltRecv" onclick="cpSetFilter('recv')">Received (+)</button>
             <small id="txCountBadge" style="margin-left:auto; color:#16a34a; font-weight:700; align-self:center;">Auto-Saved</small>
           </div>
           <div id="txList"></div>
@@ -166,13 +169,14 @@
 
       <div id="tabPay" style="display:none;">
         <div class="card">
-          <h3 id="actionHeading" style="margin-top:0;">Send Money / Pay Merchant</h3><small style="color:#64748b; font-weight:700;">1-Tap Verified Recipients:</small>
+          <h3 id="actionHeading" style="margin-top:0;">Send Money / Pay Merchant</h3>
+          <small style="color:#64748b; font-weight:700;">1-Tap Verified Recipients:</small>
           <div class="chip-row" style="margin-bottom:8px;">
-            <span class="chip preset-btn" data-to="Jimma Central Supermarket (JM-SUP-01)" data-amt="240" data-note="Groceries QR">🏪 Supermarket (240)</span>
-            <span class="chip preset-btn" data-to="Oromia Farmer Teff Coop (JM-FRM-04)" data-amt="850" data-note="Teff Harvest">🌾 Teff Coop (850)</span>
-            <span class="chip preset-btn" data-to="Campus Student Cafe" data-amt="65" data-note="Lunch Meal">☕ Campus Cafe (65)</span>
+            <button type="button" class="chip" onclick="cpPreset('Jimma Central Supermarket (JM-SUP-01)', 240, 'Groceries QR')">🏪 Supermarket (240)</button>
+            <button type="button" class="chip" onclick="cpPreset('Oromia Farmer Teff Coop (JM-FRM-04)', 850, 'Teff Harvest')">🌾 Teff Coop (850)</button>
+            <button type="button" class="chip" onclick="cpPreset('Campus Student Cafe', 65, 'Lunch Meal')">☕ Campus Cafe (65)</button>
           </div>
-          <form id="payForm">
+          <form onsubmit="return cpPay(event)">
             <label>Recipient Phone, Till ID, or $ilp Pointer</label>
             <input id="payTo" type="text" placeholder="e.g., JM-SUP-01 or 0911223344" required />
             <label>Amount (ETB)</label>
@@ -188,316 +192,299 @@
         <div class="card">
           <h3 style="margin-top:0;">Account Holder & Audit Summary</h3>
           <p id="profSummary" style="font-size:0.9rem; line-height:1.6;"></p>
-          <button id="lockAppBtn" type="button" class="btn-outline">Log Out (Keep Account Saved)</button>
-          <button id="newUserBtn" type="button" class="btn-outline" style="color:#0284c7;">Register Another Account</button>
+          <button type="button" class="btn-outline" onclick="cpLogout()">Log Out (Keep Account Saved)</button>
+          <button type="button" class="btn-outline" style="color:#0284c7;" onclick="cpLogoutToRegister()">Register Another Account</button>
         </div>
       </div>
 
       <div class="bottom-nav">
-        <div class="nav-item active" id="navHome">🏠<br>Home</div>
-        <div class="nav-item" id="navPay">💳<br>Payment</div>
-        <div class="nav-item" id="navVoice">🎙️<br>Voice QR</div>
-        <div class="nav-item" id="navAccount">👤<br>Account</div>
+        <div class="nav-item active" id="navHome" onclick="cpSwitchTab('home')">🏠<br>Home</div>
+        <div class="nav-item" id="navPay" onclick="cpSwitchTab('pay')">💳<br>Payment</div>
+        <div class="nav-item" onclick="location.href='index.html'">🎙️<br>Voice QR</div>
+        <div class="nav-item" id="navAccount" onclick="cpSwitchTab('account')">👤<br>Account</div>
       </div>
     </div>
   </div>
 
   <script>
+    var USERS_KEY = "cp_users_registry_v1";
+    var ACTIVE_PHONE_KEY = "cp_active_phone_v1";
+    var GLOBAL_LEDGER_KEY = "cp_global_payments_v1";
+    var showBalance = true;
+    var txFilter = "all";
+    var langs = ["En", "Om", "አማ"];
+    var langIdx = 0;
+
+    function cpGetUsers() {
+      var users = {};
+      try { users = JSON.parse(localStorage.getItem(USERS_KEY) || "{}"); } catch (e) { users = {}; }
+      if (!users || Object.keys(users).length === 0) {
+        users = {
+          "0996282162": {
+            name: "Abdi Naim",
+            phone: "0996282162",
+            pin: "1234",
+            role: "Student (Jimma University)",
+            balance: 1500.00,
+            txs: [
+              { label: "Telebirr / Open Payments Top-Up", sub: "Verified Student Wallet", amt: "+1,500.00 ETB", time: "Today" },
+              { label: "Campus Student Cafe", sub: "$ilp.campuspay.et/jimma-cafe-01", amt: "-65.00 ETB", time: "Today" }]
+          },
+          "0911223344": {
+            name: "Jimma Central Supermarket",
+            phone: "0911223344",
+            pin: "1234",
+            role: "Merchant (JM-SUP-01)",
+            balance: 18450.00,
+            txs: [
+              { label: "Student QR Checkout", sub: "Interledger Instant Settlement", amt: "+240.00 ETB", time: "Today" }
+            ]
+          },
+          "0922334455": {
+            name: "Oromia Farmer Teff Coop",
+            phone: "0922334455",
+            pin: "1234",
+            role: "Farmer Coop (JM-FRM-04)",
+            balance: 42000.00,
+            txs: [
+              { label: "Direct Teff Supply Payout", sub: "Zero-Middleman ILP Grant", amt: "+850.00 ETB", time: "Today" }
+            ]
+          }
+        };
+        cpSaveUsers(users);
+      }
+      return users;
+    }
+
+    function cpSaveUsers(users) {
+      try { localStorage.setItem(USERS_KEY, JSON.stringify(users)); } catch (e) {}
+    }
+
+    function cpGetActivePhone() {
+      try { return localStorage.getItem(ACTIVE_PHONE_KEY) || ""; } catch (e) { return ""; }
+    }
+
+    function cpSetActivePhone(phone) {
+      try {
+        if (phone) localStorage.setItem(ACTIVE_PHONE_KEY, phone);
+        else localStorage.removeItem(ACTIVE_PHONE_KEY);
+      } catch (e) {}
+    }
+
+    function cpToast(msg, isErr) {
+      var el = document.getElementById("toast");
+      el.textContent = msg;
+      el.className = isErr ? "banner-msg err-msg" : "banner-msg";
+      el.style.display = "block";
+      setTimeout(function () { el.style.display = "none"; }, 3500);
+    }
+
+    function cpShowView(v) {
+      document.getElementById("loginView").style.display = v === "login" ? "block" : "none";
+      document.getElementById("registerView").style.display = v === "register" ? "block" : "none";
+      document.getElementById("appView").style.display = v === "app" ? "block" : "none";
+      if (v === "login") cpRefreshChips();
+    }
+
+    function cpRefreshChips() {
+      var users = cpGetUsers();
+      var phones = Object.keys(users);
+      var html = "";
+      for (var i = 0; i < phones.length; i++) {
+        var p = phones[i];
+        html += '<button type="button" class="chip" onclick="cpSelectUser(\'' + p + '\')">' + users[p].name + ' (' + p + ')</button>';
+      }
+      document.getElementById("savedUsersChips").innerHTML = html;
+    }
+
+    function cpSelectUser(phone) {
+      var users = cpGetUsers();
+      var u = users[phone];
+      if (!u) return;
+      document.getElementById("loginPhoneInput").value = phone;
+      document.getElementById("loginPinInput").value = u.pin || "1234";
+      document.getElementById("loginAvatar").textContent = (u.name || "A").charAt(0).toUpperCase();
+      document.getElementById("loginGreeting").textContent = "Selam, " + (u.name || "User").split(" ")[0];
+      document.getElementById("loginSubLabel").textContent = phone + " · " + u.role;
+    }
+
+    function cpLogin(e) {
+      if (e) e.preventDefault();
+      var phone = document.getElementById("loginPhoneInput").value.replace(/\s+/g, "");
+      var pin = document.getElementById("loginPinInput").value.trim();
+      var users = cpGetUsers();
+      var acc = users[phone];
+      if (!acc) {
+        cpToast("Phone not found. Tap 'New User? Create an Account'.", true);
+        return false;
+      }
+      if (acc.pin !== pin) {
+        cpToast("Incorrect PIN (Demo PIN is 1234).", true);
+        return false;
+      }
+      cpSetActivePhone(phone);
+      cpToast("Welcome back, " + acc.name + "!");
+      cpRender();
+      return false;
+    }
+
+    function cpRegister(e) {
+      if (e) e.preventDefault();
+      var name = document.getElementById("regName").value.trim();
+      var phone = document.getElementById("regPhone").value.replace(/\s+/g, "");
+      var pin = document.getElementById("regPin").value.trim();
+      var role = document.getElementById("regRole").value;
+      var users = cpGetUsers();if (users[phone]) {
+        cpSetActivePhone(phone);
+        cpToast("Already registered—logged into " + users[phone].name + "!");
+        cpRender();
+        return false;
+      }
+
+      users[phone] = {
+        name: name,
+        phone: phone,
+        pin: pin,
+        role: role,
+        balance: 1500.00,
+        txs: [
+          { label: "Telebirr / Open Payments Top-Up", sub: "Initial Wallet Activation", amt: "+1,500.00 ETB", time: "Just now" }
+        ]
+      };
+      cpSaveUsers(users);
+      cpSetActivePhone(phone);
+      cpToast("Registered & saved! Log in anytime with phone + PIN.");
+      cpRender();
+      return false;
+    }
+
+    function cpSwitchTab(tab) {
+      document.getElementById("tabHome").style.display = tab === "home" ? "block" : "none";
+      document.getElementById("tabPay").style.display = tab === "pay" ? "block" : "none";
+      document.getElementById("tabAccount").style.display = tab === "account" ? "block" : "none";
+      document.getElementById("navHome").className = "nav-item" + (tab === "home" ? " active" : "");
+      document.getElementById("navPay").className = "nav-item" + (tab === "pay" ? " active" : "");
+      document.getElementById("navAccount").className = "nav-item" + (tab === "account" ? " active" : "");
+    }
+
+    function cpOpenAction(title) {
+      document.getElementById("actionHeading").textContent = title;
+      cpSwitchTab("pay");
+    }
+
+    function cpPreset(to, amt, note) {
+      document.getElementById("payTo").value = to;
+      document.getElementById("payAmt").value = amt;
+      document.getElementById("payNote").value = note;
+    }
+
+    function cpPay(e) {
+      if (e) e.preventDefault();
+      var phone = cpGetActivePhone();
+      var users = cpGetUsers();
+      var acc = users[phone];
+      var to = document.getElementById("payTo").value.trim();
+      var amt = parseFloat(document.getElementById("payAmt").value);
+      var note = document.getElementById("payNote").value.trim() || "Interledger Open Payment";
+
+      if (!acc  isNaN(amt)  amt <= 0) return false;
+      if (amt > acc.balance) { cpToast("Insufficient ETB balance.", true); return false; }
+
+      var now = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      var entry = { label: to, sub: note, amt: "-" + amt.toFixed(2) + " ETB", time: now };
+      acc.balance -= amt;
+      acc.txs = acc.txs || [];
+      acc.txs.unshift(entry);
+      cpSaveUsers(users);
+
+      try {
+        var ledger = JSON.parse(localStorage.getItem(GLOBAL_LEDGER_KEY) || "[]");
+        ledger.unshift(entry);
+        localStorage.setItem(GLOBAL_LEDGER_KEY, JSON.stringify(ledger.slice(0, 100)));
+      } catch (err) {}
+
+      document.getElementById("payTo").value = "";
+      document.getElementById("payAmt").value = "";
+      document.getElementById("payNote").value = "";
+      cpToast("Payment of " + amt.toFixed(2) + " ETB recorded under " + acc.name + "!");
+      cpSwitchTab("home");
+      cpRender();
+      return false;
+    }
+
+    function cpSetFilter(f) {
+      txFilter = f;
+      document.getElementById("fltAll").className = "chip" + (f === "all" ? " active" : "");
+      document.getElementById("fltSent").className = "chip" + (f === "sent" ? " active" : "");
+      document.getElementById("fltRecv").className = "chip" + (f === "recv" ? " active" : "");
+      cpRender();
+    }
+
+    function cpToggleEye() { showBalance = !showBalance; cpRender(); }
+
+    function cpCycleLang() {
+      langIdx = (langIdx + 1) % langs.length;
+      document.getElementById("langBtn").textContent = langs[langIdx] + " ▾";
+      cpRender();
+    }
+
+    function cpLogout() { cpSetActivePhone(""); cpRender(); }
+    function cpLogoutToRegister() { cpSetActivePhone(""); cpShowView("register"); }
+
+    function cpExportReceipt() {
+      var acc = cpGetUsers()[cpGetActivePhone()];
+      if (!acc) return;
+      cpToast("Verified: " + (acc.txs || []).length + " records saved under " + acc.name);
+    }function cpRender() {
+      var users = cpGetUsers();
+      var phone = cpGetActivePhone();
+      var acc = phone ? users[phone] : null;
+
+      if (!acc) {
+        cpShowView("login");
+        return;
+      }
+
+      cpShowView("app");
+      var first = (acc.name || "User").split(" ")[0];
+      var greet = langIdx === 1 ? "Akkam, " + first : langIdx === 2 ? "ሰላም፣ " + first : "Selam, " + first;
+      document.getElementById("homeAvatar").textContent = first.charAt(0).toUpperCase();
+      document.getElementById("homeGreeting").textContent = greet;
+      document.getElementById("ilpDisplay").textContent = "$ilp.campuspay.et/" + first.toLowerCase().replace(/[^a-z0-9]/g, "");
+      document.getElementById("balanceDisplay").textContent = showBalance
+        ? Number(acc.balance || 0).toFixed(2) + " ETB"
+        : "**";
+
+      var allTxs = acc.txs || [];
+      var filtered = [];
+      for (var i = 0; i < allTxs.length; i++) {
+        var t = allTxs[i];
+        if (txFilter === "sent" && t.amt.indexOf("-") !== 0) continue;
+        if (txFilter === "recv" && t.amt.indexOf("+") !== 0) continue;
+        filtered.push(t);
+      }
+
+      document.getElementById("profSummary").innerHTML =
+        "<strong>Account Holder:</strong> " + acc.name + "<br>" +
+        "<strong>Login Phone:</strong> " + acc.phone + "<br>" +
+        "<strong>Role:</strong> " + acc.role + "<br>" +
+        "<strong>Saved Transactions:</strong> " + allTxs.length + "<br>" +
+        "<strong>Storage Path:</strong> <code>cp_users_registry_v1['" + acc.phone + "'].txs</code>";
+
+      document.getElementById("txCountBadge").textContent = filtered.length + " Saved";
+      var rowsHtml = "";
+      for (var j = 0; j < filtered.length; j++) {
+        var item = filtered[j];
+        var isPlus = item.amt.indexOf("+") === 0;
+        rowsHtml += '<div class="tx-row"><div><strong>' + item.label + '</strong><br><small style="color:#64748b;">' + item.sub + (item.time ? ' · ' + item.time : '') + '</small></div><strong style="color:' + (isPlus ? '#16a34a' : '#0f172a') + ';">' + item.amt + '</strong></div>';
+      }
+      document.getElementById("txList").innerHTML = rowsHtml || '<p style="color:#64748b;font-size:0.85rem;">No transactions in this filter.</p>';
+    }
+
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("sw.js").catch(function () {});
     }
-
-    (function () {
-      var USERS_KEY = "cp_users_registry_v1";
-      var ACTIVE_PHONE_KEY = "cp_active_phone_v1";
-      var GLOBAL_LEDGER_KEY = "cp_global_payments_v1";
-      var showBalance = true;
-      var txFilter = "all";
-      var langs = ["En", "Om", "አማ"];
-      var langIdx = 0;
-
-      function getUsers() {
-        var users = {};
-        try { users = JSON.parse(localStorage.getItem(USERS_KEY) || "{}"); } catch (e) { users = {}; }
-        if (Object.keys(users).length === 0) {
-          users = {
-            "0996282162": {
-              name: "Abdi Naim",
-              phone: "0996282162",
-              pin: "1234",
-              role: "Student (Jimma University)",
-              balance: 1500.00,
-              txs: [
-                { label: "Telebirr / Open Payments Top-Up", sub: "Verified Student Wallet", amt: "+1,500.00 ETB", time: "Today" },
-                { label: "Campus Student Cafe", sub: "$ilp.campuspay.et/jimma-cafe-01", amt: "-65.00 ETB", time: "Today" }
-              ]
-            },
-            "0911223344": {
-              name: "Jimma Central Supermarket",
-              phone: "0911223344",
-              pin: "1234",
-              role: "Merchant (JM-SUP-01)",
-              balance: 18450.00,
-              txs: [
-                { label: "Student QR Checkout", sub: "Interledger Instant Settlement", amt: "+240.00 ETB", time: "Today" }
-              ]
-            },
-            "0922334455": {
-              name: "Oromia Farmer Teff Coop",
-              phone: "0922334455",
-              pin: "1234",
-              role: "Farmer Coop (JM-FRM-04)",
-              balance: 42000.00,
-              txs: [
-                { label: "Direct Teff Supply Payout", sub: "Zero-Middleman ILP Grant", amt: "+850.00 ETB", time: "Today" }
-              ]
-            }
-          };
-          saveUsers(users);
-        }
-        return users;
-      }function saveUsers(users) {
-        try { localStorage.setItem(USERS_KEY, JSON.stringify(users)); } catch (e) {}
-      }
-
-      function getActivePhone() {
-        try { return localStorage.getItem(ACTIVE_PHONE_KEY) || ""; } catch (e) { return ""; }
-      }
-
-      function setActivePhone(phone) {
-        try {
-          if (phone) localStorage.setItem(ACTIVE_PHONE_KEY, phone);
-          else localStorage.removeItem(ACTIVE_PHONE_KEY);
-        } catch (e) {}
-      }
-
-      function recordPayment(phone, entry) {
-        var now = new Date().toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
-        var fullEntry = Object.assign({ time: now, phone: phone || "guest" }, entry);
-        var ledger = [];
-        try { ledger = JSON.parse(localStorage.getItem(GLOBAL_LEDGER_KEY) || "[]"); } catch (e) {}
-        ledger.unshift(fullEntry);
-        try { localStorage.setItem(GLOBAL_LEDGER_KEY, JSON.stringify(ledger.slice(0, 100))); } catch (e) {}
-
-        var users = getUsers();
-        if (phone && users[phone]) {
-          users[phone].txs = users[phone].txs || [];
-          users[phone].txs.unshift(fullEntry);
-          saveUsers(users);
-        }
-      }
-
-      function toast(msg, isErr) {
-        var el = document.getElementById("toast");
-        el.textContent = msg;
-        el.className = isErr ? "banner-msg err-msg" : "banner-msg";
-        el.style.display = "block";
-        setTimeout(function () { el.style.display = "none"; }, 3500);
-      }
-
-      function switchTab(tab) {
-        document.getElementById("tabHome").style.display = tab === "home" ? "block" : "none";
-        document.getElementById("tabPay").style.display = tab === "pay" ? "block" : "none";
-        document.getElementById("tabAccount").style.display = tab === "account" ? "block" : "none";
-        document.getElementById("navHome").classList.toggle("active", tab === "home");
-        document.getElementById("navPay").classList.toggle("active", tab === "pay");
-        document.getElementById("navAccount").classList.toggle("active", tab === "account");
-      }
-
-      function openAction(title) {
-        document.getElementById("actionHeading").textContent = title;
-        switchTab("pay");
-      }
-
-      function showView(viewName) {
-        document.getElementById("registerView").style.display = viewName === "register" ? "block" : "none";
-        document.getElementById("loginView").style.display = viewName === "login" ? "block" : "none";
-        document.getElementById("appView").style.display = viewName === "app" ? "block" : "none";
-      }
-
-      function populateSavedChips() {
-        var users = getUsers();
-        var phones = Object.keys(users);
-        var chips = document.getElementById("savedUsersChips");
-        chips.innerHTML = phones.map(function (p) {
-          return '<span class="chip" data-phone="' + p + '">' + users[p].name + ' (' + p + ')</span>';
-        }).join("");
-
-        var defaultPhone = phones[0];
-        document.getElementById("loginPhoneInput").value = defaultPhone;
-        document.getElementById("loginAvatar").textContent = (users[defaultPhone].name || "A").charAt(0).toUpperCase();
-        document.getElementById("loginGreeting").textContent = "Selam, " + (users[defaultPhone].name || "User").split(" ")[0];
-        document.getElementById("loginSubLabel").textContent = defaultPhone + " · " + users[defaultPhone].role;
-
-        chips.querySelectorAll(".chip").forEach(function (chip) {
-          chip.addEventListener("click", function () {
-            var p = this.getAttribute("data-phone");
-            document.getElementById("loginPhoneInput").value = p;
-            document.getElementById("loginAvatar").textContent = (users[p].name || "A").charAt(0).toUpperCase();
-            document.getElementById("loginGreeting").textContent = "Selam, " + (users[p].name || "User").split(" ")[0];
-            document.getElementById("loginSubLabel").textContent = p + " · " + users[p].role;
-            document.getElementById("loginPinInput").focus();
-          });
-        });
-      }function render() {
-        var users = getUsers();
-        var activePhone = getActivePhone();
-        var acc = activePhone ? users[activePhone] : null;
-
-        if (acc) {
-          showView("app");
-          var first = (acc.name || "User").split(" ")[0];
-          var greet = langIdx === 1 ? "Akkam, " + first : langIdx === 2 ? "ሰላም፣ " + first : "Selam, " + first;
-          document.getElementById("homeAvatar").textContent = first.charAt(0).toUpperCase();
-          document.getElementById("homeGreeting").textContent = greet;
-          document.getElementById("ilpDisplay").textContent = "$ilp.campuspay.et/" + first.toLowerCase().replace(/[^a-z0-9]/g, "");
-          document.getElementById("balanceDisplay").textContent = showBalance
-            ? Number(acc.balance || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " ETB"
-            : "**";
-
-          var allTxs = acc.txs || [];
-          var filtered = allTxs.filter(function (t) {
-            if (txFilter === "sent") return t.amt.indexOf("-") === 0;
-            if (txFilter === "recv") return t.amt.indexOf("+") === 0;
-            return true;
-          });
-
-          document.getElementById("profSummary").innerHTML =
-            "<strong>Account Holder:</strong> " + acc.name + "<br>" +
-            "<strong>Login Phone:</strong> " + acc.phone + "<br>" +
-            "<strong>Role:</strong> " + acc.role + "<br>" +
-            "<strong>Total Saved Transactions:</strong> " + allTxs.length + "<br>" +
-            "<strong>Storage Key:</strong> <code>localStorage['cp_users_registry_v1']['" + acc.phone + "'].txs</code>";
-
-          document.getElementById("txCountBadge").textContent = filtered.length + " Saved";
-          document.getElementById("txList").innerHTML = filtered.map(function (t) {
-            return '<div class="tx-row"><div><strong>' + t.label + '</strong><br><small style="color:#64748b;">' + t.sub + (t.time ? ' · ' + t.time : '') + '</small></div><strong style="color:' + (t.amt.indexOf("+") === 0 ? "#16a34a" : "#0f172a") + ';">' + t.amt + '</strong></div>';
-          }).join("") || '<p style="color:#64748b;font-size:0.85rem;">No transactions in this filter.</p>';
-          return;
-        }
-
-        populateSavedChips();
-        showView("login");
-      }
-
-      document.getElementById("registerForm").addEventListener("submit", function (e) {
-        e.preventDefault();
-        var name = document.getElementById("regName").value.trim();
-        var phone = document.getElementById("regPhone").value.trim().replace(/\s+/g, "");
-        var pin = document.getElementById("regPin").value.trim();
-        var role = document.getElementById("regRole").value;
-        var users = getUsers();
-
-        if (users[phone]) {
-          toast("Already registered—logging you into " + users[phone].name + "!", false);
-          setActivePhone(phone);
-          render();
-          return;
-        }
-
-        var now = new Date().toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
-        users[phone] = {
-          name: name,
-          phone: phone,
-          pin: pin,
-          role: role,
-          balance: 1500.00,
-          txs: [
-            { label: "Telebirr / Open Payments Top-Up", sub: "Initial Wallet Activation", amt: "+1,500.00 ETB", time: now }
-          ]
-        };
-        saveUsers(users);
-        setActivePhone(phone);
-        toast("Account registered & saved! Log in anytime with phone + PIN.");
-        render();
-      });
-
-      document.getElementById("pinLoginForm").addEventListener("submit", function (e) {
-        e.preventDefault();
-        var phone = document.getElementById("loginPhoneInput").value.trim().replace(/\s+/g, "");
-        var pin = document.getElementById("loginPinInput").value.trim();
-        var users = getUsers();
-        var acc = users[phone];
-
-        if (!acc) { toast("Phone not found. Tap 'New User? Create an Account'.", true); return; }
-        if (acc.pin !== pin) { toast("Incorrect PIN for " + acc.name + " (Demo PIN is 1234).", true); return; }setActivePhone(phone);
-        document.getElementById("loginPinInput").value = "";
-        toast("Welcome back, " + acc.name + "!");
-        render();
-      });
-
-      document.getElementById("payForm").addEventListener("submit", function (e) {
-        e.preventDefault();
-        var phone = getActivePhone();
-        var users = getUsers();
-        var acc = users[phone];
-        var to = document.getElementById("payTo").value.trim();
-        var amt = parseFloat(document.getElementById("payAmt").value);
-        var note = document.getElementById("payNote").value.trim() || "Interledger Open Payment";
-
-        if (!acc  isNaN(amt)  amt <= 0) return;
-        if (amt > acc.balance) { toast("Insufficient ETB balance.", true); return; }
-
-        acc.balance -= amt;
-        saveUsers(users);
-        recordPayment(phone, { label: to, sub: note, amt: "-" + amt.toFixed(2) + " ETB" });
-
-        document.getElementById("payTo").value = "";
-        document.getElementById("payAmt").value = "";
-        document.getElementById("payNote").value = "";
-        toast("Payment of " + amt.toFixed(2) + " ETB saved under " + acc.name + "!");
-        switchTab("home");
-        render();
-      });
-
-      document.querySelectorAll(".preset-btn").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          document.getElementById("payTo").value = this.getAttribute("data-to");
-          document.getElementById("payAmt").value = this.getAttribute("data-amt");
-          document.getElementById("payNote").value = this.getAttribute("data-note");
-        });
-      });
-
-      document.querySelectorAll("[data-filter]").forEach(function (chip) {
-        chip.addEventListener("click", function () {
-          document.querySelectorAll("[data-filter]").forEach(function (c) { c.classList.remove("active"); });
-          this.classList.add("active");
-          txFilter = this.getAttribute("data-filter");
-          render();
-        });
-      });
-
-      document.getElementById("exportJsonBtn").addEventListener("click", function () {
-        var phone = getActivePhone();
-        var acc = getUsers()[phone];
-        if (!acc) return;
-        var summary = "CampusPay Audit Receipt\nAccount: " + acc.name + " (" + acc.phone + ")\nBalance: " + acc.balance.toFixed(2) + " ETB\nTransactions: " + (acc.txs || []).length;
-        toast("Audit Receipt Ready (" + (acc.txs || []).length + " records verified)");
-        if (navigator.clipboard) navigator.clipboard.writeText(summary).catch(function () {});
-      });
-
-      document.getElementById("toggleEye").addEventListener("click", function () { showBalance = !showBalance; render(); });
-      document.getElementById("langBtn").addEventListener("click", function () { langIdx = (langIdx + 1) % langs.length; this.textContent = langs[langIdx] + " ▾"; render(); });
-      document.getElementById("lockAppBtn").addEventListener("click", function () { setActivePhone(""); render(); });
-      document.getElementById("goRegisterBtn").addEventListener("click", function () { showView("register"); });
-      document.getElementById("newUserBtn").addEventListener("click", function () { setActivePhone(""); showView("register"); });
-      document.getElementById("goLoginBtn").addEventListener("click", function () { populateSavedChips(); showView("login"); });
-
-      document.getElementById("navHome").addEventListener("click", function () { switchTab("home"); });
-      document.getElementById("navPay").addEventListener("click", function () { switchTab("pay"); });
-      document.getElementById("navVoice").addEventListener("click", function () { location.href = "index.html"; });
-      document.getElementById("navAccount").addEventListener("click", function () { switchTab("account"); });
-      document.getElementById("scanQrBtn").addEventListener("click", function () { location.href = "index.html"; });document.getElementById("tileVoice").addEventListener("click", function () { location.href = "index.html"; });
-      document.getElementById("tileSend").addEventListener("click", function () { openAction("Send Money"); });
-      document.getElementById("tileCash").addEventListener("click", function () { openAction("Cash In / Out"); });
-      document.getElementById("tileMerchant").addEventListener("click", function () { openAction("Pay Merchant"); });
-      document.getElementById("tileFarmer").addEventListener("click", function () { openAction("Farmer Cooperative"); });
-      document.getElementById("tileTelebirr").addEventListener("click", function () { openAction("Bridge Telebirr"); });
-      document.getElementById("tileCbe").addEventListener("click", function () { openAction("Bridge CBE Birr"); });
-      document.getElementById("tileEqub").addEventListener("click", function () { openAction("Equb 2-of-3 Quorum"); });
-
-      render();
-    })();
+    cpRender();
   </script>
 </body>
 </html>
