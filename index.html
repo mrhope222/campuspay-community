@@ -809,3 +809,29 @@
   </script>
 </body>
 </html>
+<script>
+(function(){
+  document.addEventListener("click", function(e){
+    var btn = e.target.closest("button");
+    if (!btn) return;
+    var txt = (btn.textContent || "").toLowerCase();
+    if (txt.indexOf("pay") !== -1  txt.indexOf("send") !== -1  txt.indexOf("confirm") !== -1 || txt.indexOf("settle") !== -1) {
+      var phone = localStorage.getItem("cp_active_phone_v1");
+      var users = JSON.parse(localStorage.getItem("cp_users_registry_v1") || "{}");
+      var amtInput = document.querySelector("input[type=number]");
+      var amt = amtInput && parseFloat(amtInput.value) > 0 ? parseFloat(amtInput.value) : 50;
+      var now = new Date().toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
+      var entry = { label: "Voice / QR Open Payment", sub: "$ilp.campuspay.et/checkout", amt: "-" + amt.toFixed(2) + " ETB", time: now };
+      var ledger = JSON.parse(localStorage.getItem("cp_global_payments_v1") || "[]");
+      ledger.unshift(entry);
+      localStorage.setItem("cp_global_payments_v1", JSON.stringify(ledger.slice(0, 100)));
+      if (phone && users[phone]) {
+        users[phone].balance = Math.max(0, Number(users[phone].balance || 0) - amt);
+        users[phone].txs = users[phone].txs || [];
+        users[phone].txs.unshift(entry);
+        localStorage.setItem("cp_users_registry_v1", JSON.stringify(users));
+      }
+    }
+  });
+})();
+</script>
