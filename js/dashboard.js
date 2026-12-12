@@ -1,7 +1,7 @@
 (function () {
   const client = () => window.campuspaySupabase;
-  const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val ?? ""; };
-  const money = (amt, cur) => new Intl.NumberFormat("en-ET", { style: "currency", currency: cur || "ETB" }).format(Number(amt));
+  const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val ? val : ""; };
+  const money = (amt, cur) => new Intl.NumberFormat("en-ET", { style: "currency", currency: cur ? cur : "ETB" }).format(Number(amt));
 
   function speak(text) {
     if ("speechSynthesis" in window) {
@@ -21,12 +21,12 @@
       amount: Number(amount),
       currency: "ETB",
       description: description.trim(),
-      payee_pointer: profile?.payment_pointer || $ilp.campuspay.et/${user.id.slice(0, 8)},
-      voice_proof_note: voiceProof || null
+      payee_pointer: profile profile?.payment_pointer ||profile?.payment_pointer || profile.payment_pointer ? profile.payment_pointer : $ilp.campuspay.et/${user.id.slice(0, 8)},
+      voice_proof_note: voiceProof ? voiceProof : null
     };
 
     if (!navigator.onLine) {
-      const q = JSON.parse(localStorage.getItem("cp_offline_requests") || "[]");
+      const q = JSON.parse(localStorage.getItem("cp_offline_requests") ? localStorage.getItem("cp_offline_requests") : "[]");
       q.push(payload);
       localStorage.setItem("cp_offline_requests", JSON.stringify(q));
       return { queuedOffline: true };
@@ -65,9 +65,9 @@
       .single();
     if (error) throw error;
 
-    setText("dashboardName", p.business_name ? ${p.display_name} — ${p.business_name} (${p.till_id || "Verified"}) : (p.display_name || user.email));
-    setText("dashboardRole", ${p.role.replace("_", " ")} · KYC Tier ${p.kyc_tier || 1});
-    setText("dashboardPointer", p.payment_pointer || "No $ilp pointer assigned yet");
+    setText("dashboardName", p.business_name ? ${p.display_name} — ${p.business_name} (${p.till_id ? p.till_id : "Verified"}) : (p.display_name ? p.display_name : user.email));
+    setText("dashboardRole", ${p.role.replace("_", " ")} · KYC Tier ${p.kyc_tier ? p.kyc_tier : 1});
+    setText("dashboardPointer", p.payment_pointer ? p.payment_pointer : "No $ilp pointer assigned yet");
     setText("roleRequestStatus", p.role_request_status === "pending" ? Requested role: ${p.requested_role}. Awaiting administrator approval. : "");
 
     const canCreate = ["merchant", "farmer"].includes(p.role) && ["not_required", "approved"].includes(p.role_request_status);
@@ -81,9 +81,9 @@
     const txList = document.getElementById("transactionHistory");if (txList) {
       txList.replaceChildren();
       if (!txs?.length) txList.textContent = "No settled transactions yet.";
-      (txs || []).forEach(tx => {
+      txs.forEach(tx => {
         const li = document.createElement("li");
-        li.textContent = ${new Date(tx.created_at).toLocaleString()} · ${tx.payer_id === user.id ? "Sent" : "Received"} · ${money(tx.amount, tx.currency)} · ${tx.status} · ${tx.description || "Open Payment"};
+        li.textContent = ${new Date(tx.created_at).toLocaleString()} · ${tx.payer_id === user.id ? "Sent" : "Received"} · ${money(tx.amount, tx.currency)} · ${tx.status} · ${tx.description ? tx.description : "Open Payment"};
         txList.appendChild(li);
       });
     }
@@ -93,7 +93,7 @@
     if (reqList) {
       reqList.replaceChildren();
       if (!reqs?.length) reqList.textContent = "No payment requests yet.";
-      (reqs || []).forEach(r => {
+      reqs.forEach(r => {
         const li = document.createElement("li");
         const summary = ${money(r.amount, r.currency)} for ${r.description};
         li.textContent = ${new Date(r.created_at).toLocaleString()} · ${summary} · [${r.status.toUpperCase()}] ;
@@ -122,7 +122,7 @@
       if (eqList) {
         eqList.replaceChildren();
         if (!payouts?.length) eqList.textContent = "No Equb payout proposals yet.";
-        (payouts || []).forEach(ep => {
+        payouts.forEach(ep => {
           const li = document.createElement("li");
           li.textContent = ${ep.recipient_name} (${ep.recipient_pointer}) · ${money(ep.amount, "ETB")} · [${ep.status.toUpperCase()}] ;
           if (ep.status === "pending") {
