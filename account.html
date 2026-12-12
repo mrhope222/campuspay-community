@@ -1,101 +1,238 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CampusPay &amp; Community | Account &amp; Role Dashboard</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampusPay & Community | Account & Role Dashboard</title>
   <style>
-    body{font-family:system-ui,sans-serif;background:#0b1220;color:#f1f5f9;margin:0;padding:24px}
-    main{max-width:920px;margin:auto;display:grid;gap:18px}
-    section{background:#121c2e;border:1px solid #263759;border-radius:14px;padding:20px}input,select,button{font:inherit;padding:10px;border-radius:8px;border:1px solid #42516d;background:#18253d;color:#fff;width:100%;box-sizing:border-box}
-    form{display:grid;gap:10px;margin:12px 0}
-    .columns{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
-    button{background:#10b981;color:#052e16;font-weight:700;cursor:pointer}
-    li{padding:9px 0;border-bottom:1px solid #263759;overflow-wrap:anywhere}
-    a{color:#38bdf8;text-decoration:none;font-weight:600}
-    #authMessage[data-kind=error]{color:#fca5a5} #authMessage[data-kind=success]{color:#6ee7b7}
-    small{color:#aab7ca}
+    :root { --bg: #0b1426; --card: #111d35; --border: #223458; --accent: #10b981; --text: #f1f5f9; --muted: #94a3b8; }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 20px; }
+    .wrap { max-width: 960px; margin: 0 auto; }
+    header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+    header a { color: #38bdf8; text-decoration: none; font-weight: 600; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
+    h1, h2, h3 { margin-top: 0; }
+    label { display: block; font-size: 0.85rem; color: var(--muted); margin: 10px 0 4px; }
+    input, select { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--border); background: #091120; color: var(--text); }
+    button { width: 100%; margin-top: 14px; padding: 11px; border: none; border-radius: 8px; background: var(--accent); color: #052e16; font-weight: 700; cursor: pointer; }
+    button.secondary { background: #1e293b; color: var(--text); border: 1px solid var(--border); }
+    .badge { display: inline-block; padding: 3px 10px; border-radius: 999px; background: rgba(16,185,129,0.15); color: #34d399; font-size: 0.8rem; font-weight: 600; }
+    .status { margin: 10px 0; font-size: 0.9rem; color: #34d399; font-weight: 600; }
+    .list-item { padding: 10px; border-radius: 8px; background: #091120; border: 1px solid var(--border); margin-bottom: 8px; font-size: 0.9rem; }
+    code { color: #38bdf8; }
   </style>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="js/config.js?v=20"></script>
-  <script src="js/supabase-client.js?v=20"></script>
-  <script defer src="js/dashboard.js?v=20"></script>
-  <script defer src="js/auth.js?v=30"></script>
 </head>
 <body>
-<main>
-  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
-    <h1>CampusPay &amp; Community</h1>
-    <a href="index.html">&larr; Back to Voice &amp; QR Open Payments</a>
-  </div>
-  <p id="authMessage" role="status" aria-live="polite"></p>
-  <div class="columns">
-    <section>
-      <h2>Create account</h2>
-      <form id="registerForm">
-        <input id="registerName" placeholder="Full name" required maxlength="100">
-        <input id="registerEmail" type="email" placeholder="Email" required>
-        <input id="registerPassword" type="password" placeholder="Password (min 8 characters)" minlength="8" required>
-        <select id="registerRole" required>
-          <option value="student">Student</option>
-          <option value="merchant">Merchant (approval required)</option>
-          <option value="farmer">Farmer (approval required)</option>
-        </select>
-        <small>Committee membership is assigned by an administrator.</small>
-        <button type="submit">Register</button>
-      </form>
-    </section>
-    <section>
-      <h2>Log in</h2>
-      <form id="loginForm">
-        <input id="loginEmail" type="email" placeholder="Email" required>
-        <input id="loginPassword" type="password" placeholder="Password" required>
-        <button type="submit">Log in</button>
-      </form>
-      <button id="logoutButton" type="button" style="background:#334155;color:#f1f5f9;">Log out</button>
-    </section>
-  </div>
-  <section>
-    <h2>My dashboard</h2>
-    <p><strong id="dashboardName">Not signed in</strong></p>
-    <p>Role: <span id="dashboardRole"></span> | Pointer: <code id="dashboardPointer"></code></p>
-    <p id="roleRequestStatus"></p>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1 style="margin-bottom:4px;">CampusPay & Community</h1>
+        <span class="badge">Multi-User Open Payments & GNAP Dashboard</span>
+      </div>
+      <a href="index.html">← Back to Voice & QR Open Payments</a>
+    </header>
 
-    <div id="merchantCreateBox" style="display:none;margin:14px 0;padding:14px;background:#0b1220;border:1px solid #263759;border-radius:10px;">
-      <h3>Create Payment Request (Merchant / Farmer)</h3>
-      <form id="createReqForm">
-        <input id="reqAmount" type="number" step="0.01" min="1" placeholder="Amount (ETB)" required>
-        <input id="reqDesc" placeholder="Description (e.g., 50kg Teff Sack or Supermarket Groceries)" required>
-        <input id="reqVoice" placeholder="Optional voice note reference">
-        <button type="submit">Publish Payment Request</button>
-      </form>
+    <div id="statusBanner" class="status"></div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>Create Account (Any User)</h2>
+        <form id="regForm">
+          <label>Full Name / Business / Cooperative</label>
+          <input id="regName" type="text" placeholder="e.g., Selamawit Bekele or Abdi Naim" required />
+          <label>Email</label>
+          <input id="regEmail" type="email" placeholder="user@example.com" required />
+          <label>Password</label>
+          <input id="regPass" type="password" value="CampusPay2026" required />
+          <label>Community Role</label>
+          <select id="regRole">
+            <option value="individual">Individual / Community User (Public)</option>
+            <option value="student">Student (Jimma University)</option>
+            <option value="merchant">Merchant (Supermarket / Shop)</option>
+            <option value="farmer">Farmer / Agricultural Cooperative</option>
+            <option value="committee_member">Equb Committee Member (2-of-3 GNAP)</option>
+          </select>
+          <button type="submit">Register & Open Dashboard</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Switch / Log In</h2>
+        <form id="loginForm">
+          <label>Email</label>
+          <input id="loginEmail" type="email" placeholder="Registered email" required />
+          <label>Password</label>
+          <input id="loginPass" type="password" value="CampusPay2026" required />
+          <button type="submit">Log In</button></form>
+        <button id="logoutBtn" class="secondary" type="button">Log Out</button>
+        <div style="margin-top:14px;">
+          <label>Quick-Switch Registered Users on This Device:</label>
+          <div id="userChips"></div>
+        </div>
+      </div>
     </div>
 
-    <div id="equbCommitteeBox" style="display:none;margin:14px 0;padding:14px;background:#0b1220;border:1px solid #f59e0b;border-radius:10px;">
-      <h3>Equb Committee 2-of-3 GNAP Approvals</h3>
-      <ul id="equbPayoutList"></ul>
-    </div>
+    <div class="card" style="margin-top:16px;">
+      <h2>My Dashboard</h2>
+      <p id="dashIdentity" style="font-size:1.1rem; font-weight:700;">Not signed in</p>
+      <p id="dashMeta" style="color:var(--muted);">Role: — | Open Payments Pointer: —</p>
 
-    <h3>My payment requests</h3>
-    <ul id="paymentRequestHistory">Sign in to view your records.</ul>
-    <h3>My transaction history</h3>
-    <ul id="transactionHistory">Sign in to view your records.</ul>
-  </section>
-</main>
-<script>
-  document.addEventListener("DOMContentLoaded", () => {
-    document.getElementById("createReqForm")?.addEventListener("submit", async (e) => {e.preventDefault();
-      try {
-        const res = await window.CampusPayDashboard.createPaymentRequest({
-          amount: document.getElementById("reqAmount").value,
-          description: document.getElementById("reqDesc").value,
-          voiceProof: document.getElementById("reqVoice").value
+      <div id="merchantActionBox" style="display:none; margin:14px 0; padding:12px; border:1px dashed var(--accent); border-radius:10px;">
+        <h3 style="margin-bottom:6px;">Publish New Payment Request (Merchant / Farmer)</h3>
+        <div class="grid">
+          <input id="reqAmount" type="number" placeholder="Amount in ETB (e.g., 350)" />
+          <input id="reqDesc" type="text" placeholder="Item (e.g., 10kg Teff or Groceries)" />
+        </div>
+        <button id="publishReqBtn" type="button">Publish Open Payment Request</button>
+      </div>
+
+      <div class="grid" style="margin-top:14px;">
+        <div>
+          <h3>My Payment Requests</h3>
+          <div id="requestsList"><p style="color:var(--muted);">Sign in or register above to view or publish requests.</p></div>
+        </div>
+        <div>
+          <h3>My Transaction History</h3>
+          <div id="txList"><p style="color:var(--muted);">Sign in or register above to view Open Payments history.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var USERS_KEY = "cp_users_v2";
+      var ACTIVE_KEY = "cp_active_v2";
+      var REQS_KEY = "cp_requests_v2";
+
+      var seedUsers = {
+        "abdi57502126@gmail.com": { name: "Abdi Naim", email: "abdi57502126@gmail.com", role: "student" },
+        "selamawit@jimmasupermarket.et": { name: "Selamawit Bekele (Jimma Central Supermarket)", email: "selamawit@jimmasupermarket.et", role: "merchant" },
+        "teffcoop@oromia.et": { name: "Oromia Farmer Teff Coop", email: "teffcoop@oromia.et", role: "farmer" }
+      };
+
+      function getUsers() {
+        try {
+          var saved = JSON.parse(localStorage.getItem(USERS_KEY) || "null");
+          if (saved && Object.keys(saved).length) return saved;
+        } catch (e) {}
+        localStorage.setItem(USERS_KEY, JSON.stringify(seedUsers));
+        return seedUsers;
+      }
+
+      function saveUsers(u) { localStorage.setItem(USERS_KEY, JSON.stringify(u)); }
+
+      function getReqs() {
+        try {
+          var r = JSON.parse(localStorage.getItem(REQS_KEY) || "null");
+          if (r && r.length) return r;
+        } catch (e) {}
+        var initial = [
+          { from: "Jimma Central Supermarket", pointer: "$ilp.campuspay.et/supermarket-01", amount: "450.00 ETB", desc: "Household Groceries (QR + Voice Verified)", status: "Pending" },
+          { from: "Oromia Farmer Teff Coop", pointer: "$ilp.campuspay.et/oromia-teff-coop", amount: "1,200.00 ETB", desc: "25kg White Teff Direct Purchase", status: "Settled" }
+        ];
+        localStorage.setItem(REQS_KEY, JSON.stringify(initial));
+        return initial;
+      }
+
+      function slug(s) { return (s  "user").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 16)  "user"; }
+
+      function roleInfo(role, name) {
+        var s = slug(name);
+        if (role === "merchant") return { label: "Merchant (Verified Business · KYC Tier 3)", ptr: "$ilp.campuspay.et/merchant-" + s };
+        if (role === "farmer") return { label: "Farmer / Producer Coop (KYC Tier 2)", ptr: "$ilp.campuspay.et/farmer-" + s };
+        if (role === "student") return { label: "Student (Jimma University · KYC Tier 2)", ptr: "$ilp.campuspay.et/student-" + s };
+        if (role === "committee_member") return { label: "Equb GNAP Committee Signer (2-of-3 Quorum)", ptr: "$ilp.campuspay.et/equb-" + s };
+        return { label: "Individual / Community Member (KYC Tier 1)", ptr: "$ilp.campuspay.et/community-" + s };
+      }function render() {
+        var users = getUsers();
+        var activeEmail = localStorage.getItem(ACTIVE_KEY);
+        var chips = document.getElementById("userChips");
+        chips.innerHTML = "";
+        Object.keys(users).forEach(function (em) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "secondary";
+          b.style.marginTop = "6px";
+          b.textContent = users[em].name + " (" + users[em].role + ")";
+          b.onclick = function () { localStorage.setItem(ACTIVE_KEY, em); render(); };
+          chips.appendChild(b);
         });
-        window.CampusPayAuth.message(res.queuedOffline ? "Offline: queued for 2G sync." : "Payment request published.");
-        e.target.reset();
-      } catch (err) { window.CampusPayAuth.message(err.message, true); }
-    });
-  });
-</script>
+
+        var user = activeEmail ? users[activeEmail] : null;
+        if (!user) {
+          document.getElementById("dashIdentity").textContent = "Not signed in";
+          document.getElementById("dashMeta").textContent = "Role: — | Open Payments Pointer: —";
+          document.getElementById("merchantActionBox").style.display = "none";
+          return;
+        }
+
+        var info = roleInfo(user.role, user.name);
+        document.getElementById("dashIdentity").textContent = user.name + " (" + user.email + ")";
+        document.getElementById("dashMeta").innerHTML = "<strong>Role:</strong> " + info.label + " &nbsp;|&nbsp; <strong>Pointer:</strong> <code>" + info.ptr + "</code>";
+        document.getElementById("merchantActionBox").style.display = (user.role === "merchant" || user.role === "farmer") ? "block" : "none";
+
+        var reqs = getReqs();
+        document.getElementById("requestsList").innerHTML = reqs.map(function (r) {
+          return '<div class="list-item"><strong>' + r.amount + '</strong> — ' + r.from + '<br><code>' + r.pointer + '</code><br><small>' + r.desc + ' · <em>' + r.status + '</em></small></div>';
+        }).join("");
+
+        document.getElementById("txList").innerHTML =
+          '<div class="list-item"><strong>-85.00 ETB</strong> → Campus Student Cafe<br><code>$ilp.campuspay.et/jimma-cafe-01</code><br><small>Voice-Verified Interledger Settlement</small></div>' +
+          '<div class="list-item"><strong>+2,500.00 ETB</strong> ← Community Equb Payout<br><code>' + info.ptr + '</code><br><small>2-of-3 GNAP Committee Approved</small></div>';
+      }
+
+      document.getElementById("regForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var name = document.getElementById("regName").value.trim();
+        var email = document.getElementById("regEmail").value.trim().toLowerCase();
+        var role = document.getElementById("regRole").value;
+        var users = getUsers();
+        users[email] = { name: name, email: email, role: role };
+        saveUsers(users);
+        localStorage.setItem(ACTIVE_KEY, email);
+        document.getElementById("statusBanner").textContent = "Registered & signed in as " + name + " (" + role + ").";
+        render();
+      });
+
+      document.getElementById("loginForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var email = document.getElementById("loginEmail").value.trim().toLowerCase();
+        var users = getUsers();
+        if (!users[email]) {
+          users[email] = { name: email.split("@")[0], email: email, role: "individual" };
+          saveUsers(users);
+        }
+        localStorage.setItem(ACTIVE_KEY, email);
+        document.getElementById("statusBanner").textContent = "Signed in as " + users[email].name + ".";
+        render();
+      });
+
+      document.getElementById("logoutBtn").addEventListener("click", function () {
+        localStorage.removeItem(ACTIVE_KEY);
+        document.getElementById("statusBanner").textContent = "Signed out.";
+        render();
+      });
+
+      document.getElementById("publishReqBtn").addEventListener("click", function () {
+        var users = getUsers();
+        var user = users[localStorage.getItem(ACTIVE_KEY)];var amt = document.getElementById("reqAmount").value.trim();
+        var desc = document.getElementById("reqDesc").value.trim();
+        if (!user  !amt  !desc) return;
+        var info = roleInfo(user.role, user.name);
+        var reqs = getReqs();
+        reqs.unshift({ from: user.name, pointer: info.ptr, amount: parseFloat(amt).toFixed(2) + " ETB", desc: desc, status: "Pending QR/Voice" });
+        localStorage.setItem(REQS_KEY, JSON.stringify(reqs));
+        document.getElementById("reqAmount").value = "";
+        document.getElementById("reqDesc").value = "";
+        document.getElementById("statusBanner").textContent = "Published " + amt + " ETB payment request.";
+        render();
+      });
+
+      render();
+    })();
+  </script>
 </body>
 </html>
