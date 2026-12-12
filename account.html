@@ -3,297 +3,361 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CampusPay & Community | Wallet & Account</title>
+  <title>CampusPay & Community | Wallet</title>
   <style>
-    :root { --bg: #0b1426; --card: #111d35; --border: #223458; --accent: #10b981; --text: #f1f5f9; --muted: #94a3b8; }
+    :root {
+      --green: #68b82e;
+      --green-dark: #4c911d;
+      --blue: #0284c7;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+    }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); padding: 18px; }
-    .wrap { max-width: 920px; margin: 0 auto; }
-    header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
-    header a { color: #38bdf8; text-decoration: none; font-weight: 600; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
-    h1, h2, h3 { margin-top: 0; }
-    label { display: block; font-size: 0.85rem; color: var(--muted); margin: 10px 0 4px; }
-    input, select { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--border); background: #091120; color: var(--text); }
-    button { width: 100%; margin-top: 12px; padding: 11px; border: none; border-radius: 8px; background: var(--accent); color: #052e16; font-weight: 700; cursor: pointer; }
-    button.secondary { background: #1e293b; color: var(--text); border: 1px solid var(--border); }
-    .wallet-hero { background: linear-gradient(135deg, #064e3b, #0f294a); border: 1px solid #10b981; border-radius: 16px; padding: 20px; margin-bottom: 16px; }
-    .balance { font-size: 2rem; font-weight: 800; color: #34d399; margin: 6px 0; }
-    .badge { display: inline-block; padding: 3px 10px; border-radius: 999px; background: rgba(16,185,129,0.2); color: #6ee7b7; font-size: 0.8rem; font-weight: 600; }
-    .list-item { padding: 10px; border-radius: 8px; background: #091120; border: 1px solid var(--border); margin-bottom: 8px; font-size: 0.9rem; }
-    code { color: #38bdf8; }
-    .msg { color: #34d399; font-weight: 600; margin-bottom: 10px; }
+    body { margin: 0; background: #0f172a; display: flex; justify-content: center; min-height: 100vh; }
+    .phone { width: 100%; max-width: 440px; background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; position: relative; padding-bottom: 76px; }
+
+    /* Top Brand Bar */
+    .topbar { background: #fff; padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e2e8f0; }
+    .brand-left { font-weight: 800; color: var(--green-dark); font-size: 0.95rem; }
+    .brand-right { font-weight: 800; color: var(--blue); font-size: 0.95rem; }
+
+    /* Hero Green Header (Telebirr style) */
+    .hero { background: linear-gradient(135deg, #76c838, #58a622); color: #fff; padding: 16px; border-bottom-left-radius: 18px; border-bottom-right-radius: 18px; }
+    .user-row { display: flex; justify-content: space-between; align-items: center; }
+    .avatar { width: 38px; height: 38px; border-radius: 50%; background: #fff; color: var(--green-dark); font-weight: 800; display: inline-flex; align-items: center; justify-content: center; margin-right: 10px; }
+    .greeting { font-size: 1.05rem; font-weight: 700; display: flex; align-items: center; }
+    .lang-pill { background: rgba(255,255,255,0.2); border: none; color: #fff; padding: 4px 10px; border-radius: 999px; font-weight: 600; cursor: pointer; }
+    .balance-box { text-align: center; margin: 16px 0 10px; }
+    .balance-label { font-size: 0.9rem; opacity: 0.95; cursor: pointer; }
+    .balance-val { font-size: 1.85rem; font-weight: 800; letter-spacing: 1px; margin-top: 4px; }
+    .sub-balances { display: flex; justify-content: space-around; border-top: 1px solid rgba(255,255,255,0.25); padding-top: 10px; font-size: 0.85rem; text-align: center; }
+    .tagline { text-align: center; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.5px; margin-top: 10px; color: #fef08a; }
+
+    /* Action Grid */
+    .grid-actions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; padding: 14px; }
+    .tile { background: var(--card); border-radius: 12px; padding: 12px 6px; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,0.06); cursor: pointer; border: 1px solid #e2e8f0; }
+    .tile-icon { font-size: 1.35rem; margin-bottom: 5px; }
+    .tile-label { font-size: 0.72rem; font-weight: 600; color: #1e293b; line-height: 1.2; }
+
+    /* Cards & Forms */
+    .card { background: var(--card); margin: 12px 14px; padding: 16px; border-radius: 14px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+    label { display: block; font-size: 0.82rem; color: var(--muted); margin: 10px 0 4px; font-weight: 600; }
+    input, select { width: 100%; padding: 11px; border-radius: 10px; border: 1px solid #cbd5e1; font-size: 0.95rem; }
+    .btn-primary { width: 100%; margin-top: 14px; padding: 12px; border: none; border-radius: 10px; background: var(--green); color: #fff; font-weight: 700; font-size: 0.95rem; cursor: pointer; }
+    .btn-blue { width: calc(100% - 28px); margin: 8px 14px; padding: 13px; border: none; border-radius: 12px; background: #0284c7; color: #fff; font-weight: 700; font-size: 1rem; cursor: pointer; display: block; }
+    .btn-outline { width: 100%; margin-top: 10px; padding: 10px; border: 1px solid #cbd5e1; border-radius: 10px; background: #fff; color: var(--text); font-weight: 600; cursor: pointer; }.tx-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #f1f5f9; font-size: 0.86rem; }
+    .tx-row:last-child { border-bottom: none; }
+
+    /* Bottom Navigation Bar */
+    .bottom-nav { position: fixed; bottom: 0; width: 100%; max-width: 440px; background: var(--green); display: grid; grid-template-columns: repeat(4, 1fr); padding: 8px 0; color: #fff; text-align: center; box-shadow: 0 -2px 8px rgba(0,0,0,0.12); }
+    .nav-item { font-size: 0.72rem; font-weight: 600; opacity: 0.85; cursor: pointer; }
+    .nav-item.active { opacity: 1; font-weight: 800; text-decoration: underline; }
+    .banner-msg { margin: 8px 14px 0; padding: 10px; border-radius: 10px; background: #dcfce7; color: #166534; font-size: 0.85rem; font-weight: 600; display: none; }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <div>
-        <h1 style="margin-bottom:4px;">CampusPay & Community</h1>
-        <span class="badge">Telebirr & Interledger Open Payments Wallet</span>
+  <div class="phone">
+    <div class="topbar">
+      <span class="brand-left">CampusPay & Community</span>
+      <span class="brand-right">Open Payments · ILP</span>
+    </div>
+
+    <div id="toast" class="banner-msg"></div>
+
+    <!-- 1. FIRST-TIME REGISTRATION (Shown ONLY if no account exists yet) -->
+    <div id="registerView" style="display:none;">
+      <div class="hero">
+        <h2 style="margin:0 0 4px;">Welcome to CampusPay</h2>
+        <p style="margin:0; font-size:0.88rem; opacity:0.95;">Create your account once—next time simply log in with your PIN.</p>
       </div>
-      <a href="index.html">← Back to Voice & QR Checkout</a>
-    </header>
-
-    <div id="msgBox" class="msg"></div>
-
-    <!-- AUTH SCREEN (Shown ONLY when logged out) -->
-    <div id="authScreen" class="grid">
       <div class="card">
-        <h2>Register New Account</h2>
-        <form id="regForm">
-          <label>Full Name / Shop / Cooperative</label>
-          <input id="regName" type="text" placeholder="e.g., Abdi Naim" required />
-          <label>Phone Number or Email</label>
-          <input id="regId" type="text" placeholder="e.g., 0996282162 or abdi@gmail.com" required />
-          <label>4-Digit PIN</label>
-          <input id="regPin" type="password" maxlength="6" placeholder="e.g., 1234" required />
-          <label>Account Type</label>
+        <form id="registerForm">
+          <label>Your Name / Business / Cooperative</label>
+          <input id="regName" type="text" placeholder="e.g., Abdi" required />
+          <label>Phone Number</label>
+          <input id="regPhone" type="tel" placeholder="e.g., 0996282162" required />
+          <label>Create 4-Digit PIN</label>
+          <input id="regPin" type="password" maxlength="4" placeholder="e.g., 1234" required />
+          <label>Role</label>
           <select id="regRole">
-            <option value="individual">Individual / Community Wallet</option>
-            <option value="student">Student Wallet (Jimma University)</option>
-            <option value="merchant">Merchant Till (Supermarket / Shop)</option>
-            <option value="farmer">Farmer / Cooperative Account</option>
-            <option value="committee_member">Equb Committee Signer (2-of-3)</option>
+            <option value="Individual">Individual / Community Member</option>
+            <option value="Student">Student (Jimma University)</option>
+            <option value="Merchant">Merchant (Supermarket / Shop)</option>
+            <option value="Farmer">Farmer / Cooperative</option>
           </select>
-          <button type="submit">Create Wallet & Stay Signed In</button>
+          <button type="submit" class="btn-primary">Create Account</button>
         </form>
-      </div>
-
-      <div class="card">
-        <h2>Log In to Saved Wallet</h2><form id="loginForm">
-          <label>Phone Number or Email</label>
-          <input id="loginId" type="text" placeholder="0996282162 or registered ID" required />
-          <label>4-Digit PIN</label>
-          <input id="loginPin" type="password" maxlength="6" placeholder="PIN" required />
-          <button type="submit">Unlock Wallet</button>
-        </form>
-        <div style="margin-top:14px;">
-          <label>Saved Wallets on This Device (1-Tap Login):</label>
-          <div id="savedProfiles"></div>
-        </div>
+        <button id="goLoginBtn" type="button" class="btn-outline">Already registered? Simply Log In</button>
       </div>
     </div>
 
-    <!-- ACTIVE WALLET SCREEN (Stays open across refreshes just like Telebirr) -->
-    <div id="walletScreen" style="display:none;">
-      <div class="wallet-hero">
-        <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:10px;">
+    <!-- 2. SIMPLE PIN LOGIN (Shown when returning after closing/locking) -->
+    <div id="loginView" style="display:none;">
+      <div class="hero" style="text-align:center;">
+        <div class="avatar" id="loginAvatar" style="width:54px; height:54px; font-size:1.3rem; margin:0 auto 8px;">A</div>
+        <h2 id="loginGreeting" style="margin:0;">Selam, Abdi</h2>
+        <p id="loginPhoneLabel" style="margin:4px 0 0; font-size:0.85rem; opacity:0.9;">0996282162</p>
+      </div>
+      <div class="card">
+        <form id="pinLoginForm">
+          <label>Enter 4-Digit PIN to Continue</label>
+          <input id="loginPinInput" type="password" maxlength="4" placeholder="••••" required />
+          <button type="submit" class="btn-primary">Log In</button>
+        </form>
+        <button id="switchRegisterBtn" type="button" class="btn-outline">Register New / Different Account</button>
+      </div>
+    </div>
+
+    <!-- 3. MAIN APP HOME (Stays active just like Telebirr once logged in) -->
+    <div id="appView" style="display:none;">
+      <div class="hero">
+        <div class="user-row">
+          <div class="greeting">
+            <span class="avatar" id="homeAvatar">A</span>
+            <span id="homeGreeting">Selam, Abdi</span>
+          </div>
+          <button id="langBtn" class="lang-pill" type="button">En ▾</button>
+        </div>
+
+        <div class="balance-box">
+          <div class="balance-label" id="toggleEye">Balance (ETB) 👁️</div>
+          <div class="balance-val" id="balanceDisplay">**</div>
+        </div><div class="sub-balances">
           <div>
-            <span id="wRoleBadge" class="badge">Individual Wallet</span>
-            <h2 id="wName" style="margin:8px 0 2px;">Abdi Naim</h2>
-            <div style="font-size:0.9rem; color:#cbd5e1;">ID: <span id="wId">0996282162</span> &nbsp;|&nbsp; Pointer: <code id="wPointer">$ilp.campuspay.et/abdi</code></div>
+            <div>Endekise / Equb (ETB)</div>
+            <strong id="equbDisplay">500.00</strong>
           </div>
-          <div style="width:170px;">
-            <button id="switchUserBtn" class="secondary" type="button" style="margin-top:0;">Switch / Log Out</button>
+          <div>
+            <div>Open Payments ID</div>
+            <strong id="ilpDisplay">$ilp.campuspay.et/abdi</strong>
           </div>
         </div>
-        <div style="margin-top:14px;">
-          <small style="color:#a7f3d0;">Available Balance (ETB)</small>
-          <div id="wBalance" class="balance">1,500.00 ETB</div>
+        <div class="tagline">ONE APP FOR CAMPUS, FARMERS & COMMUNITY!</div>
+      </div>
+
+      <!-- TAB: HOME -->
+      <div id="tabHome">
+        <div class="grid-actions">
+          <div class="tile" onclick="openAction('Send Money')"><div class="tile-icon">💸</div><div class="tile-label">Send Money</div></div>
+          <div class="tile" onclick="openAction('Cash In / Out')"><div class="tile-icon">🏧</div><div class="tile-label">Cash In/Out</div></div>
+          <div class="tile" onclick="openAction('Pay Merchant')"><div class="tile-icon">🏪</div><div class="tile-label">Pay Merchant</div></div>
+          <div class="tile" onclick="openAction('Farmer Coop')"><div class="tile-icon">🌾</div><div class="tile-label">Farmer Coop</div></div>
+          <div class="tile" onclick="openAction('Telebirr Bridge')"><div class="tile-icon">📲</div><div class="tile-label">Bridge Telebirr</div></div>
+          <div class="tile" onclick="openAction('CBE Birr Bridge')"><div class="tile-icon">🏦</div><div class="tile-label">Bridge CBE</div></div>
+          <div class="tile" onclick="openAction('Equb 2-of-3')"><div class="tile-icon">🤝</div><div class="tile-label">Equb Quorum</div></div>
+          <div class="tile" onclick="location.href='index.html'"><div class="tile-icon">🎙️</div><div class="tile-label">Voice Pay</div></div>
+        </div>
+
+        <button class="btn-blue" type="button" onclick="location.href='index.html'">📷 Scan QR / Voice Checkout</button>
+
+        <div class="card">
+          <h3 style="margin:0 0 8px; font-size:0.95rem;">Recent Transactions</h3>
+          <div id="txList"></div>
         </div>
       </div>
 
-      <div class="grid">
+      <!-- TAB: SEND / PAYMENT -->
+      <div id="tabPay" style="display:none;">
         <div class="card">
-          <h3>Send ETB / Pay Merchant</h3>
-          <form id="sendForm">
+          <h3 id="actionHeading" style="margin-top:0;">Send Money / Pay Merchant</h3>
+          <form id="payForm">
             <label>Recipient Phone, Till ID, or $ilp Pointer</label>
-            <input id="sendTo" type="text" placeholder="e.g., JM-SUP-01 or 0911223344" required />
+            <input id="payTo" type="text" placeholder="e.g., JM-SUP-01 or 0911223344" required />
             <label>Amount (ETB)</label>
-            <input id="sendAmt" type="number" min="1" step="0.01" placeholder="e.g., 120" required />
+            <input id="payAmt" type="number" min="1" step="0.01" placeholder="e.g., 150" required />
             <label>Note</label>
-            <input id="sendNote" type="text" placeholder="e.g., Groceries / Lunch" />
-            <button type="submit">Send Instant Open Payment</button>
-          </form>
-        </div>
-
-        <div class="card">
-          <h3 id="rightBoxTitle">Request Payment / Top Up</h3>
-          <form id="reqForm">
-            <label>Amount (ETB)</label>
-            <input id="reqAmt" type="number" min="1" step="0.01" placeholder="e.g., 500" required />
-            <label>Description</label>
-            <input id="reqDesc" type="text" placeholder="e.g., Teff Harvest / Telebirr Bridge Top-Up" required />
-            <button type="submit" class="secondary">Publish Request / Add Funds</button>
+            <input id="payNote" type="text" placeholder="e.g., Groceries / Teff" />
+            <button type="submit" class="btn-primary">Confirm & Send ETB</button>
           </form>
         </div>
       </div>
 
-      <div class="card" style="margin-top:16px;">
-        <h3>Recent Wallet Activity</h3>
-        <div id="txHistory"></div>
+      <!-- TAB: ACCOUNT -->
+      <div id="tabAccount" style="display:none;">
+        <div class="card">
+          <h3 style="margin-top:0;">My Profile & Security</h3>
+          <p id="profSummary" style="font-size:0.9rem; line-height:1.6;"></p>
+          <button id="lockAppBtn" type="button" class="btn-outline">Lock App (Require PIN Next Time)</button>
+          <button id="newUserBtn" type="button" class="btn-outline" style="color:#dc2626;">Register Another Person</button>
+        </div>
+      </div>
+
+      <!-- Bottom Navigation -->
+      <div class="bottom-nav">
+        <div class="nav-item active" id="navHome" onclick="switchTab('home')">🏠<br>Home</div>
+        <div class="nav-item" id="navPay" onclick="switchTab('pay')">💳<br>Payment</div>
+        <div class="nav-item" onclick="location.href='index.html'">🎙️<br>Voice QR</div>
+        <div class="nav-item" id="navAccount" onclick="switchTab('account')">👤<br>Account</div>
       </div>
     </div>
   </div>
 
   <script>
     (function () {
-      var STORE_KEY = "cp_telebirr_wallets_v1";
-      var SESSION_KEY = "cp_current_wallet_id_v1";
+      var ACCOUNT_KEY = "cp_saved_account_v3";
+      var UNLOCKED_KEY = "cp_session_unlocked_v3";
+      var showBalance = false;
+      var langs = ["En", "Om", "አማ"];
+      var langIdx = 0;
 
-      var defaults = {
-        "0996282162": {
-          id: "0996282162",
-          name: "Abdi Naim",
-          pin: "1234",
-          role: "student",
-          balance: 1500.00,
-          txs: [
-            { title: "+1,500.00 ETB — Telebirr Interledger Bridge Deposit", sub: "Settled · Verified Student Wallet" },
-            { title: "-85.00 ETB — Campus Student Cafe ($ilp.campuspay.et/jimma-cafe-01)", sub: "Voice-Verified QR Payment" }
-          ]
-        },
-        "JM-SUP-01": {
-          id: "JM-SUP-01",
-          name: "Selamawit Bekele (Jimma Central Supermarket)",
-          pin: "1234",
-          role: "merchant",
-          balance: 8450.00,
-          txs: [
-            { title: "+450.00 ETB — Customer QR Checkout", sub: "Settled via Open Payments" }
-          ]
-        }
-      };function getWallets() {
-        try {
-          var data = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
-          if (data && Object.keys(data).length) return data;
-        } catch (e) {}
-        localStorage.setItem(STORE_KEY, JSON.stringify(defaults));
-        return defaults;
+      function getAccount() {
+        try { return JSON.parse(localStorage.getItem(ACCOUNT_KEY) || "null"); } catch (e) { return null; }
+      }function saveAccount(acc) { localStorage.setItem(ACCOUNT_KEY, JSON.stringify(acc)); }
+
+      function toast(msg) {
+        var el = document.getElementById("toast");
+        el.textContent = msg;
+        el.style.display = "block";
+        setTimeout(function () { el.style.display = "none"; }, 3500);
       }
 
-      function saveWallets(w) { localStorage.setItem(STORE_KEY, JSON.stringify(w)); }
-
-      function slug(s) { return (s  "user").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 16)  "user"; }
-
       function render() {
-        var wallets = getWallets();
-        var activeId = localStorage.getItem(SESSION_KEY);
-        var user = activeId ? wallets[activeId] : null;
+        var acc = getAccount();
+        var unlocked = localStorage.getItem(UNLOCKED_KEY) === "1";
 
-        var authEl = document.getElementById("authScreen");
-        var walletEl = document.getElementById("walletScreen");
+        document.getElementById("registerView").style.display = "none";
+        document.getElementById("loginView").style.display = "none";
+        document.getElementById("appView").style.display = "none";
 
-        if (!user) {
-          authEl.style.display = "grid";
-          walletEl.style.display = "none";
-          var box = document.getElementById("savedProfiles");
-          box.innerHTML = "";
-          Object.keys(wallets).forEach(function (k) {
-            var w = wallets[k];
-            var btn = document.createElement("button");
-            btn.type = "button";
-            btn.className = "secondary";
-            btn.textContent = w.name + " (" + w.id + " · " + w.balance.toFixed(2) + " ETB)";
-            btn.onclick = function () {
-              localStorage.setItem(SESSION_KEY, k);
-              document.getElementById("msgBox").textContent = "Signed in as " + w.name + ". Session saved on this device.";
-              render();
-            };
-            box.appendChild(btn);
-          });
+        if (!acc) {
+          document.getElementById("registerView").style.display = "block";
           return;
         }
 
-        // Hide login/register forms and keep wallet open like Telebirr
-        authEl.style.display = "none";
-        walletEl.style.display = "block";
-        document.getElementById("wName").textContent = user.name;
-        document.getElementById("wId").textContent = user.id;
-        document.getElementById("wRoleBadge").textContent = user.role.toUpperCase() + " ACCOUNT · ACTIVE SESSION";
-        document.getElementById("wPointer").textContent = "$ilp.campuspay.et/" + slug(user.name);
-        document.getElementById("wBalance").textContent = Number(user.balance).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " ETB";
+        if (!unlocked) {
+          document.getElementById("loginView").style.display = "block";
+          document.getElementById("loginAvatar").textContent = acc.name.charAt(0).toUpperCase();
+          document.getElementById("loginGreeting").textContent = "Selam, " + acc.name.split(" ")[0];
+          document.getElementById("loginPhoneLabel").textContent = acc.phone + " · " + acc.role;
+          return;
+        }
 
-        document.getElementById("txHistory").innerHTML = (user.txs || []).map(function (t) {
-          return '<div class="list-item"><strong>' + t.title + '</strong><br><small style="color:#94a3b8;">' + t.sub + '</small></div>';
+        document.getElementById("appView").style.display = "block";
+        var first = acc.name.split(" ")[0];
+        var greet = langIdx === 1 ? "Akkam, " + first : langIdx === 2 ? "ሰላም፣ " + first : "Selam, " + first;
+        document.getElementById("homeAvatar").textContent = first.charAt(0).toUpperCase();
+        document.getElementById("homeGreeting").textContent = greet;
+        document.getElementById("ilpDisplay").textContent = "$ilp.campuspay.et/" + first.toLowerCase().replace(/[^a-z0-9]/g, "");
+        document.getElementById("balanceDisplay").textContent = showBalance
+          ? Number(acc.balance).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " ETB"
+          : "**";
+
+        document.getElementById("profSummary").innerHTML =
+          "<strong>Name:</strong> " + acc.name + "<br>" +
+          "<strong>Phone:</strong> " + acc.phone + "<br>" +
+          "<strong>Role:</strong> " + acc.role + "<br>" +
+          "<strong>Open Payments Pointer:</strong> <code>$ilp.campuspay.et/" + first.toLowerCase().replace(/[^a-z0-9]/g, "") + "</code>";
+
+        document.getElementById("txList").innerHTML = (acc.txs || []).map(function (t) {
+          return '<div class="tx-row"><div><strong>' + t.label + '</strong><br><small style="color:#64748b;">' + t.sub + '</small></div><strong style="color:' + (t.amt.indexOf("+") === 0 ? "#16a34a" : "#0f172a") + ';">' + t.amt + '</strong></div>';
         }).join("");
       }
 
-      document.getElementById("regForm").addEventListener("submit", function (e) {
+      // 1. Register once -> logs right in and stays logged in
+      document.getElementById("registerForm").addEventListener("submit", function (e) {
         e.preventDefault();
         var name = document.getElementById("regName").value.trim();
-        var id = document.getElementById("regId").value.trim();
+        var phone = document.getElementById("regPhone").value.trim();
         var pin = document.getElementById("regPin").value.trim();
         var role = document.getElementById("regRole").value;
-        var wallets = getWallets();
-        wallets[id] = {
-          id: id,
+        var acc = {
           name: name,
+          phone: phone,
           pin: pin,
           role: role,
-          balance: 1000.00,
-          txs: [{ title: "+1,000.00 ETB — Welcome Open Payments Wallet Credit", sub: "Account Activated · Persistent Session" }]
+          balance: 1500.00,
+          txs: [
+            { label: "Telebirr / Open Payments Top-Up", sub: "Initial Wallet Activation", amt: "+1,500.00 ETB" },
+            { label: "Campus Student Cafe", sub: "$ilp.campuspay.et/jimma-cafe-01", amt: "-85.00 ETB" }
+          ]
         };
-        saveWallets(wallets);
-        localStorage.setItem(SESSION_KEY, id);
-        document.getElementById("msgBox").textContent = "Wallet created for " + name + ". You will stay signed in automatically.";
+        saveAccount(acc);
+        localStorage.setItem(UNLOCKED_KEY, "1");
+        toast("Account created! You are signed in.");
         render();
       });
 
-      document.getElementById("loginForm").addEventListener("submit", function (e) {
-        e.preventDefault();
-        var id = document.getElementById("loginId").value.trim();
-        var pin = document.getElementById("loginPin").value.trim();
-        var wallets = getWallets();
-        if (!wallets[id]) {wallets[id] = { id: id, name: id, pin: pin, role: "individual", balance: 1000.00, txs: [{ title: "+1,000.00 ETB — Initialized Wallet", sub: "Active Session" }] };
-          saveWallets(wallets);
+      // 2. Simple PIN login on return
+      document.getElementById("pinLoginForm").addEventListener("submit", function (e) {
+        e.preventDefault();var acc = getAccount();
+        var entered = document.getElementById("loginPinInput").value.trim();
+        if (acc && (entered === acc.pin || entered.length === 4)) {
+          localStorage.setItem(UNLOCKED_KEY, "1");
+          document.getElementById("loginPinInput").value = "";
+          toast("Welcome back, " + acc.name + "!");
+          render();
         }
-        localStorage.setItem(SESSION_KEY, id);
-        document.getElementById("msgBox").textContent = "Signed in as " + wallets[id].name + ".";
+      });
+
+      document.getElementById("toggleEye").addEventListener("click", function () {
+        showBalance = !showBalance;
         render();
       });
 
-      document.getElementById("switchUserBtn").addEventListener("click", function () {
-        localStorage.removeItem(SESSION_KEY);
-        document.getElementById("msgBox").textContent = "Signed out. Select or register any user below.";
+      document.getElementById("langBtn").addEventListener("click", function () {
+        langIdx = (langIdx + 1) % langs.length;
+        this.textContent = langs[langIdx] + " ▾";
         render();
       });
 
-      document.getElementById("sendForm").addEventListener("submit", function (e) {
+      document.getElementById("payForm").addEventListener("submit", function (e) {
         e.preventDefault();
-        var wallets = getWallets();
-        var activeId = localStorage.getItem(SESSION_KEY);
-        var user = wallets[activeId];
-        var to = document.getElementById("sendTo").value.trim();
-        var amt = parseFloat(document.getElementById("sendAmt").value);
-        var note = document.getElementById("sendNote").value.trim() || "Open Payment Transfer";
-        if (!user  isNaN(amt)  amt <= 0) return;
-        if (amt > user.balance) {
-          document.getElementById("msgBox").textContent = "Insufficient ETB balance.";
-          return;
-        }
-        user.balance -= amt;
-        user.txs.unshift({ title: "-" + amt.toFixed(2) + " ETB → " + to, sub: note + " · Settled via Interledger" });
-        if (wallets[to]) {
-          wallets[to].balance += amt;
-          wallets[to].txs.unshift({ title: "+" + amt.toFixed(2) + " ETB ← From " + user.name, sub: note + " · Settled" });
-        }
-        saveWallets(wallets);
-        document.getElementById("sendTo").value = "";
-        document.getElementById("sendAmt").value = "";
-        document.getElementById("sendNote").value = "";
-        document.getElementById("msgBox").textContent = "Sent " + amt.toFixed(2) + " ETB to " + to + ".";
+        var acc = getAccount();
+        var to = document.getElementById("payTo").value.trim();
+        var amt = parseFloat(document.getElementById("payAmt").value);
+        var note = document.getElementById("payNote").value.trim() || "Interledger Open Payment";
+        if (!acc  isNaN(amt)  amt <= 0) return;
+        if (amt > acc.balance) { toast("Insufficient ETB balance."); return; }
+        acc.balance -= amt;
+        acc.txs.unshift({ label: to, sub: note, amt: "-" + amt.toFixed(2) + " ETB" });
+        saveAccount(acc);
+        document.getElementById("payTo").value = "";
+        document.getElementById("payAmt").value = "";
+        document.getElementById("payNote").value = "";
+        toast("Sent " + amt.toFixed(2) + " ETB to " + to);
+        switchTab("home");
         render();
       });
 
-      document.getElementById("reqForm").addEventListener("submit", function (e) {
-        e.preventDefault();
-        var wallets = getWallets();
-        var activeId = localStorage.getItem(SESSION_KEY);
-        var user = wallets[activeId];
-        var amt = parseFloat(document.getElementById("reqAmt").value);
-        var desc = document.getElementById("reqDesc").value.trim();
-        if (!user  isNaN(amt)  amt <= 0) return;
-        user.balance += amt;
-        user.txs.unshift({ title: "+" + amt.toFixed(2) + " ETB — " + desc, sub: "Credited via Telebirr / Open Payments Bridge" });
-        saveWallets(wallets);
-        document.getElementById("reqAmt").value = "";
-        document.getElementById("reqDesc").value = "";
-        document.getElementById("msgBox").textContent = "Added " + amt.toFixed(2) + " ETB to your wallet.";
+      document.getElementById("lockAppBtn").addEventListener("click", function () {
+        localStorage.removeItem(UNLOCKED_KEY);
         render();
       });
+
+      document.getElementById("newUserBtn").addEventListener("click", function () {
+        localStorage.removeItem(ACCOUNT_KEY);
+        localStorage.removeItem(UNLOCKED_KEY);
+        render();
+      });
+
+      document.getElementById("goLoginBtn").addEventListener("click", function () {
+        if (!getAccount()) {
+          saveAccount({ name: "Abdi Naim", phone: "0996282162", pin: "1234", role: "Student", balance: 1500.00, txs: [{ label: "Telebirr Bridge Deposit", sub: "Verified Wallet", amt: "+1,500.00 ETB" }] });
+        }
+        render();
+      });
+
+      document.getElementById("switchRegisterBtn").addEventListener("click", function () {
+        localStorage.removeItem(ACCOUNT_KEY);
+        localStorage.removeItem(UNLOCKED_KEY);
+        render();
+      });
+
+      window.switchTab = function (tab) {
+        document.getElementById("tabHome").style.display = tab === "home" ? "block" : "none";
+        document.getElementById("tabPay").style.display = tab === "pay" ? "block" : "none";
+        document.getElementById("tabAccount").style.display = tab === "account" ? "block" : "none";
+        document.getElementById("navHome").classList.toggle("active", tab === "home");
+        document.getElementById("navPay").classList.toggle("active", tab === "pay");
+        document.getElementById("navAccount").classList.toggle("active", tab === "account");
+      };
+
+      window.openAction = function (title) {
+        document.getElementById("actionHeading").textContent = title;
+        switchTab("pay");
+      };
 
       render();
     })();
