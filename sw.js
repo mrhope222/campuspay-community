@@ -1,9 +1,10 @@
-var CACHE_NAME = "campuspay-app-v1";
+var CACHE_NAME = "campuspay-app-v2";
 var ASSETS = [
   "/campuspay-community/",
   "/campuspay-community/index.html",
   "/campuspay-community/account.html",
-  "/campuspay-community/manifest.json"
+  "/campuspay-community/manifest.json",
+  "/campuspay-community/logo.png"
 ];
 
 self.addEventListener("install", function (e) {
