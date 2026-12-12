@@ -1,11 +1,2 @@
-# Write your Windows clipboard directly into index.html
 cat /dev/clipboard > index.html
-
-# Verify it starts with <!DOCTYPE html> and has ~600+ lines
-head -n 5 index.html
-wc -l index.html
-
-# Commit and push the clean site to GitHub
-git add index.html
-git commit -m "Replace wrapper with clean CampusPay & Community app"
-git push origin main
+head -n 3 index.html
