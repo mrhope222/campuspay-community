@@ -3,25 +3,27 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CampusPay & Community | Account & Role Dashboard</title>
+  <title>CampusPay & Community | Wallet & Account</title>
   <style>
     :root { --bg: #0b1426; --card: #111d35; --border: #223458; --accent: #10b981; --text: #f1f5f9; --muted: #94a3b8; }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); padding: 20px; }
-    .wrap { max-width: 960px; margin: 0 auto; }
-    header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 18px; }
+    .wrap { max-width: 920px; margin: 0 auto; }
+    header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
     header a { color: #38bdf8; text-decoration: none; font-weight: 600; }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
     .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
     h1, h2, h3 { margin-top: 0; }
     label { display: block; font-size: 0.85rem; color: var(--muted); margin: 10px 0 4px; }
     input, select { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--border); background: #091120; color: var(--text); }
-    button { width: 100%; margin-top: 14px; padding: 11px; border: none; border-radius: 8px; background: var(--accent); color: #052e16; font-weight: 700; cursor: pointer; }
+    button { width: 100%; margin-top: 12px; padding: 11px; border: none; border-radius: 8px; background: var(--accent); color: #052e16; font-weight: 700; cursor: pointer; }
     button.secondary { background: #1e293b; color: var(--text); border: 1px solid var(--border); }
-    .badge { display: inline-block; padding: 3px 10px; border-radius: 999px; background: rgba(16,185,129,0.15); color: #34d399; font-size: 0.8rem; font-weight: 600; }
-    .status { margin: 10px 0; font-size: 0.9rem; color: #34d399; font-weight: 600; }
+    .wallet-hero { background: linear-gradient(135deg, #064e3b, #0f294a); border: 1px solid #10b981; border-radius: 16px; padding: 20px; margin-bottom: 16px; }
+    .balance { font-size: 2rem; font-weight: 800; color: #34d399; margin: 6px 0; }
+    .badge { display: inline-block; padding: 3px 10px; border-radius: 999px; background: rgba(16,185,129,0.2); color: #6ee7b7; font-size: 0.8rem; font-weight: 600; }
     .list-item { padding: 10px; border-radius: 8px; background: #091120; border: 1px solid var(--border); margin-bottom: 8px; font-size: 0.9rem; }
     code { color: #38bdf8; }
+    .msg { color: #34d399; font-weight: 600; margin-bottom: 10px; }
   </style>
 </head>
 <body>
@@ -29,205 +31,267 @@
     <header>
       <div>
         <h1 style="margin-bottom:4px;">CampusPay & Community</h1>
-        <span class="badge">Multi-User Open Payments & GNAP Dashboard</span>
+        <span class="badge">Telebirr & Interledger Open Payments Wallet</span>
       </div>
-      <a href="index.html">← Back to Voice & QR Open Payments</a>
+      <a href="index.html">← Back to Voice & QR Checkout</a>
     </header>
 
-    <div id="statusBanner" class="status"></div>
+    <div id="msgBox" class="msg"></div>
 
-    <div class="grid">
+    <!-- AUTH SCREEN (Shown ONLY when logged out) -->
+    <div id="authScreen" class="grid">
       <div class="card">
-        <h2>Create Account (Any User)</h2>
+        <h2>Register New Account</h2>
         <form id="regForm">
-          <label>Full Name / Business / Cooperative</label>
-          <input id="regName" type="text" placeholder="e.g., Selamawit Bekele or Abdi Naim" required />
-          <label>Email</label>
-          <input id="regEmail" type="email" placeholder="user@example.com" required />
-          <label>Password</label>
-          <input id="regPass" type="password" value="CampusPay2026" required />
-          <label>Community Role</label>
+          <label>Full Name / Shop / Cooperative</label>
+          <input id="regName" type="text" placeholder="e.g., Abdi Naim" required />
+          <label>Phone Number or Email</label>
+          <input id="regId" type="text" placeholder="e.g., 0996282162 or abdi@gmail.com" required />
+          <label>4-Digit PIN</label>
+          <input id="regPin" type="password" maxlength="6" placeholder="e.g., 1234" required />
+          <label>Account Type</label>
           <select id="regRole">
-            <option value="individual">Individual / Community User (Public)</option>
-            <option value="student">Student (Jimma University)</option>
-            <option value="merchant">Merchant (Supermarket / Shop)</option>
-            <option value="farmer">Farmer / Agricultural Cooperative</option>
-            <option value="committee_member">Equb Committee Member (2-of-3 GNAP)</option>
+            <option value="individual">Individual / Community Wallet</option>
+            <option value="student">Student Wallet (Jimma University)</option>
+            <option value="merchant">Merchant Till (Supermarket / Shop)</option>
+            <option value="farmer">Farmer / Cooperative Account</option>
+            <option value="committee_member">Equb Committee Signer (2-of-3)</option>
           </select>
-          <button type="submit">Register & Open Dashboard</button>
+          <button type="submit">Create Wallet & Stay Signed In</button>
         </form>
       </div>
 
       <div class="card">
-        <h2>Switch / Log In</h2>
-        <form id="loginForm">
-          <label>Email</label>
-          <input id="loginEmail" type="email" placeholder="Registered email" required />
-          <label>Password</label>
-          <input id="loginPass" type="password" value="CampusPay2026" required />
-          <button type="submit">Log In</button></form>
-        <button id="logoutBtn" class="secondary" type="button">Log Out</button>
+        <h2>Log In to Saved Wallet</h2><form id="loginForm">
+          <label>Phone Number or Email</label>
+          <input id="loginId" type="text" placeholder="0996282162 or registered ID" required />
+          <label>4-Digit PIN</label>
+          <input id="loginPin" type="password" maxlength="6" placeholder="PIN" required />
+          <button type="submit">Unlock Wallet</button>
+        </form>
         <div style="margin-top:14px;">
-          <label>Quick-Switch Registered Users on This Device:</label>
-          <div id="userChips"></div>
+          <label>Saved Wallets on This Device (1-Tap Login):</label>
+          <div id="savedProfiles"></div>
         </div>
       </div>
     </div>
 
-    <div class="card" style="margin-top:16px;">
-      <h2>My Dashboard</h2>
-      <p id="dashIdentity" style="font-size:1.1rem; font-weight:700;">Not signed in</p>
-      <p id="dashMeta" style="color:var(--muted);">Role: — | Open Payments Pointer: —</p>
-
-      <div id="merchantActionBox" style="display:none; margin:14px 0; padding:12px; border:1px dashed var(--accent); border-radius:10px;">
-        <h3 style="margin-bottom:6px;">Publish New Payment Request (Merchant / Farmer)</h3>
-        <div class="grid">
-          <input id="reqAmount" type="number" placeholder="Amount in ETB (e.g., 350)" />
-          <input id="reqDesc" type="text" placeholder="Item (e.g., 10kg Teff or Groceries)" />
+    <!-- ACTIVE WALLET SCREEN (Stays open across refreshes just like Telebirr) -->
+    <div id="walletScreen" style="display:none;">
+      <div class="wallet-hero">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:10px;">
+          <div>
+            <span id="wRoleBadge" class="badge">Individual Wallet</span>
+            <h2 id="wName" style="margin:8px 0 2px;">Abdi Naim</h2>
+            <div style="font-size:0.9rem; color:#cbd5e1;">ID: <span id="wId">0996282162</span> &nbsp;|&nbsp; Pointer: <code id="wPointer">$ilp.campuspay.et/abdi</code></div>
+          </div>
+          <div style="width:170px;">
+            <button id="switchUserBtn" class="secondary" type="button" style="margin-top:0;">Switch / Log Out</button>
+          </div>
         </div>
-        <button id="publishReqBtn" type="button">Publish Open Payment Request</button>
+        <div style="margin-top:14px;">
+          <small style="color:#a7f3d0;">Available Balance (ETB)</small>
+          <div id="wBalance" class="balance">1,500.00 ETB</div>
+        </div>
       </div>
 
-      <div class="grid" style="margin-top:14px;">
-        <div>
-          <h3>My Payment Requests</h3>
-          <div id="requestsList"><p style="color:var(--muted);">Sign in or register above to view or publish requests.</p></div>
+      <div class="grid">
+        <div class="card">
+          <h3>Send ETB / Pay Merchant</h3>
+          <form id="sendForm">
+            <label>Recipient Phone, Till ID, or $ilp Pointer</label>
+            <input id="sendTo" type="text" placeholder="e.g., JM-SUP-01 or 0911223344" required />
+            <label>Amount (ETB)</label>
+            <input id="sendAmt" type="number" min="1" step="0.01" placeholder="e.g., 120" required />
+            <label>Note</label>
+            <input id="sendNote" type="text" placeholder="e.g., Groceries / Lunch" />
+            <button type="submit">Send Instant Open Payment</button>
+          </form>
         </div>
-        <div>
-          <h3>My Transaction History</h3>
-          <div id="txList"><p style="color:var(--muted);">Sign in or register above to view Open Payments history.</p></div>
+
+        <div class="card">
+          <h3 id="rightBoxTitle">Request Payment / Top Up</h3>
+          <form id="reqForm">
+            <label>Amount (ETB)</label>
+            <input id="reqAmt" type="number" min="1" step="0.01" placeholder="e.g., 500" required />
+            <label>Description</label>
+            <input id="reqDesc" type="text" placeholder="e.g., Teff Harvest / Telebirr Bridge Top-Up" required />
+            <button type="submit" class="secondary">Publish Request / Add Funds</button>
+          </form>
         </div>
+      </div>
+
+      <div class="card" style="margin-top:16px;">
+        <h3>Recent Wallet Activity</h3>
+        <div id="txHistory"></div>
       </div>
     </div>
   </div>
 
   <script>
     (function () {
-      var USERS_KEY = "cp_users_v2";
-      var ACTIVE_KEY = "cp_active_v2";
-      var REQS_KEY = "cp_requests_v2";
+      var STORE_KEY = "cp_telebirr_wallets_v1";
+      var SESSION_KEY = "cp_current_wallet_id_v1";
 
-      var seedUsers = {
-        "abdi57502126@gmail.com": { name: "Abdi Naim", email: "abdi57502126@gmail.com", role: "student" },
-        "selamawit@jimmasupermarket.et": { name: "Selamawit Bekele (Jimma Central Supermarket)", email: "selamawit@jimmasupermarket.et", role: "merchant" },
-        "teffcoop@oromia.et": { name: "Oromia Farmer Teff Coop", email: "teffcoop@oromia.et", role: "farmer" }
-      };
-
-      function getUsers() {
+      var defaults = {
+        "0996282162": {
+          id: "0996282162",
+          name: "Abdi Naim",
+          pin: "1234",
+          role: "student",
+          balance: 1500.00,
+          txs: [
+            { title: "+1,500.00 ETB — Telebirr Interledger Bridge Deposit", sub: "Settled · Verified Student Wallet" },
+            { title: "-85.00 ETB — Campus Student Cafe ($ilp.campuspay.et/jimma-cafe-01)", sub: "Voice-Verified QR Payment" }
+          ]
+        },
+        "JM-SUP-01": {
+          id: "JM-SUP-01",
+          name: "Selamawit Bekele (Jimma Central Supermarket)",
+          pin: "1234",
+          role: "merchant",
+          balance: 8450.00,
+          txs: [
+            { title: "+450.00 ETB — Customer QR Checkout", sub: "Settled via Open Payments" }
+          ]
+        }
+      };function getWallets() {
         try {
-          var saved = JSON.parse(localStorage.getItem(USERS_KEY) || "null");
-          if (saved && Object.keys(saved).length) return saved;
+          var data = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
+          if (data && Object.keys(data).length) return data;
         } catch (e) {}
-        localStorage.setItem(USERS_KEY, JSON.stringify(seedUsers));
-        return seedUsers;
+        localStorage.setItem(STORE_KEY, JSON.stringify(defaults));
+        return defaults;
       }
 
-      function saveUsers(u) { localStorage.setItem(USERS_KEY, JSON.stringify(u)); }
-
-      function getReqs() {
-        try {
-          var r = JSON.parse(localStorage.getItem(REQS_KEY) || "null");
-          if (r && r.length) return r;
-        } catch (e) {}
-        var initial = [
-          { from: "Jimma Central Supermarket", pointer: "$ilp.campuspay.et/supermarket-01", amount: "450.00 ETB", desc: "Household Groceries (QR + Voice Verified)", status: "Pending" },
-          { from: "Oromia Farmer Teff Coop", pointer: "$ilp.campuspay.et/oromia-teff-coop", amount: "1,200.00 ETB", desc: "25kg White Teff Direct Purchase", status: "Settled" }
-        ];
-        localStorage.setItem(REQS_KEY, JSON.stringify(initial));
-        return initial;
-      }
+      function saveWallets(w) { localStorage.setItem(STORE_KEY, JSON.stringify(w)); }
 
       function slug(s) { return (s  "user").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 16)  "user"; }
 
-      function roleInfo(role, name) {
-        var s = slug(name);
-        if (role === "merchant") return { label: "Merchant (Verified Business · KYC Tier 3)", ptr: "$ilp.campuspay.et/merchant-" + s };
-        if (role === "farmer") return { label: "Farmer / Producer Coop (KYC Tier 2)", ptr: "$ilp.campuspay.et/farmer-" + s };
-        if (role === "student") return { label: "Student (Jimma University · KYC Tier 2)", ptr: "$ilp.campuspay.et/student-" + s };
-        if (role === "committee_member") return { label: "Equb GNAP Committee Signer (2-of-3 Quorum)", ptr: "$ilp.campuspay.et/equb-" + s };
-        return { label: "Individual / Community Member (KYC Tier 1)", ptr: "$ilp.campuspay.et/community-" + s };
-      }function render() {
-        var users = getUsers();
-        var activeEmail = localStorage.getItem(ACTIVE_KEY);
-        var chips = document.getElementById("userChips");
-        chips.innerHTML = "";
-        Object.keys(users).forEach(function (em) {
-          var b = document.createElement("button");
-          b.type = "button";
-          b.className = "secondary";
-          b.style.marginTop = "6px";
-          b.textContent = users[em].name + " (" + users[em].role + ")";
-          b.onclick = function () { localStorage.setItem(ACTIVE_KEY, em); render(); };
-          chips.appendChild(b);
-        });
+      function render() {
+        var wallets = getWallets();
+        var activeId = localStorage.getItem(SESSION_KEY);
+        var user = activeId ? wallets[activeId] : null;
 
-        var user = activeEmail ? users[activeEmail] : null;
+        var authEl = document.getElementById("authScreen");
+        var walletEl = document.getElementById("walletScreen");
+
         if (!user) {
-          document.getElementById("dashIdentity").textContent = "Not signed in";
-          document.getElementById("dashMeta").textContent = "Role: — | Open Payments Pointer: —";
-          document.getElementById("merchantActionBox").style.display = "none";
+          authEl.style.display = "grid";
+          walletEl.style.display = "none";
+          var box = document.getElementById("savedProfiles");
+          box.innerHTML = "";
+          Object.keys(wallets).forEach(function (k) {
+            var w = wallets[k];
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "secondary";
+            btn.textContent = w.name + " (" + w.id + " · " + w.balance.toFixed(2) + " ETB)";
+            btn.onclick = function () {
+              localStorage.setItem(SESSION_KEY, k);
+              document.getElementById("msgBox").textContent = "Signed in as " + w.name + ". Session saved on this device.";
+              render();
+            };
+            box.appendChild(btn);
+          });
           return;
         }
 
-        var info = roleInfo(user.role, user.name);
-        document.getElementById("dashIdentity").textContent = user.name + " (" + user.email + ")";
-        document.getElementById("dashMeta").innerHTML = "<strong>Role:</strong> " + info.label + " &nbsp;|&nbsp; <strong>Pointer:</strong> <code>" + info.ptr + "</code>";
-        document.getElementById("merchantActionBox").style.display = (user.role === "merchant" || user.role === "farmer") ? "block" : "none";
+        // Hide login/register forms and keep wallet open like Telebirr
+        authEl.style.display = "none";
+        walletEl.style.display = "block";
+        document.getElementById("wName").textContent = user.name;
+        document.getElementById("wId").textContent = user.id;
+        document.getElementById("wRoleBadge").textContent = user.role.toUpperCase() + " ACCOUNT · ACTIVE SESSION";
+        document.getElementById("wPointer").textContent = "$ilp.campuspay.et/" + slug(user.name);
+        document.getElementById("wBalance").textContent = Number(user.balance).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " ETB";
 
-        var reqs = getReqs();
-        document.getElementById("requestsList").innerHTML = reqs.map(function (r) {
-          return '<div class="list-item"><strong>' + r.amount + '</strong> — ' + r.from + '<br><code>' + r.pointer + '</code><br><small>' + r.desc + ' · <em>' + r.status + '</em></small></div>';
+        document.getElementById("txHistory").innerHTML = (user.txs || []).map(function (t) {
+          return '<div class="list-item"><strong>' + t.title + '</strong><br><small style="color:#94a3b8;">' + t.sub + '</small></div>';
         }).join("");
-
-        document.getElementById("txList").innerHTML =
-          '<div class="list-item"><strong>-85.00 ETB</strong> → Campus Student Cafe<br><code>$ilp.campuspay.et/jimma-cafe-01</code><br><small>Voice-Verified Interledger Settlement</small></div>' +
-          '<div class="list-item"><strong>+2,500.00 ETB</strong> ← Community Equb Payout<br><code>' + info.ptr + '</code><br><small>2-of-3 GNAP Committee Approved</small></div>';
       }
 
       document.getElementById("regForm").addEventListener("submit", function (e) {
         e.preventDefault();
         var name = document.getElementById("regName").value.trim();
-        var email = document.getElementById("regEmail").value.trim().toLowerCase();
+        var id = document.getElementById("regId").value.trim();
+        var pin = document.getElementById("regPin").value.trim();
         var role = document.getElementById("regRole").value;
-        var users = getUsers();
-        users[email] = { name: name, email: email, role: role };
-        saveUsers(users);
-        localStorage.setItem(ACTIVE_KEY, email);
-        document.getElementById("statusBanner").textContent = "Registered & signed in as " + name + " (" + role + ").";
+        var wallets = getWallets();
+        wallets[id] = {
+          id: id,
+          name: name,
+          pin: pin,
+          role: role,
+          balance: 1000.00,
+          txs: [{ title: "+1,000.00 ETB — Welcome Open Payments Wallet Credit", sub: "Account Activated · Persistent Session" }]
+        };
+        saveWallets(wallets);
+        localStorage.setItem(SESSION_KEY, id);
+        document.getElementById("msgBox").textContent = "Wallet created for " + name + ". You will stay signed in automatically.";
         render();
       });
 
       document.getElementById("loginForm").addEventListener("submit", function (e) {
         e.preventDefault();
-        var email = document.getElementById("loginEmail").value.trim().toLowerCase();
-        var users = getUsers();
-        if (!users[email]) {
-          users[email] = { name: email.split("@")[0], email: email, role: "individual" };
-          saveUsers(users);
+        var id = document.getElementById("loginId").value.trim();
+        var pin = document.getElementById("loginPin").value.trim();
+        var wallets = getWallets();
+        if (!wallets[id]) {wallets[id] = { id: id, name: id, pin: pin, role: "individual", balance: 1000.00, txs: [{ title: "+1,000.00 ETB — Initialized Wallet", sub: "Active Session" }] };
+          saveWallets(wallets);
         }
-        localStorage.setItem(ACTIVE_KEY, email);
-        document.getElementById("statusBanner").textContent = "Signed in as " + users[email].name + ".";
+        localStorage.setItem(SESSION_KEY, id);
+        document.getElementById("msgBox").textContent = "Signed in as " + wallets[id].name + ".";
         render();
       });
 
-      document.getElementById("logoutBtn").addEventListener("click", function () {
-        localStorage.removeItem(ACTIVE_KEY);
-        document.getElementById("statusBanner").textContent = "Signed out.";
+      document.getElementById("switchUserBtn").addEventListener("click", function () {
+        localStorage.removeItem(SESSION_KEY);
+        document.getElementById("msgBox").textContent = "Signed out. Select or register any user below.";
         render();
       });
 
-      document.getElementById("publishReqBtn").addEventListener("click", function () {
-        var users = getUsers();
-        var user = users[localStorage.getItem(ACTIVE_KEY)];var amt = document.getElementById("reqAmount").value.trim();
+      document.getElementById("sendForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var wallets = getWallets();
+        var activeId = localStorage.getItem(SESSION_KEY);
+        var user = wallets[activeId];
+        var to = document.getElementById("sendTo").value.trim();
+        var amt = parseFloat(document.getElementById("sendAmt").value);
+        var note = document.getElementById("sendNote").value.trim() || "Open Payment Transfer";
+        if (!user  isNaN(amt)  amt <= 0) return;
+        if (amt > user.balance) {
+          document.getElementById("msgBox").textContent = "Insufficient ETB balance.";
+          return;
+        }
+        user.balance -= amt;
+        user.txs.unshift({ title: "-" + amt.toFixed(2) + " ETB → " + to, sub: note + " · Settled via Interledger" });
+        if (wallets[to]) {
+          wallets[to].balance += amt;
+          wallets[to].txs.unshift({ title: "+" + amt.toFixed(2) + " ETB ← From " + user.name, sub: note + " · Settled" });
+        }
+        saveWallets(wallets);
+        document.getElementById("sendTo").value = "";
+        document.getElementById("sendAmt").value = "";
+        document.getElementById("sendNote").value = "";
+        document.getElementById("msgBox").textContent = "Sent " + amt.toFixed(2) + " ETB to " + to + ".";
+        render();
+      });
+
+      document.getElementById("reqForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var wallets = getWallets();
+        var activeId = localStorage.getItem(SESSION_KEY);
+        var user = wallets[activeId];
+        var amt = parseFloat(document.getElementById("reqAmt").value);
         var desc = document.getElementById("reqDesc").value.trim();
-        if (!user  !amt  !desc) return;
-        var info = roleInfo(user.role, user.name);
-        var reqs = getReqs();
-        reqs.unshift({ from: user.name, pointer: info.ptr, amount: parseFloat(amt).toFixed(2) + " ETB", desc: desc, status: "Pending QR/Voice" });
-        localStorage.setItem(REQS_KEY, JSON.stringify(reqs));
-        document.getElementById("reqAmount").value = "";
+        if (!user  isNaN(amt)  amt <= 0) return;
+        user.balance += amt;
+        user.txs.unshift({ title: "+" + amt.toFixed(2) + " ETB — " + desc, sub: "Credited via Telebirr / Open Payments Bridge" });
+        saveWallets(wallets);
+        document.getElementById("reqAmt").value = "";
         document.getElementById("reqDesc").value = "";
-        document.getElementById("statusBanner").textContent = "Published " + amt + " ETB payment request.";
+        document.getElementById("msgBox").textContent = "Added " + amt.toFixed(2) + " ETB to your wallet.";
         render();
       });
 
