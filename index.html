@@ -593,7 +593,7 @@
     }function processVoiceCommand(spoken) {
       var text = String(spoken).toLowerCase();
       var numMatch = text.match(/\d+/);
-      if (text.indexOf("farmer") !== -1  text.indexOf("teff") !== -1  text.indexOf("qonnaan") !== -1) {
+;       if (text.indexOf("farmer") !== -1  text.indexOf("teff") !== -1  text.indexOf("qonnaan") !== -1) {
         document.getElementById("presetScenario").value = "farmer";
       } else if (text.indexOf("cafe") !== -1 || text.indexOf("lunch") !== -1) {
         document.getElementById("presetScenario").value = "cafe";
