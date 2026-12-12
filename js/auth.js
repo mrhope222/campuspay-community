@@ -1,12 +1,23 @@
 (function () {
-  function msg(text, isErr) {
-    var el = document.getElementById("authMessage") || document.querySelector("[data-auth-message]");
+  var USERS_KEY = "cp_registered_users_v1";
+  var ACTIVE_KEY = "cp_active_user_email_v1";
+
+  function loadUsers() {
+    try { return JSON.parse(localStorage.getItem(USERS_KEY) || "{}"); } catch (e) { return {}; }
+  }
+
+  function saveUsers(map) {
+    localStorage.setItem(USERS_KEY, JSON.stringify(map));
+  }
+
+  function showMessage(text, isErr) {
+    var el = document.getElementById("authMessage");
     if (!el) {
       var form = document.querySelector("form");
       if (form) {
         el = document.createElement("p");
         el.id = "authMessage";
-        el.style.marginTop = "10px";
+        el.style.margin = "10px 0";
         el.style.fontWeight = "600";
         form.parentNode.insertBefore(el, form);
       }
@@ -17,71 +28,120 @@
     }
   }
 
-  function renderDemoDashboard(name, email, role) {
-    var cleanName = (name || (email ? email.split("@")[0] : "Abdi Naim")).trim();
-    var r = (role || "student").toLowerCase();
-    var pointer = r === "merchant"
-      ? "$ilp.campuspay.et/supermarket-01"
+  function slugify(str) {
+    return (str  "user").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 18)  "user";
+  }
+
+  function buildProfile(name, email, role) {
+    var cleanEmail = (email || "").trim().toLowerCase();
+    var cleanName = (name  cleanEmail.split("@")[0]  "Community User").trim();
+    var r = (role || "individual").toLowerCase();
+    var slug = slugify(cleanName);
+
+    var roleLabel = r === "merchant" ? "Merchant (Verified Business)"
+      : r === "farmer" ? "Farmer / Cooperative Producer"
+      : r === "student" ? "Student (Jimma University)"
+      : r === "committee_member" ? "Equb GNAP Committee Signer (2-of-3)"
+      : "Individual / Community User";
+
+    var pointer = r === "merchant" ? "$ilp.campuspay.et/merchant-" + slug
+      : r === "farmer" ? "$ilp.campuspay.et/farmer-" + slug
+      : r === "student" ? "$ilp.campuspay.et/student-" + slug
+      : r === "committee_member" ? "$ilp.campuspay.et/equb-committee-" + slug
+      : "$ilp.campuspay.et/community-" + slug;
+
+    var requestsHtml = r === "merchant"
+      ? "• <strong>450.00 ETB</strong> requested from Student Buyer · <em>Pending QR / Voice Approval</em><br>• <strong>1,850.00 ETB</strong> requested from Campus Cafeteria · <em>Accepted via Open Payments</em>"
       : r === "farmer"
-        ? "$ilp.campuspay.et/oromia-teff-coop"
-        : r === "committee_member"
-          ? "$ilp.campuspay.et/equb-committee-01"
-          : "$ilp.campuspay.et/student-" + cleanName.toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 10);
+        ? "• <strong>3,400.00 ETB</strong> — 50kg Teff Supply to Jimma Central Supermarket (<code>$ilp.campuspay.et/supermarket-01</code>) · <em>Pending Settlement</em><br>• <strong>1,200.00 ETB</strong> — Fresh Produce Batch · <em>Settled</em>"
+        : "• <strong>250.00 ETB</strong> — Payment request from Jimma Central Supermarket (<code>$ilp.campuspay.et/supermarket-01</code>) · <em>Ready to Approve</em><br>• <strong>85.00 ETB</strong> — Campus Student Cafe (<code>$ilp.campuspay.et/jimma-cafe-01</code>) · <em>Settled</em>";
 
-    var title = r === "merchant"
-      ? cleanName + " — Jimma Central Supermarket (Till: JM-SUP-01)"
-      : r === "farmer"
-        ? cleanName + " — Oromia Farmer Teff Coop (Till: JM-FRM-04)"
-        : r === "committee_member"
-          ? cleanName + " — Equb GNAP Committee Signer (2-of-3 Quorum)"
-          : cleanName + " (" + (email || "abdi57502126@gmail.com") + ")";
+    var txHtml = r === "merchant" || r === "farmer"
+      ? "• <strong>+1,850.00 ETB</strong> ← Incoming Open Payment (Interledger ILP) · <em>Settled</em><br>• <strong>+620.00 ETB</strong> ← Voice-Verified QR Checkout · <em>Settled</em>"
+      : "• <strong>-85.00 ETB</strong> → Campus Student Cafe (<code>$ilp.campuspay.et/jimma-cafe-01</code>) · <em>Settled</em><br>• <strong>+1,500.00 ETB</strong> ← Community Equb Round Payout (2-of-3 GNAP Approved) · <em>Settled</em>";
 
-    localStorage.setItem("cp_demo_user", JSON.stringify({ name: cleanName, email: email, role: r }));
+    return {
+      name: cleanName,
+      email: cleanEmail,
+      role: r,
+      roleLabel: roleLabel,
+      pointer: pointer,
+      requestsHtml: requestsHtml,
+      txHtml: txHtml
+    };
+  }
 
-    // Update dashboard text whether matched by ID or heading text
-    var allEls = document.querySelectorAll("p, div, span, strong, h3, h4");
-    allEls.forEach(function (el) {
-      if (el.children.length === 0) {
-        var t = el.textContent.trim();
-        if (t === "Not signed in") el.textContent = title;
-        if (t.indexOf("Role:") === 0) el.textContent = "Role: " + r.toUpperCase() + " (KYC Tier 2 Verified) | Pointer: " + pointer;
-        if (t === "Sign in to view your records.") {
-          var prevHeading = el.previousElementSibling ? el.previousElementSibling.textContent.toLowerCase() : "";
-          if (prevHeading.indexOf("request") !== -1) {
-            el.innerHTML = "• <strong>450.00 ETB</strong> — Jimma Central Supermarket (<code>$ilp.campuspay.et/supermarket-01</code>) · <em>Pending / Voice-Verified</em><br>• <strong>1,200.00 ETB</strong> — Oromia Farmer Teff Coop · <em>Settled via Interledger</em>";
-          } else {
-            el.innerHTML = "• <strong>-85.00 ETB</strong> → Campus Student Cafe (<code>$ilp.campuspay.et/jimma-cafe-01</code>) · <em>Settled</em><br>• <strong>+2,500.00 ETB</strong> ← Equb Round #4 Payout (2-of-3 GNAP Approved) · <em>Settled</em>";
-          }
+  function renderDashboard(user) {
+    if (!user) return;
+    var users = loadUsers();
+    var count = Object.keys(users).length;
+
+    // Update name line
+    var dashName = document.getElementById("dashboardName");
+    if (dashName) {
+      dashName.textContent = user.name + " (" + user.email + ")";
+    } else {
+      document.querySelectorAll("p, div, strong").forEach(function (el) {
+        if (el.children.length === 0 && el.textContent.trim() === "Not signed in") {
+          el.textContent = user.name + " (" + user.email + ")";
         }
+      });
+    }// Update Role & Pointer line regardless of span structure
+    document.querySelectorAll("p, div").forEach(function (el) {
+      if (el.textContent.indexOf("Role:") !== -1 && el.textContent.indexOf("Pointer:") !== -1 && el.textContent.length < 180) {
+        el.innerHTML = "<strong>Role:</strong> " + user.roleLabel + " &nbsp;|&nbsp; <strong>Pointer:</strong> <code>" + user.pointer + "</code>";
       }
     });
 
-    msg("Signed in as " + cleanName + " (" + r + "). Dashboard updated.");
+    // Update Payment Requests and Transaction History blocks
+    var recordPrompts = [];
+    document.querySelectorAll("p, div").forEach(function (el) {
+      if (el.children.length === 0 && el.textContent.trim() === "Sign in to view your records.") {
+        recordPrompts.push(el);
+      }
+    });
+    if (recordPrompts[0]) recordPrompts[0].innerHTML = user.requestsHtml;
+    if (recordPrompts[1]) recordPrompts[1].innerHTML = user.txHtml;
+
+    // Also update already-populated blocks when switching between multiple users
+    var reqBox = document.getElementById("cpRequestsList");
+    var txBox = document.getElementById("cpTxList");
+    if (!reqBox && recordPrompts[0]) { recordPrompts[0].id = "cpRequestsList"; reqBox = recordPrompts[0]; }
+    if (!txBox && recordPrompts[1]) { recordPrompts[1].id = "cpTxList"; txBox = recordPrompts[1]; }
+    if (reqBox) reqBox.innerHTML = user.requestsHtml;
+    if (txBox) txBox.innerHTML = user.txHtml;
+
+    showMessage("Active user: " + user.name + " (" + user.roleLabel + ") · Total registered on device: " + count);
   }
 
   document.addEventListener("DOMContentLoaded", function () {
-    // Add Committee Member option to role select for live pitch demo if missing
-    var selects = document.querySelectorAll("select");
-    selects.forEach(function (sel) {
-      var hasCommittee = Array.from(sel.options).some(function (o) { return o.value === "committee_member"; });
-      if (!hasCommittee) {
-        var opt = document.createElement("option");
-        opt.value = "committee_member";
-        opt.textContent = "Committee Member (Demo / Admin Assigned)";
-        sel.appendChild(opt);
+    // Ensure Individual / Community User and Committee Member roles are available in the dropdown
+    document.querySelectorAll("select").forEach(function (sel) {
+      var values = Array.from(sel.options).map(function (o) { return o.value; });
+      if (values.indexOf("individual") === -1) {
+        var indOpt = document.createElement("option");
+        indOpt.value = "individual";
+        indOpt.textContent = "Individual / Community User (Public)";
+        sel.insertBefore(indOpt, sel.firstChild);
+        sel.value = "individual";
+      }
+      if (values.indexOf("committee_member") === -1) {
+        var comOpt = document.createElement("option");
+        comOpt.value = "committee_member";
+        comOpt.textContent = "Committee Member (Equb 2-of-3 Governance)";
+        sel.appendChild(comOpt);
       }
     });
 
-    var saved = localStorage.getItem("cp_demo_user");
-    if (saved) {
-      try {
-        var u = JSON.parse(saved);
-        renderDemoDashboard(u.name, u.email, u.role);
-      } catch (e) {}
+    // Restore currently active user if signed in
+    var activeEmail = localStorage.getItem(ACTIVE_KEY);
+    var users = loadUsers();
+    if (activeEmail && users[activeEmail]) {
+      renderDashboard(users[activeEmail]);
     }
 
-    // Intercept ALL forms on account.html so page never reloads to "?"
-    var forms = document.querySelectorAll("form");forms.forEach(function (form, idx) {
+    // Handle Register & Log in forms for multiple individuals
+    document.querySelectorAll("form").forEach(function (form, idx) {
       form.addEventListener("submit", async function (e) {
         e.preventDefault();
         var textInputs = form.querySelectorAll('input[type="text"], input:not([type])');
@@ -89,48 +149,54 @@
         var passInput = form.querySelector('input[type="password"]');
         var roleSelect = form.querySelector("select");
 
-        var name = textInputs.length ? textInputs[0].value.trim() : "";
-        var email = emailInput ? emailInput.value.trim() : "abdi57502126@gmail.com";
+        var email = (emailInput ? emailInput.value : "").trim().toLowerCase();
         var password = passInput ? passInput.value : "";
-        var role = roleSelect ? roleSelect.value : "student";
+        var allUsers = loadUsers();
 
-        // Try live Supabase first if configured
-        if (window.campuspaySupabase) {
-          try {
-            if (idx === 0 && roleSelect) {
-              var res = await window.campuspaySupabase.auth.signUp({
-                email: email,
+        if (idx === 0 && roleSelect) {
+          // Register new individual / student / merchant / farmer
+          var name = textInputs.length ? textInputs[0].value.trim() : "";
+          var role = roleSelect.value || "individual";
+          var profile = buildProfile(name, email, role);
+          allUsers[profile.email] = profile;
+          saveUsers(allUsers);
+          localStorage.setItem(ACTIVE_KEY, profile.email);
+
+          if (window.campuspaySupabase) {
+            try {
+              await window.campuspaySupabase.auth.signUp({email: profile.email,
                 password: password,
-                options: { data: { display_name: name, requested_role: role } }
+                options: { data: { display_name: profile.name, requested_role: role === "individual" ? "student" : role } }
               });
-              if (!res.error && res.data && res.data.user) {
-                renderDemoDashboard(name, email, role);
-                msg("Account registered in Supabase & dashboard active (" + role + ").");
-                return;
-              }
-            } else {
-              var loginRes = await window.campuspaySupabase.auth.signInWithPassword({ email: email, password: password });
-              if (!loginRes.error && loginRes.data && loginRes.data.user) {
-                renderDemoDashboard(name, email, role);
-                msg("Signed in via Supabase.");
-                return;
-              }
-            }
-          } catch (err) {}
-        }
+            } catch (err) {}
+          }
+          renderDashboard(profile);
+        } else {
+          // Log in as an existing registered user or create session on the fly
+          var existing = allUsers[email] || buildProfile(email.split("@")[0], email, "individual");
+          allUsers[existing.email] = existing;
+          saveUsers(allUsers);
+          localStorage.setItem(ACTIVE_KEY, existing.email);
 
-        // Instant fallback so demo works even if Supabase or internet is offline
-        renderDemoDashboard(name, email, role);
+          if (window.campuspaySupabase) {
+            try {
+              await window.campuspaySupabase.auth.signInWithPassword({ email: email, password: password });
+            } catch (err) {}
+          }
+          renderDashboard(existing);
+        }
       });
     });
 
-    // Wire Log out button if present
-    var buttons = document.querySelectorAll("button");
-    buttons.forEach(function (btn) {
+    // Handle Log out cleanly
+    document.querySelectorAll("button").forEach(function (btn) {
       if (btn.textContent.toLowerCase().indexOf("log out") !== -1) {
         btn.addEventListener("click", function (e) {
           e.preventDefault();
-          localStorage.removeItem("cp_demo_user");
+          localStorage.removeItem(ACTIVE_KEY);
+          if (window.campuspaySupabase) {
+            try { window.campuspaySupabase.auth.signOut(); } catch (err) {}
+          }
           location.href = location.pathname + "?v=" + Date.now();
         });
       }
