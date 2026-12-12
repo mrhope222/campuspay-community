@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CampusPay &amp; Community | Interledger Open Payments</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2310b981'/><text x='8' y='23' font-size='18' font-family='sans-serif' font-weight='bold' fill='%23052e16'>C</text></svg>" />
   <style>
     :root {
       --bg: #0b1220; --surface: #121c2e; --surface-2: #18253d; --border: #263759;
@@ -24,7 +25,7 @@
     button.active { background: var(--emerald); color: #052e16; border-color: var(--emerald); }
     button.warn { background: var(--amber-dim); border-color: var(--amber); color: #fde68a; }
     button.danger { background: var(--red-dim); border-color: var(--red); color: #fecaca; }
-    .container { max-width: 1100px; margin: 0 auto; padding: 1.25rem; display: grid; gap: 1.25rem; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 1.25rem; display: grid; gap: 1.25rem; }
     .hero { background: linear-gradient(135deg, #121c2e 0%, #0f293a 100%); border: 1px solid var(--border); border-radius: 14px; padding: 1.5rem; }
     .hero h1 { font-size: 1.65rem; margin-bottom: 0.4rem; }
     .hero p { color: var(--muted); max-width: 74ch; }
@@ -38,16 +39,33 @@
     .how-step p { font-size: 0.85rem; color: var(--muted); }
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 1.25rem; }
     .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 1.25rem; display: flex; flex-direction: column; gap: 0.85rem; }
-    .card h2 { font-size: 1.12rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; }
-    .sub { color: var(--muted); font-size: 0.9rem; }
+    .card h2 { font-size: 1.12rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; }.sub { color: var(--muted); font-size: 0.9rem; }
     .field { display: flex; flex-direction: column; gap: 0.3rem; }
     .field label { font-size: 0.82rem; color: var(--muted); }
     .row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
-    .box { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 0.85rem; font-size: 0.88rem; }.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.45rem; }
+    .box { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 0.85rem; font-size: 0.88rem; }
+    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.45rem; }
     .step { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 0.55rem; font-size: 0.78rem; text-align: center; }
     .step.done { border-color: var(--emerald); background: var(--emerald-dim); }
-    .qr-box { display: flex; align-items: center; gap: 0.85rem; background: var(--bg); border: 1px dashed var(--border); border-radius: 10px; padding: 0.75rem; }
-    .qr-svg { width: 64px; height: 64px; background: #fff; padding: 4px; border-radius: 6px; flex-shrink: 0; }
+    /* Wide QR Scan Panel */
+    .qr-panel {
+      display: grid; grid-template-columns: 176px 1fr; gap: 1.15rem; align-items: center;
+      background: linear-gradient(135deg, #0b1220 0%, #102438 100%);
+      border: 2px dashed var(--emerald); border-radius: 12px; padding: 1rem;
+    }
+    .qr-frame {
+      width: 176px; height: 176px; background: #ffffff; padding: 10px;
+      border-radius: 12px; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.4); position: relative; overflow: hidden;
+    }
+    .qr-frame svg { width: 100%; height: 100%; }
+    .scan-line {
+      position: absolute; left: 0; right: 0; height: 3px; background: #10b981;
+      box-shadow: 0 0 8px #10b981; top: 10%; animation: scanAnim 2.2s infinite alternate ease-in-out;
+    }
+    @keyframes scanAnim { from { top: 10%; } to { top: 88%; } }
+    .qr-details { display: flex; flex-direction: column; gap: 0.55rem; }
+    .qr-details b { font-size: 1.02rem; color: var(--emerald); }
     table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
     th, td { text-align: left; padding: 0.6rem; border-bottom: 1px solid var(--border); }
     th { color: var(--muted); font-weight: 600; }
@@ -59,7 +77,10 @@
     .role b { color: var(--blue); display: block; margin-bottom: 0.2rem; }
     .tx-list { display: grid; gap: 0.45rem; max-height: 170px; overflow-y: auto; }
     .tx-item { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 0.55rem 0.75rem; font-size: 0.82rem; display: flex; justify-content: space-between; gap: 0.5rem; }
-    @media (max-width: 640px) { .steps { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 640px) {
+      .steps { grid-template-columns: repeat(2, 1fr); }
+      .qr-panel { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+    }
   </style>
 </head>
 <body>
@@ -81,8 +102,7 @@
   <main class="container">
     <section class="hero">
       <h1 data-i18n="heroTitle">Interoperable Campus, Farmer &amp; Equb Payments</h1>
-      <p data-i18n="heroSub">Pay across Telebirr, CBE Birr, CoopBank, and CampusPay wallets using Open Payments ($ilp pointers) &amp; GNAP—solving cash-change shortages, phishing fraud, and 2G dropouts in Jimma.</p>
-      <div class="stats">
+      <p data-i18n="heroSub">Pay across Telebirr, CBE Birr, CoopBank, and CampusPay wallets using Open Payments ($ilp pointers) &amp; GNAP—solving cash-change shortages, phishing fraud, and 2G dropouts in Jimma.</p><div class="stats">
         <div class="stat"><strong>&lt; 60 KB</strong><span data-i18n="stat1">Ultra-light single-file payload</span></div>
         <div class="stat"><strong>3 Languages</strong><span data-i18n="stat2">Oromo, Amharic &amp; English voice UX</span></div>
         <div class="stat"><strong>2-of-3 GNAP</strong><span data-i18n="stat3">Equb quorum + 15m Clinic Fast-Track</span></div>
@@ -98,7 +118,8 @@
       <div class="how-grid">
         <div class="how-step">
           <b data-i18n="h1Title">Step 1: Pick Your Wallet</b>
-          <p data-i18n="h1Desc">Use your existing Telebirr, CBE Birr, CoopBank, or CampusPay account—no need to force merchants onto the same app.</p></div>
+          <p data-i18n="h1Desc">Use your existing Telebirr, CBE Birr, CoopBank, or CampusPay account—no need to force merchants onto the same app.</p>
+        </div>
         <div class="how-step">
           <b data-i18n="h2Title">Step 2: Scan QR or Speak</b>
           <p data-i18n="h2Desc">Scan the merchant/farmer static QR ($ilp pointer) or tap Voice Input in Afaan Oromo, Amharic, or English.</p>
@@ -114,77 +135,83 @@
       </div>
     </section>
 
-    <section class="grid-2">
-      <article class="card">
-        <h2>
-          <span data-i18n="opTitle">1. Live Payment &amp; Open Payments Flow</span>
-          <span class="badge" data-i18n="opBadge">Standard Flow (No ILP STREAM misuse)</span>
-        </h2>
-        <p class="sub" data-i18n="opSub">One-off cafe, farmer produce, and Equb transfers use Incoming Payment, Quote, GNAP Grant, and Outgoing Payment.</p>
+    <!-- WIDE STATIC QR SCANNER & LIVE CHECKOUT -->
+    <section class="card">
+      <h2>
+        <span data-i18n="opTitle">1. Wide Static-QR Scanner &amp; Live Open Payments Checkout</span>
+        <span class="badge" data-i18n="opBadge">Standard Flow (No ILP STREAM misuse)</span>
+      </h2>
+      <p class="sub" data-i18n="opSub">Scan a merchant, farmer cooperative, or clinic static QR sticker below, or switch presets to test standard Open Payments (Incoming Payment, Quote, GNAP Grant, Outgoing Payment).</p>
 
-        <div class="grid-2" style="gap:0.6rem;">
-          <div class="field">
-            <label data-i18n="lblSender">Your Source Wallet (Payer)</label>
-            <select id="senderWallet">
-              <option value="Telebirr">Telebirr ($ilp.telebirr.et/abdi)</option>
-              <option value="CBE Birr">CBE Birr ($ilp.cbe.et/abdi)</option>
-              <option value="CoopBank">CoopBank ($ilp.coopbank.et/abdi)</option>
-              <option value="CampusPay">CampusPay ($ilp.campuspay.et/abdi)</option>
-            </select>
-          </div>
-          <div class="field">
-            <label data-i18n="lblPreset">Quick Receiver (QR / Preset)</label>
-            <select id="presetScenario" onchange="applyPreset()">
-              <option value="cafe">Jimma Cafe Lunch - 85 ETB</option>
-              <option value="farmer">Farmer Teff &amp; Maize Coop - 650 ETB</option>
-              <option value="clinic">Jimma Clinic Emergency - 1,800 ETB</option>
-              <option value="spoof">Fake Lookalike Scammer - 4,500 ETB</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="grid-2" style="gap:0.6rem;">
-          <div class="field">
-            <label data-i18n="lblPointer">Receiver Payment Pointer ($ilp)</label>
-            <input id="pointerInput" value="$ilp.campuspay.et/cafe-01" oninput="evaluateShield()" />
-          </div>
-          <div class="field">
-            <label data-i18n="lblAmount">Amount (ETB)</label>
-            <input id="amountInput" type="number" value="85" oninput="evaluateShield()" />
-          </div>
-        </div>
-
-        <div class="qr-box">
-          <svg class="qr-svg" viewBox="0 0 36 36" aria-label="Static QR">
+      <!-- Wide QR Panel -->
+      <div class="qr-panel">
+        <div class="qr-frame">
+          <div class="scan-line"></div>
+          <svg viewBox="0 0 36 36" aria-label="Wide Merchant Static QR">
             <rect width="36" height="36" fill="#fff"/>
-            <path fill="#0b1220" d="M2 2h10v10H2zm2 2v6h6V4zm2 2h2v2H6zm18-4h10v10H24zm2 2v6h6V4zm2 2h2v2h-2zM2 24h10v10H2zm2 2v6h6v-6zm2 2h2v2H6zm10-24h4v4h-4zm0 8h4v4h-4zm-4 4h4v4h-4zm8 0h4v4h-4zm4 4h4v4h-4zm-8 4h4v4h-4zm8 4h6v6h-6z"/>
+            <path fill="#0b1220" d="M2 2h10v10H2zm2 2v6h6V4zm2 2h2v2H6zm18-4h10v10H24zm2 2v6h6V4zm2 2h2v2h-2zM2 24h10v10H2zm2 2v6h6v-6zm2 2h2v2H6zm10-24h4v4h-4zm0 8h4v4h-4zm-4 4h4v4h-4zm8 0h4v4h-4zm4 4h4v4h-4zm-8 4h4v4h-4zm8 4h6v6h-6zM14 26h4v8h-4zm10-14h4v4h-4z"/>
           </svg>
-          <div>
-            <b id="qrLabel">Static Merchant QR: $ilp.campuspay.et/cafe-01</b>
-            <div class="sub" data-i18n="qrHint">Works on printed stall stickers &amp; feature-phone USSD fallback.</div>
+        </div>
+        <div class="qr-details">
+          <b id="qrLabel">Active Static QR: $ilp.campuspay.et/cafe-01 (85 ETB)</b>
+          <div class="sub" data-i18n="qrHint">Printed stall sticker &amp; offline USSD fallback (*804*01#) — works across Telebirr, CBE Birr, CoopBank &amp; CampusPay.</div>
+          <div class="row">
+            <button class="active" onclick="simulateQrScan()" data-i18n="btnScanQr">Scan Next Merchant / Farmer QR</button>
+            <button onclick="voiceFill()" data-i18n="btnMic">Voice Amount</button>
           </div>
         </div>
+      </div>
 
-        <div class="steps" id="flowSteps">
-          <div class="step" id="st1" data-i18n="st1">1. Incoming Payment</div>
-          <div class="step" id="st2" data-i18n="st2">2. Quote (ETB)</div>
-          <div class="step" id="st3" data-i18n="st3">3. GNAP Grant</div>
-          <div class="step" id="st4" data-i18n="st4">4. Outgoing Payment</div>
-        </div><div class="row">
-          <button class="active" onclick="runCheckout()" data-i18n="btnPay">Pay Now (Simulate Open Payment)</button>
-          <button onclick="voiceFill()" data-i18n="btnMic">Voice Amount</button>
-          <button onclick="resetFlow()" data-i18n="btnReset">Reset</button>
+      <div class="grid-2" style="gap:0.75rem;">
+        <div class="field">
+          <label data-i18n="lblSender">Your Source Wallet (Payer)</label>
+          <select id="senderWallet">
+            <option value="Telebirr">Telebirr ($ilp.telebirr.et/abdi)</option>
+            <option value="CBE Birr">CBE Birr ($ilp.cbe.et/abdi)</option><option value="CoopBank">CoopBank ($ilp.coopbank.et/abdi)</option>
+            <option value="CampusPay">CampusPay ($ilp.campuspay.et/abdi)</option>
+          </select>
         </div>
+        <div class="field">
+          <label data-i18n="lblPreset">Select QR Destination Preset</label>
+          <select id="presetScenario" onchange="applyPreset()">
+            <option value="cafe">Jimma Cafe Lunch - 85 ETB</option>
+            <option value="farmer">Farmer Teff &amp; Maize Coop - 650 ETB</option>
+            <option value="clinic">Jimma Clinic Emergency - 1,800 ETB</option>
+            <option value="spoof">Fake Lookalike Scammer - 4,500 ETB</option>
+          </select>
+        </div>
+        <div class="field">
+          <label data-i18n="lblPointer">Receiver Payment Pointer ($ilp)</label>
+          <input id="pointerInput" value="$ilp.campuspay.et/cafe-01" oninput="evaluateShield()" />
+        </div>
+        <div class="field">
+          <label data-i18n="lblAmount">Amount (ETB)</label>
+          <input id="amountInput" type="number" value="85" oninput="evaluateShield()" />
+        </div>
+      </div>
 
-        <div class="box" id="txOutput" data-i18n="txReady">Ready. Choose your wallet, verify Safe-Pay Shield, and click Pay Now.</div>
-      </article>
+      <div class="steps" id="flowSteps">
+        <div class="step" id="st1" data-i18n="st1">1. Incoming Payment</div>
+        <div class="step" id="st2" data-i18n="st2">2. Quote (ETB)</div>
+        <div class="step" id="st3" data-i18n="st3">3. GNAP Grant</div>
+        <div class="step" id="st4" data-i18n="st4">4. Outgoing Payment</div>
+      </div>
 
+      <div class="row">
+        <button class="active" onclick="runCheckout()" data-i18n="btnPay">Pay Now (Simulate Open Payment)</button>
+        <button onclick="resetFlow()" data-i18n="btnReset">Reset</button>
+      </div>
+
+      <div class="box" id="txOutput" data-i18n="txReady">Ready. Choose your wallet, verify Safe-Pay Shield, and click Pay Now.</div>
+    </section>
+
+    <section class="grid-2">
       <article class="card">
         <h2>
           <span data-i18n="shieldTitle">2. Safe-Pay Shield &amp; Live Ledger</span>
           <span class="badge" data-i18n="shieldBadge">Anti-Phishing Engine</span>
         </h2>
-        <p class="sub" data-i18n="shieldSub">Deterministic scoring before GNAP authorization—speaking warnings in Oromo, Amharic, or English.</p>
+        <p class="sub" data-i18n="shieldSub">Deterministic scoring before GNAP authorization - speaking warnings in Oromo, Amharic, or English.</p>
         <div class="box" id="shieldRules">
           <b data-i18n="rulesHeader">Detection Rules (0-100 Score):</b><br/>
           <span data-i18n="rule1">+45 pts: Lookalike pointer spoofing (Levenshtein edit distance &lt;= 2)</span><br/>
@@ -203,17 +230,14 @@
           <div class="tx-item"><span>#CP-1042 - Telebirr to $ilp.campuspay.et/cafe-01</span><b>85 ETB</b></div>
         </div>
       </article>
-    </section>
 
-    <section class="grid-2">
       <article class="card">
         <h2>
           <span data-i18n="equbTitle">3. Equb Governance &amp; Emergency Fast-Track</span>
           <span class="badge">2-of-3 GNAP</span>
         </h2>
         <p class="sub" data-i18n="equbSub">Routine Equb payouts require 2-of-3 committee GNAP approvals. Medical emergencies unlock an immediate fast-track.</p>
-        <div class="row">
-          <button id="modeRoutine" class="active" onclick="setEqubMode('routine')" data-i18n="btnRoutine">Routine Payout (12,000 ETB)</button>
+        <div class="row"><button id="modeRoutine" class="active" onclick="setEqubMode('routine')" data-i18n="btnRoutine">Routine Payout (12,000 ETB)</button>
           <button id="modeEmergency" class="warn" onclick="setEqubMode('emergency')" data-i18n="btnEmergency">Medical Emergency (&lt;= 3,000 ETB)</button>
         </div>
         <div class="box" id="equbBox">
@@ -223,10 +247,8 @@
           <button onclick="addApproval()" data-i18n="btnSign">Add Officer GNAP Signature</button>
           <button onclick="triggerEscalation()" data-i18n="btnEscalate">15-Min Auto-Escalation</button>
         </div>
-      </article>
 
-      <article class="card">
-        <h2><span data-i18n="compTitle">4. CampusPay vs. Telebirr &amp; CBE Birr</span></h2>
+        <h2 style="margin-top:0.5rem;"><span data-i18n="compTitle">4. CampusPay vs. Telebirr &amp; CBE Birr</span></h2>
         <table>
           <thead>
             <tr>
@@ -237,23 +259,24 @@
           </thead>
           <tbody>
             <tr>
-              <td data-i18n="c1a">Cross-Wallet Payments</td>
-              <td data-i18n="c1b">Same-app closed loop</td>
-              <td data-i18n="c1c">Open Payments ($ilp interoperability)</td></tr>
+              <td data-i18n="c1a">Cross-Wallet</td>
+              <td data-i18n="c1b">Closed loop</td>
+              <td data-i18n="c1c">Open Payments ($ilp)</td>
+            </tr>
             <tr>
-              <td data-i18n="c2a">Scam &amp; Phishing Guard</td>
+              <td data-i18n="c2a">Scam Guard</td>
               <td data-i18n="c2b">PIN prompt only</td>
-              <td data-i18n="c2c">Safe-Pay Shield + Voice Warning</td>
+              <td data-i18n="c2c">Safe-Pay + Voice Alert</td>
             </tr>
             <tr>
-              <td data-i18n="c3a">Equb &amp; Iddir Governance</td>
-              <td data-i18n="c3b">Personal wallet only</td>
-              <td data-i18n="c3c">2-of-3 GNAP + 15m Clinic Fast-Track</td>
+              <td data-i18n="c3a">Equb / Iddir</td>
+              <td data-i18n="c3b">Single wallet</td>
+              <td data-i18n="c3c">2-of-3 GNAP + Clinic Fast-Track</td>
             </tr>
             <tr>
-              <td data-i18n="c4a">Rural 2G &amp; Low Literacy</td>
-              <td data-i18n="c4b">Heavy data &amp; text-heavy</td>
-              <td data-i18n="c4c">&lt; 60 KB + Oromo/Amharic Voice + USSD</td>
+              <td data-i18n="c4a">2G &amp; Voice</td>
+              <td data-i18n="c4b">Heavy app</td>
+              <td data-i18n="c4c">&lt; 60 KB + Oromo/Amharic + USSD</td>
             </tr>
           </tbody>
         </table>
@@ -281,8 +304,7 @@
         netOffline: "2G Offline Queue Active",
         btnOffline: "2G / Offline Mode",
         btnVoice: "Read Aloud",
-        heroTitle: "Interoperable Campus, Farmer & Equb Payments",
-        heroSub: "Pay across Telebirr, CBE Birr, CoopBank, and CampusPay wallets using Open Payments ($ilp pointers) & GNAP - solving cash-change shortages, phishing fraud, and 2G dropouts in Jimma.",
+        heroTitle: "Interoperable Campus, Farmer & Equb Payments",heroSub: "Pay across Telebirr, CBE Birr, CoopBank, and CampusPay wallets using Open Payments ($ilp pointers) & GNAP - solving cash-change shortages, phishing fraud, and 2G dropouts in Jimma.",
         stat1: "Ultra-light single-file payload",
         stat2: "Oromo, Amharic & English voice UX",
         stat3: "Equb quorum + 15m Clinic Fast-Track",
@@ -296,14 +318,16 @@
         h3Title: "Step 3: Safe-Pay Shield Check",
         h3Desc: "Before you approve, Safe-Pay checks lookalike pointers, amount spikes, and velocity - speaking a warning if risky.",
         h4Title: "Step 4: GNAP & Instant Receipt",
-        h4Desc: "Approve the exact ETB quote via GNAP. Even on 2G/offline, a signed USSD/QR voucher settles automatically.",opTitle: "1. Live Payment & Open Payments Flow",
+        h4Desc: "Approve the exact ETB quote via GNAP. Even on 2G/offline, a signed USSD/QR voucher settles automatically.",
+        opTitle: "1. Wide Static-QR Scanner & Live Open Payments Checkout",
         opBadge: "Standard Flow (No ILP STREAM misuse)",
-        opSub: "One-off cafe, farmer produce, and Equb transfers use Incoming Payment, Quote, GNAP Grant, and Outgoing Payment.",
+        opSub: "Scan a merchant, farmer cooperative, or clinic static QR sticker below, or switch presets to test standard Open Payments.",
+        qrHint: "Printed stall sticker & offline USSD fallback (*804*01#) - works across Telebirr, CBE Birr, CoopBank & CampusPay.",
+        btnScanQr: "Scan Next Merchant / Farmer QR",
         lblSender: "Your Source Wallet (Payer)",
-        lblPreset: "Quick Receiver (QR / Preset)",
+        lblPreset: "Select QR Destination Preset",
         lblPointer: "Receiver Payment Pointer ($ilp)",
         lblAmount: "Amount (ETB)",
-        qrHint: "Works on printed stall stickers & feature-phone USSD fallback.",
         st1: "1. Incoming Payment",
         st2: "2. Quote (ETB)",
         st3: "3. GNAP Grant",
@@ -331,11 +355,10 @@
         btnEscalate: "15-Min Auto-Escalation",
         compTitle: "4. CampusPay vs. Telebirr & CBE Birr",
         thCap: "Feature", thOld: "Telebirr / CBE Birr", thNew: "CampusPay & Community",
-        c1a: "Cross-Wallet Payments", c1b: "Same-app closed loop", c1c: "Open Payments ($ilp interoperability)",
-        c2a: "Scam & Phishing Guard", c2b: "PIN prompt only", c2c: "Safe-Pay Shield + Voice Warning",
-        c3a: "Equb & Iddir Governance", c3b: "Personal wallet only", c3c: "2-of-3 GNAP + 15m Clinic Fast-Track",
-        c4a: "Rural 2G & Low Literacy", c4b: "Heavy data & text-heavy", c4c: "< 60 KB + Oromo/Amharic Voice + USSD",
-        teamTitle: "5. Jimma Field Evidence & 6-Discipline Team Mapping",
+        c1a: "Cross-Wallet", c1b: "Closed loop", c1c: "Open Payments ($ilp)",
+        c2a: "Scam Guard", c2b: "PIN prompt only", c2c: "Safe-Pay + Voice Alert",
+        c3a: "Equb / Iddir", c3b: "Single wallet", c3c: "2-of-3 GNAP + Clinic Fast-Track",
+        c4a: "2G & Voice", c4b: "Heavy app", c4c: "< 60 KB + Oromo/Amharic + USSD",teamTitle: "5. Jimma Field Evidence & 6-Discipline Team Mapping",
         fieldSummary: "Field interviews around Jimma University & local markets confirmed daily cash-change friction for students/vendors, paper Equb dispute risks, and demand for Afaan Oromo & Amharic voice verification.",
         r1t: "Information Science", r1d: "Open Payments architecture, GNAP flows, Safe-Pay Levenshtein engine, <60 KB web app.",
         r2t: "Economics", r2d: "Equb liquidity rotation rules, farmer coop settlement pricing, micro-change model.",
@@ -343,10 +366,11 @@
         r4t: "Medicine", r4d: "Emergency triage rules, whitelisted clinic pointers, <=3,000 ETB medical cap.",
         r5t: "GES (Governance)", r5d: "NBE regulatory sandbox alignment, KYC tiers, Equb dispute-resolution bylaws.",
         r6t: "Media & Comm.", r6d: "Trilingual voice scripts (Oromo/Amharic/English), merchant QR onboarding posters.",
-        voiceReady: "CampusPay and Community ready. Select your wallet, check Safe-Pay Shield, and tap Pay Now.",
+        voiceReady: "CampusPay and Community ready. Scan a QR code, check Safe-Pay Shield, and tap Pay Now.",
         voiceBlocked: "Warning! High fraud risk detected by Safe-Pay Shield. Payment blocked."
       },
-      om: {netOnline: "Sarara Irra: Open Payments",
+      om: {
+        netOnline: "Sarara Irra: Open Payments",
         netOffline: "2G Offline Qophiidha",
         btnOffline: "Haala 2G / Offline",
         btnVoice: "Sagaleen Dhaggeeffadhu",
@@ -366,14 +390,15 @@
         h3Desc: "Osooma hin mirkaneessin dura, Safe-Pay teessoo dogoggoraa fi gowwoomsaa sakatta'ee Afaan Oromootiin isin akeekkachiisa.",
         h4Title: "4. Mirkaneessa GNAP fi Nagahee",
         h4Desc: "Kaffaltii ETB sirrii ta'e mirkaneessaa. Neetworkiin 2G yoo bade illee, vawuchariin USSD/QR ofumaan ni kaffalama.",
-        opTitle: "1. Kaffaltii Kallattii fi Adeemsa Open Payments",
+        opTitle: "1. Iskaanara QR Bal'aa fi Kaffaltii Open Payments",
         opBadge: "Adeemsa Idilee (ILP STREAM hin fayyadamu)",
-        opSub: "Kaffaltiin kaaffee, oomisha qonnaan bulaa fi Equb adeemsa Incoming Payment, Quote, GNAP Grant fi Outgoing Payment hordofa.",
+        opSub: "Koodii QR daldalaa, waldaa qonnaan bulaa ykn kilinikaa iskaan godhaa.",
+        qrHint: "Istikarii QR suuqii fi USSD (*804*01#) - Telebirr, CBE Birr, CoopBank fi CampusPay irratti ni hojjeta.",
+        btnScanQr: "QR Daldalaa / Qonnaan Bulaa Iskaan Godhi",
         lblSender: "Waletii Kaffaltii Keessan (Ergaa)",
-        lblPreset: "Fudhataa Filadhaa (QR)",
+        lblPreset: "Fudhataa QR Filadhaa",
         lblPointer: "Teessoo Kaffaltii Fudhataa ($ilp)",
         lblAmount: "Hanga Maallaqaa (ETB)",
-        qrHint: "Istikarii QR suuqii fi bilbila idilee USSD irratti ni hojjeta.",
         st1: "1. Incoming Payment",
         st2: "2. Tilmaama (ETB)",
         st3: "3. Hayyama GNAP",
@@ -381,8 +406,7 @@
         btnPay: "Amma Kaffali (Open Payment)",
         btnMic: "Sagaleen Galchi",
         btnReset: "Haaraa Jalqabi",
-        txReady: "Qophiidha. Waletii filadhaa, Safe-Pay mirkaneessaa, Amma Kaffali tuqaa.",
-        shieldTitle: "2. Eegumsa Safe-Pay Shield fi Galmee",
+        txReady: "Qophiidha. Waletii filadhaa, Safe-Pay mirkaneessaa, Amma Kaffali tuqaa.",shieldTitle: "2. Eegumsa Safe-Pay Shield fi Galmee",
         shieldBadge: "Farra Gowwoomsaa",
         shieldSub: "Hayyama GNAP dura qabxii balaa shallagee Afaan Oromootiin akeekkachiisa dubbata.",
         rulesHeader: "Seera Sakatta'iinsaa (Qabxii 0-100):",
@@ -401,9 +425,10 @@
         btnEscalate: "Daqiiqaa 15tti Dabarsi",
         compTitle: "4. CampusPay vs. Telebirr fi CBE Birr",
         thCap: "Tajaajila", thOld: "Telebirr / CBE Birr", thNew: "CampusPay & Community",
-        c1a: "Waletii Garaagaraa Gidduutti", c1b: "Appii tokko keessa qofa", c1c: "Open Payments ($ilp walitti hidhame)",c2a: "Eegumsa Gowwoomsaa", c2b: "PIN qofa gaafata", c2c: "Safe-Pay Shield + Akeekkachiisa Sagalee",
-        c3a: "Bulchiinsa Equb fi Iddir", c3b: "Waletii dhuunfaa qofa", c3c: "GNAP 2-keessaa-3 + Yaala Ariifachiisaa",
-        c4a: "Neetworkii 2G fi Dubbisuu", c4b: "Daataa guddaa barbaada", c4c: "< 60 KB + Sagalee Afaan Oromoo + USSD",
+        c1a: "Waletii Garaagaraa", c1b: "Appii tokko qofa", c1c: "Open Payments ($ilp)",
+        c2a: "Eegumsa Gowwoomsaa", c2b: "PIN qofa", c2c: "Safe-Pay + Akeekkachiisa Sagalee",
+        c3a: "Equb fi Iddir", c3b: "Waletii dhuunfaa", c3c: "GNAP 2-keessaa-3 + Yaala Ariifachiisaa",
+        c4a: "2G fi Sagalee", c4b: "Daataa guddaa", c4c: "< 60 KB + Afaan Oromoo + USSD",
         teamTitle: "5. Ragaa Dirree Jimmaa fi Gahee Garee 6",
         fieldSummary: "Af-gaaffiin barattootaa fi daldaltoota Jimmaa irratti taasifame hanqina sharafaa, rakkoo galmee Equb waraqaa, fi barbaachisummaa sagalee Afaan Oromoo mirkaneesseera.",
         r1t: "Information Science", r1d: "Ijaarsa Open Payments, GNAP, Safe-Pay engine, fi marsariitii <60 KB.",
@@ -412,7 +437,7 @@
         r4t: "Medicine", r4d: "Ulaagaa yaala ariifachiisaa, kilinikoota mirkanaa'an, daangaa <=3,000 ETB.",
         r5t: "GES (Bulchiinsa)", r5d: "Seera NBE sandbox, sadarkaa KYC, fi dambii waldhabdee Equb.",
         r6t: "Media & Comm.", r6d: "Barreeffama sagalee afaan sadii fi poostarii QR daldaltootaa.",
-        voiceReady: "CampusPay fi Hawaasni qophiidha. Waletii filadhaa, Safe-Pay mirkaneessaa, Amma Kaffali tuqaa.",
+        voiceReady: "CampusPay fi Hawaasni qophiidha. QR iskaan godhaa, Safe-Pay mirkaneessaa, Amma Kaffali tuqaa.",
         voiceBlocked: "Akeekkachiisa! Safe-Pay Shield balaa gowwoomsaa argateera. Kaffaltiin dhaabbateera."
       },
       am: {
@@ -423,8 +448,7 @@
         heroTitle: "\u12e8\u12ab\u121d\u1353\u1235\u1363 \u12e8\u1308\u1260\u122c\u12ce\u127d \u12a5\u1293 \u12e8\u12d5\u1241\u1265 \u1270\u1293\u1263\u1262 \u12ad\u134d\u12eb",
         heroSub: "\u1260Telebirr\u1363 CBE Birr\u1363 CoopBank \u12a5\u1293 CampusPay \u1218\u12ab\u12a8\u120d \u1260Open Payments ($ilp) \u12a5\u1293 GNAP \u12ed\u12ad\u1348\u1209 - \u1260\u1305\u121b \u12eb\u1208\u12cd\u1295 \u12e8\u12dd\u122d\u12dd\u122d \u12a5\u1325\u1228\u1275 \u12a5\u1293 \u12e82G \u1218\u1246\u122b\u1228\u1325 \u12ed\u1348\u1273\u120d\u1362",
         stat1: "\u12a5\u1305\u130d \u1240\u120b\u120d \u134b\u12ed\u120d (< 60 KB)",
-        stat2: "\u1260\u12a6\u122e\u121d\u129b\u1363 \u12a0\u121b\u122d\u129b \u12a5\u1293 \u12a5\u1295\u130d\u120a\u12dd\u129b \u12f5\u121d\u133d",
-        stat3: "\u12e8\u12d5\u1241\u1265 2-\u12a8-3 GNAP + \u12e815 \u12f0\u1242\u1243 \u1205\u12ad\u121d\u1293",
+        stat2: "\u1260\u12a6\u122e\u121d\u129b\u1363 \u12a0\u121b\u122d\u129b \u12a5\u1293 \u12a5\u1295\u130d\u120a\u12dd\u129b \u12f5\u121d\u133d",stat3: "\u12e8\u12d5\u1241\u1265 2-\u12a8-3 GNAP + \u12e815 \u12f0\u1242\u1243 \u1205\u12ad\u121d\u1293",
         stat4: "\u12a8\u1265\u1214\u122b\u12ca \u1263\u1295\u12ad (NBE) \u130b\u122d \u12e8\u1270\u1323\u1323\u1218",
         howTitle: "\u12a5\u1295\u12f4\u1275 \u12ed\u1230\u122b\u120d \u12a5\u1293 \u12a5\u1295\u12f4\u1275 \u12ed\u12a8\u134d\u120b\u1209 (4 \u1240\u120b\u120d \u12f0\u1228\u1303\u12ce\u127d)",
         howBadge: "\u12a8\u121b\u1295\u129b\u12cd\u121d \u12cb\u120c\u1275 \u1208\u1290\u130b\u12f4 \u12c8\u12ed\u121d \u1308\u1260\u122c",
@@ -432,17 +456,19 @@
         h1Desc: "\u12eb\u1208\u12ce\u1275\u1295 Telebirr\u1363 CBE Birr\u1363 CoopBank \u12c8\u12ed\u121d CampusPay \u12ed\u1320\u1240\u1219\u1362",
         h2Title: "\u12f0\u1228\u1303 2: QR \u12ed\u1243\u1299 \u12c8\u12ed\u121d \u12ed\u1293\u1308\u1229",
         h2Desc: "\u12e8\u1290\u130b\u12f4\u12cd\u1295/\u1308\u1260\u122c\u12cd\u1295 QR ($ilp) \u12ed\u1243\u1299 \u12c8\u12ed\u121d \u1260\u12a0\u121b\u122d\u129b \u1260\u12f5\u121d\u133d \u1218\u1320\u1295 \u12eb\u1235\u1308\u1261\u1362",
-        h3Title: "\u12f0\u1228\u1303 3: \u12e8Safe-Pay Shield \u134d\u1270\u123b",h3Desc: "\u12ad\u134d\u12eb\u12cd\u1295 \u12a8\u121b\u133d\u12f0\u1245\u12ce \u1260\u134a\u1275 Safe-Pay \u12a0\u132d\u1260\u122d\u1263\u122a \u12a0\u12f5\u122b\u123b\u12ce\u127d\u1295 \u1348\u1275\u123e \u1260\u12a0\u121b\u122d\u129b \u121b\u1235\u1320\u1295\u1240\u1242\u12eb \u12ed\u1230\u1323\u120d\u1362",
+        h3Title: "\u12f0\u1228\u1303 3: \u12e8Safe-Pay Shield \u134d\u1270\u123b",
+        h3Desc: "\u12ad\u134d\u12eb\u12cd\u1295 \u12a8\u121b\u133d\u12f0\u1245\u12ce \u1260\u134a\u1275 Safe-Pay \u12a0\u132d\u1260\u122d\u1263\u122a \u12a0\u12f5\u122b\u123b\u12ce\u127d\u1295 \u1348\u1275\u123e \u1260\u12a0\u121b\u122d\u129b \u121b\u1235\u1320\u1295\u1240\u1242\u12eb \u12ed\u1230\u1323\u120d\u1362",
         h4Title: "\u12f0\u1228\u1303 4: GNAP \u121b\u1228\u130b\u1308\u132b \u12a5\u1293 \u12f0\u1228\u1230\u129d",
         h4Desc: "\u1275\u12ad\u12ad\u1208\u129b\u12cd\u1295 \u12e8\u1265\u122d \u1218\u1320\u1295 \u1260GNAP \u12eb\u133d\u12f5\u1241\u1362 2G \u1262\u124b\u1228\u1325 \u12a5\u1295\u12b3 \u1260USSD/QR \u12c8\u12f2\u12eb\u12cd\u1291 \u12ed\u1218\u12d8\u1308\u1263\u120d\u1362",
-        opTitle: "1. \u1240\u1325\u1273 \u12ad\u134d\u12eb \u12a5\u1293 \u12e8Open Payments \u1202\u12f0\u1275",
+        opTitle: "1. \u1230\u134a \u12e8QR \u121b\u1295\u1260\u1262\u12eb \u12a5\u1293 \u12e8Open Payments \u12ad\u134d\u12eb",
         opBadge: "\u1218\u12f0\u1260\u129b \u134d\u1230\u1275 (ILP STREAM \u12eb\u1208\u12a0\u130d\u1263\u1265 \u12a0\u12ed\u1320\u1240\u121d\u121d)",
-        opSub: "\u12e8\u12ab\u134c\u1363 \u12e8\u1308\u1260\u122c \u121d\u122d\u1275 \u12a5\u1293 \u12e8\u12d5\u1241\u1265 \u12ad\u134d\u12eb\u12ce\u127d Incoming Payment, Quote, GNAP Grant \u12a5\u1293 Outgoing Payment \u12ed\u12a8\u1270\u120b\u1209\u1362",
+        opSub: "\u12e8\u1290\u130b\u12f4\u1363 \u12e8\u1308\u1260\u122c \u121b\u1205\u1260\u122d \u12c8\u12ed\u121d \u12e8\u12ad\u120a\u1292\u12ad QR \u12ed\u1243\u1299\u1362",
+        qrHint: "\u1260\u1231\u1245 QR \u1270\u1208\u1323\u134a \u12a5\u1293 USSD (*804*01#) - \u1260Telebirr\u1363 CBE Birr\u1363 CoopBank \u12a5\u1293 CampusPay \u12ed\u1230\u122b\u120d\u1362",
+        btnScanQr: "\u1240\u1323\u12ed QR \u12ed\u1243\u1299 (\u1290\u130b\u12f4 / \u1308\u1260\u122c)",
         lblSender: "\u12e8\u12a5\u122d\u1235\u12ce \u12cb\u120c\u1275 (\u12a8\u134b\u12ed)",
         lblPreset: "\u1270\u1240\u1263\u12ed \u12ed\u121d\u1228\u1321 (QR)",
         lblPointer: "\u12e8\u1270\u1240\u1263\u12ed \u12ad\u134d\u12eb \u12a0\u12f5\u122b\u123b ($ilp)",
         lblAmount: "\u12e8\u1265\u122d \u1218\u1320\u1295 (ETB)",
-        qrHint: "\u1260\u1231\u1245 QR \u1270\u1208\u1323\u134a \u12a5\u1293 \u1260USSD \u1235\u120d\u12ae\u127d \u120b\u12ed \u12ed\u1230\u122b\u120d\u1362",
         st1: "1. Incoming Payment",
         st2: "2. \u12cb\u130b (ETB)",
         st3: "3. GNAP \u1348\u1243\u12f5",
@@ -452,8 +478,7 @@
         btnReset: "\u12a5\u1295\u12f0\u1308\u1293 \u1300\u121d\u122d",
         txReady: "\u12dd\u130d\u1301 \u1290\u12cd\u1362 \u12cb\u120c\u1275\u12ce\u1295 \u12ed\u121d\u1228\u1321\u1363 Safe-Pay \u12eb\u1228\u130b\u130d\u1321 \u12a5\u1293 \u12a0\u1201\u1295 \u12ad\u1348\u120d\u1295 \u12ed\u132b\u1291\u1362",
         shieldTitle: "2. \u12e8Safe-Pay Shield \u1325\u1260\u1243 \u12a5\u1293 \u1218\u12dd\u1308\u1265",
-        shieldBadge: "\u1340\u1228-\u121b\u132d\u1260\u122d\u1260\u122d \u121e\u1270\u122d",
-        shieldSub: "\u12a8GNAP \u1348\u1243\u12f5 \u1260\u134a\u1275 \u12e8\u1235\u130b\u1275 \u1290\u1325\u1265 \u12a0\u1235\u120d\u1276 \u1260\u12a0\u121b\u122d\u129b \u121b\u1235\u1320\u1295\u1240\u1242\u12eb \u12ed\u1293\u1308\u122b\u120d\u1362",
+        shieldBadge: "\u1340\u1228-\u121b\u132d\u1260\u122d\u1260\u122d \u121e\u1270\u122d",shieldSub: "\u12a8GNAP \u1348\u1243\u12f5 \u1260\u134a\u1275 \u12e8\u1235\u130b\u1275 \u1290\u1325\u1265 \u12a0\u1235\u120d\u1276 \u1260\u12a0\u121b\u122d\u129b \u121b\u1235\u1320\u1295\u1240\u1242\u12eb \u12ed\u1293\u1308\u122b\u120d\u1362",
         rulesHeader: "\u12e8\u134d\u1270\u123b \u1205\u130e\u127d (\u12a80-100 \u1290\u1325\u1265):",
         rule1: "+45 \u1290\u1325\u1265: \u12a0\u1235\u1218\u1233\u12ed \u12a0\u12f5\u122b\u123b (Levenshtein distance <= 2)",
         rule2: "+25 \u1290\u1325\u1265: \u12a8\u12da\u1205 \u1260\u134a\u1275 \u12eb\u120d\u1273\u12c8\u1240 \u12a0\u12f2\u1235 \u1270\u1240\u1263\u12ed",
@@ -462,24 +487,25 @@
         btnCheck: "\u12e8\u1235\u130b\u1275 \u1290\u1325\u1265 \u1348\u1275\u123d",
         btnSpoof: "\u121b\u132d\u1260\u122d\u1260\u122d \u121e\u12ad\u122d",
         ledgerTitle: "\u12e8\u1245\u122d\u1265 \u130a\u12dc \u12f0\u1228\u1230\u129e\u127d:",
-        equbTitle: "3. \u12e8\u12d5\u1241\u1265 \u12a0\u1235\u1270\u12f3\u12f0\u122d \u12a5\u1293 \u12f5\u1295\u1308\u1270\u129b \u1205\u12ad\u121d\u1293",equbSub: "\u1218\u12f0\u1260\u129b \u12e8\u12d5\u1241\u1265 \u12ad\u134d\u12eb \u12e82-\u12a8-3 \u12ae\u121a\u1274 GNAP \u134a\u122d\u121b \u12ed\u1348\u120d\u130b\u120d\u1362 \u12f5\u1295\u1308\u1270\u129b \u1205\u12ad\u121d\u1293 \u130d\u1295 \u12c8\u12f2\u12eb\u12cd\u1291 \u12ed\u1208\u1240\u1243\u120d\u1362",
+        equbTitle: "3. \u12e8\u12d5\u1241\u1265 \u12a0\u1235\u1270\u12f3\u12f0\u122d \u12a5\u1293 \u12f5\u1295\u1308\u1270\u129b \u1205\u12ad\u121d\u1293",
+        equbSub: "\u1218\u12f0\u1260\u129b \u12e8\u12d5\u1241\u1265 \u12ad\u134d\u12eb \u12e82-\u12a8-3 \u12ae\u121a\u1274 GNAP \u134a\u122d\u121b \u12ed\u1348\u120d\u130b\u120d\u1362",
         btnRoutine: "\u1218\u12f0\u1260\u129b \u12ad\u134d\u12eb (12,000 ETB)",
         btnEmergency: "\u12f5\u1295\u1308\u1270\u129b \u1205\u12ad\u121d\u1293 (<= 3,000 ETB)",
         btnSign: "\u12e8\u12ae\u121a\u1274 GNAP \u134a\u122d\u121b \u1328\u121d\u122d",
-        btnEscalate: "\u126015 \u12f0\u1242\u1243 \u12c8\u12f0 \u1270\u1320\u1263\u1263\u1242 \u12a0\u1235\u1270\u120b\u120d\u134d",
-        compTitle: "4. CampusPay \u12a8Telebirr \u12a5\u1293 CBE Birr \u130b\u122d \u1232\u1290\u133b\u1338\u122d",
+        btnEscalate: "\u126015 \u12f0\u1242\u1243 \u12a0\u1235\u1270\u120b\u120d\u134d",
+        compTitle: "4. CampusPay \u12a8Telebirr \u12a5\u1293 CBE Birr \u130b\u122d",
         thCap: "\u12a0\u1308\u120d\u130d\u120e\u1275", thOld: "Telebirr / CBE Birr", thNew: "CampusPay & Community",
-        c1a: "\u1260\u1270\u1208\u12eb\u12e9 \u12cb\u120c\u1276\u127d \u1218\u12ab\u12a8\u120d", c1b: "\u1260\u12a0\u1295\u12f5 \u12a0\u1355 \u12cd\u1235\u1325 \u1265\u127b", c1c: "Open Payments ($ilp \u1270\u1293\u1263\u1262\u1290\u1275)",
-        c2a: "\u12e8\u121b\u132d\u1260\u122d\u1260\u122d \u1325\u1260\u1243", c2b: "PIN \u1265\u127b \u12ed\u1320\u12ed\u1243\u120d", c2c: "Safe-Pay Shield + \u12e8\u12f5\u121d\u133d \u121b\u1235\u1320\u1295\u1240\u1242\u12eb",
-        c3a: "\u12e8\u12d5\u1241\u1265 \u12a5\u1293 \u12d5\u12f5\u122d \u12a0\u1235\u1270\u12f3\u12f0\u122d", c3b: "\u12e8\u130d\u120d \u12cb\u120c\u1275 \u1265\u127b", c3c: "2-\u12a8-3 GNAP + \u12e815 \u12f0\u1242\u1243 \u1205\u12ad\u121d\u1293",
-        c4a: "2G \u12a2\u1295\u1270\u122d\u1294\u1275 \u12a5\u1293 \u1295\u1263\u1265", c4b: "\u1265\u12d9 \u12f3\u1273 \u12ed\u1348\u120d\u130b\u120d", c4c: "< 60 KB + \u12e8\u12a0\u121b\u122d\u129b/\u12a6\u122e\u121d\u129b \u12f5\u121d\u133d + USSD",
+        c1a: "\u12cb\u120c\u1276\u127d", c1b: "\u12a0\u1295\u12f5 \u12a0\u1355 \u1265\u127b", c1c: "Open Payments ($ilp)",
+        c2a: "\u1325\u1260\u1243", c2b: "PIN \u1265\u127b", c2c: "Safe-Pay + \u12e8\u12f5\u121d\u133d \u121b\u1235\u1320\u1295\u1240\u1242\u12eb",
+        c3a: "\u12d5\u1241\u1265", c3b: "\u12e8\u130d\u120d \u12cb\u120c\u1275", c3c: "2-\u12a8-3 GNAP + \u12e815 \u12f0\u1242\u1243 \u1205\u12ad\u121d\u1293",
+        c4a: "2G \u12a5\u1293 \u12f5\u121d\u133d", c4b: "\u1265\u12d9 \u12f3\u1273", c4c: "< 60 KB + \u12a0\u121b\u122d\u129b/\u12a6\u122e\u121d\u129b + USSD",
         teamTitle: "5. \u12e8\u1305\u121b \u12e8\u1218\u1235\u12ad \u121b\u1235\u1228\u1303 \u12a5\u1293 \u12e86 \u12d8\u122d\u134e\u127d \u1261\u12f5\u1295 \u12f5\u122d\u123b",
         fieldSummary: "\u1260\u1305\u121b \u12e9\u1292\u1268\u122d\u1232\u1272 \u12a5\u1293 \u1308\u1260\u12eb\u12ce\u127d \u12e8\u1270\u12f0\u1228\u1308 \u1243\u1208-\u1218\u1320\u12ed\u1245 \u12e8\u12dd\u122d\u12dd\u122d \u12a5\u1325\u1228\u1275\u1295 \u12a5\u1293 \u12e8\u12a0\u121b\u122d\u129b/\u12a6\u122e\u121d\u129b \u12f5\u121d\u133d \u12a0\u1235\u1348\u120b\u130a\u1290\u1275\u1295 \u12a0\u1228\u130b\u130d\u1327\u120d\u1362",
         r1t: "Information Science", r1d: "\u12e8Open Payments \u1218\u12cb\u1245\u122d\u1363 GNAP\u1363 Safe-Pay \u121e\u1270\u122d \u12a5\u1293 <60 KB \u12f5\u1228-\u1308\u133d\u1362",
         r2t: "Economics", r2d: "\u12e8\u12d5\u1241\u1265 \u1308\u1295\u12d8\u1265 \u12dd\u12cd\u12cd\u122d \u1205\u130d\u1363 \u12e8\u1308\u1260\u122c \u121d\u122d\u1275 \u12cb\u130b \u12a5\u1293 \u12e8\u12dd\u122d\u12dd\u122d \u12ad\u134d\u12eb \u121e\u12f4\u120d\u1362",
-        r3t: "Public Health", r3d: "\u12e8\u121b\u1205\u1260\u1228\u1230\u1265 \u1270\u12f0\u122b\u123d\u1290\u1275 \u12a5\u1293 \u121b\u1295\u1260\u1265 \u1208\u121b\u12ed\u127d\u1209 \u12e8\u12f5\u121d\u133d \u12a0\u1320\u1243\u1240\u121d \u134d\u1270\u123b\u1362",
-        r4t: "Medicine", r4d: "\u12e8\u12f5\u1295\u1308\u1270\u129b \u1205\u12ad\u121d\u1293 \u1218\u1235\u1348\u122d\u1275\u1363 \u12e8\u1270\u1218\u12d8\u1308\u1261 \u12ad\u120a\u1292\u12ae\u127d \u12a5\u1293 <=3,000 ETB \u1308\u12f0\u1265\u1362",
-        r5t: "GES (\u12a0\u1235\u1270\u12f3\u12f0\u122d)", r5d: "\u12e8NBE \u1233\u1295\u12f5\u1266\u12ad\u1235 \u1205\u130d\u130b\u1275\u1363 \u12e8KYC \u12f0\u1228\u1303\u12ce\u127d \u12a5\u1293 \u12e8\u12d5\u1241\u1265 \u1218\u1270\u12f3\u12f0\u122a\u12eb \u12f0\u1295\u1265\u1362",r6t: "Media & Comm.", r6d: "\u12e8\u1236\u1235\u1275 \u124b\u1295\u124b \u12e8\u12f5\u121d\u133d \u133d\u1211\u134e\u127d \u12a5\u1293 \u12e8\u1290\u130b\u12f4 QR \u1356\u1235\u1270\u122e\u127d\u1362",
+        r3t: "Public Health", r3d: "\u12e8\u121b\u1205\u1260\u1228\u1230\u1265 \u1270\u12f0\u122b\u123d\u1290\u1275 \u12a5\u1293 \u121b\u1295\u1260\u1265 \u1208\u121b\u12ed\u127d\u1209 \u12e8\u12f5\u121d\u133d \u12a0\u1320\u1243\u1240\u121d \u134d\u1270\u123b\u1362",r4t: "Medicine", r4d: "\u12e8\u12f5\u1295\u1308\u1270\u129b \u1205\u12ad\u121d\u1293 \u1218\u1235\u1348\u122d\u1275\u1363 \u12e8\u1270\u1218\u12d8\u1308\u1261 \u12ad\u120a\u1292\u12ae\u127d \u12a5\u1293 <=3,000 ETB \u1308\u12f0\u1265\u1362",
+        r5t: "GES (\u12a0\u1235\u1270\u12f3\u12f0\u122d)", r5d: "\u12e8NBE \u1233\u1295\u12f5\u1266\u12ad\u1235 \u1205\u130d\u130b\u1275\u1363 \u12e8KYC \u12f0\u1228\u1303\u12ce\u127d \u12a5\u1293 \u12e8\u12d5\u1241\u1265 \u1218\u1270\u12f3\u12f0\u122a\u12eb \u12f0\u1295\u1265\u1362",
+        r6t: "Media & Comm.", r6d: "\u12e8\u1236\u1235\u1275 \u124b\u1295\u124b \u12e8\u12f5\u121d\u133d \u133d\u1211\u134e\u127d \u12a5\u1293 \u12e8\u1290\u130b\u12f4 QR \u1356\u1235\u1270\u122e\u127d\u1362",
         voiceReady: "\u12ab\u121d\u1353\u1235\u1354\u12ed \u12a5\u1293 \u12ae\u121a\u1292\u1272 \u12dd\u130d\u1301 \u1290\u12cd\u1362",
         voiceBlocked: "\u121b\u1235\u1320\u1295\u1240\u1242\u12eb! Safe-Pay Shield \u12a8\u134d\u1270\u129b \u12e8\u121b\u132d\u1260\u122d\u1260\u122d \u1235\u130b\u1275 \u12a0\u130d\u129d\u1277\u120d\u1362"
       }
@@ -489,6 +515,8 @@
     var offlineMode = false;
     var equbMode = "routine";
     var approvals = 1;
+    var qrCycle = ["cafe", "farmer", "clinic", "spoof"];
+    var qrIdx = 0;
 
     function setLang(lang) {
       currentLang = lang;
@@ -521,6 +549,12 @@
       document.getElementById("netBadge").textContent = offlineMode ? t.netOffline : t.netOnline;
     }
 
+    function simulateQrScan() {
+      qrIdx = (qrIdx + 1) % qrCycle.length;
+      document.getElementById("presetScenario").value = qrCycle[qrIdx];
+      applyPreset();
+    }
+
     function applyPreset() {
       var val = document.getElementById("presetScenario").value;
       var p = document.getElementById("pointerInput");
@@ -529,7 +563,7 @@
       if (val === "farmer") { p.value = "$ilp.campuspay.et/farmer-coop"; a.value = 650; }
       if (val === "clinic") { p.value = "$ilp.campuspay.et/clinic-01"; a.value = 1800; }
       if (val === "spoof") { p.value = "$ilp.campusp4y.et/cafe-01"; a.value = 4500; }
-      document.getElementById("qrLabel").textContent = "Static Merchant QR: " + p.value;
+      document.getElementById("qrLabel").textContent = "Active Static QR: " + p.value + " (" + a.value + " ETB)";
       evaluateShield();
     }
 
@@ -546,9 +580,8 @@
     }
 
     function evaluateShield() {
-      var ptr = document.getElementById("pointerInput").value.trim().toLowerCase();
-      var amt = Number(document.getElementById("amountInput").value || 0);
-      document.getElementById("qrLabel").textContent = "Static Merchant QR: " + ptr;
+      var ptr = document.getElementById("pointerInput").value.trim().toLowerCase();var amt = Number(document.getElementById("amountInput").value || 0);
+      document.getElementById("qrLabel").textContent = "Active Static QR: " + ptr + " (" + amt + " ETB)";
       var known = ["$ilp.campuspay.et/cafe-01", "$ilp.campuspay.et/farmer-coop", "$ilp.campuspay.et/clinic-01"];
       var score = 0;
       var reasons = [];
@@ -564,7 +597,9 @@
         }
       }
       if (amt > 2000) { score += 20; reasons.push("Amount > 3x median campus spend (+20)"); }
-      if (amt >= 4000) { score += 15; reasons.push("High-value burst anomaly (+15)"); }var box = document.getElementById("shieldVerdict");
+      if (amt >= 4000) { score += 15; reasons.push("High-value burst anomaly (+15)"); }
+
+      var box = document.getElementById("shieldVerdict");
       if (score >= 70) {
         box.innerHTML = "<span class='pill-high'>Risk Score: " + score + " / 100 - HIGH RISK (BLOCKED)</span><br/>" + reasons.join(" | ");
       } else if (score >= 30) {
@@ -629,8 +664,7 @@
       }
 
       ["st1", "st2", "st3", "st4"].forEach(function(id, idx) {
-        setTimeout(function() { document.getElementById(id).classList.add("done"); }, idx * 150);
-      });
+        setTimeout(function() { document.getElementById(id).classList.add("done"); }, idx * 150);});
       document.getElementById("txOutput").innerHTML = "<b>Settled (#" + receiptId + ") via Open Payments:</b><br/>" + wallet + " to <b>" + ptr + "</b> (" + amt + " ETB)<br/>Incoming Payment -> Quote -> GNAP Grant -> Outgoing Payment";
       item.innerHTML = "<span>#" + receiptId + " - " + wallet + " to " + ptr + "</span><b>" + amt + " ETB</b>";
       ledger.prepend(item);
@@ -647,7 +681,9 @@
       } else {
         box.innerHTML = "<b>Routine Equb Cycle (12,000 ETB):</b> Approvals: 1 / 3 (Treasurer signed). Needs 1 more officer via GNAP interactive grant.";
       }
-    }function addApproval() {
+    }
+
+    function addApproval() {
       if (equbMode === "emergency") return;
       approvals = Math.min(3, approvals + 1);
       document.getElementById("equbBox").innerHTML = approvals >= 2
