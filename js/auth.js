@@ -3,7 +3,11 @@
   var ACTIVE_KEY = "cp_active_user_email_v1";
 
   function loadUsers() {
-    try { return JSON.parse(localStorage.getItem(USERS_KEY) || "{}"); } catch (e) { return {}; }
+    try {
+      return JSON.parse(localStorage.getItem(USERS_KEY) || "{}");
+    } catch (e) {
+      return {};
+    }
   }
 
   function saveUsers(map) {
@@ -29,7 +33,11 @@
   }
 
   function slugify(str) {
-    return (str  "user").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 18)  "user";
+    return (str || "user")
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "")
+      .slice(0, 18) || "user";
   }
 
   function buildProfile(name, email, role) {
@@ -56,7 +64,7 @@
         ? "• <strong>3,400.00 ETB</strong> — 50kg Teff Supply to Jimma Central Supermarket (<code>$ilp.campuspay.et/supermarket-01</code>) · <em>Pending Settlement</em><br>• <strong>1,200.00 ETB</strong> — Fresh Produce Batch · <em>Settled</em>"
         : "• <strong>250.00 ETB</strong> — Payment request from Jimma Central Supermarket (<code>$ilp.campuspay.et/supermarket-01</code>) · <em>Ready to Approve</em><br>• <strong>85.00 ETB</strong> — Campus Student Cafe (<code>$ilp.campuspay.et/jimma-cafe-01</code>) · <em>Settled</em>";
 
-    var txHtml = r === "merchant" || r === "farmer"
+    var txHtml = (r === "merchant" || r === "farmer")
       ? "• <strong>+1,850.00 ETB</strong> ← Incoming Open Payment (Interledger ILP) · <em>Settled</em><br>• <strong>+620.00 ETB</strong> ← Voice-Verified QR Checkout · <em>Settled</em>"
       : "• <strong>-85.00 ETB</strong> → Campus Student Cafe (<code>$ilp.campuspay.et/jimma-cafe-01</code>) · <em>Settled</em><br>• <strong>+1,500.00 ETB</strong> ← Community Equb Round Payout (2-of-3 GNAP Approved) · <em>Settled</em>";
 
@@ -164,10 +172,13 @@
 
           if (window.campuspaySupabase) {
             try {
-              await window.campuspaySupabase.auth.signUp({email: profile.email,
+              var res = await window.campuspaySupabase.auth.signUp({email: profile.email,
                 password: password,
                 options: { data: { display_name: profile.name, requested_role: role === "individual" ? "student" : role } }
               });
+              if (res && res.error) {
+                showMessage("Saved locally, Supabase note: " + res.error.message, true);
+              }
             } catch (err) {}
           }
           renderDashboard(profile);
