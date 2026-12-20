@@ -387,7 +387,7 @@
       var amt = parseFloat(document.getElementById("payAmt").value);
       var note = document.getElementById("payNote").value.trim() || "Interledger Open Payment";
 
-  if (!acc  isNaN(amt)  amt <= 0) return false;
+  if (!acc || isNaN(amt) || amt <= 0) return false;
       if (amt > acc.balance) { cpToast("Insufficient ETB balance.", true); return false; }
 
       var now = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
